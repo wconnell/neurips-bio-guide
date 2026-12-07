@@ -85,9 +85,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .brand h1 { font: 600 15.5px/1.2 var(--sans); letter-spacing: -0.02em; margin: 0; white-space: nowrap; }
 .brand .meta-inline { font-size: 12px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .brand .sep { color: var(--rule-2); }
-.top-right { display: flex; align-items: center; gap: 14px; flex: none; font-size: 12px; color: var(--ink-2); }
-.top-right .author-link { color: var(--ink-2); }
-.top-right .author-link:hover { color: var(--ink); }
+.top-right { display: flex; align-items: center; gap: 10px; flex: none; font-size: 12.5px; color: var(--ink-2); }
+.author-credit { display: inline-flex; align-items: center; gap: 8px; }
+.author-name { color: var(--ink-2); font-weight: 500; }
+.author-icons { display: inline-flex; align-items: center; gap: 4px; }
+.icon-link { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--ink-2); border: 1px solid transparent; transition: background .1s, color .1s, border-color .1s; }
+.icon-link:hover { background: var(--wash); color: var(--ink); border-color: var(--rule); text-decoration: none; }
 .themebtn { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; color: var(--ink-2); border: 1px solid transparent; }
 .themebtn:hover { background: var(--wash); color: var(--ink); border-color: var(--rule); }
 
@@ -475,7 +478,7 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
     <div class="meta-inline" id="meta-inline"></div>
   </div>
   <div class="top-right">
-    <span id="author-credit"></span>
+    <span class="author-credit" id="author-credit"></span>
     <button class="themebtn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">
       <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12Z" fill="currentColor"/></svg>
     </button>
@@ -603,15 +606,18 @@ const DATA = /*__DATA__*/null;
 
   // ---------- top bar ----------
   const days = [...new Set(WS.map(w => w.day))];
-  $("title").textContent = `${config.conference} Life-Science Workshops`;
+  $("title").textContent = `${config.conference} Bio Workshops`;
   $("meta-inline").textContent = `${config.location}, ${config.year}`;
   const me = config.me || {};
-  const contacts = me.contact || [];
-  const primaryContact = contacts[0];
-  const secondaryContact = contacts[1];
-  $("author-credit").innerHTML = primaryContact
-    ? `<a class="author-link" href="${esc(primaryContact.url)}" target="_blank" rel="noopener">${esc(me.name || primaryContact.label)} ↗</a>${secondaryContact ? ` <span class="sep">·</span> <a class="author-link" href="${esc(secondaryContact.url)}" target="_blank" rel="noopener">${esc(secondaryContact.label)} ↗</a>` : ""}`
-    : esc(me.name || "");
+  const SOCIAL_ICONS = {
+    linkedin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+    x: `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+  };
+  const socialLinks = (me.contact || [])
+    .filter(c => SOCIAL_ICONS[c.label.toLowerCase()])
+    .map(c => `<a class="icon-link" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="${esc(c.label)}" title="${esc(c.label)}">${SOCIAL_ICONS[c.label.toLowerCase()]}</a>`)
+    .join("");
+  $("author-credit").innerHTML = `${me.name ? `<span class="author-name">${esc(me.name)}</span>` : ""}${socialLinks ? `<span class="author-icons">${socialLinks}</span>` : ""}`;
 
   // ---------- rail: workshops ----------
   $("legend").innerHTML = days.map(d => `<div class="day">${esc(d)}</div>` + WS.filter(w => w.day === d).map(w => {

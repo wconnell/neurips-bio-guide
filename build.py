@@ -481,7 +481,7 @@ def main() -> None:
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (
         tpl.replace("/*__DATA__*/null", data)
-        .replace("__TITLE__", html.escape(f"{cfg['conference']} Life-Science Workshops"))
+        .replace("__TITLE__", html.escape(f"{cfg['conference']} Bio Workshops"))
     )
     Path(a.out).write_text(page)
     print(f"{len(papers)} unique papers ({raw_count} acceptances, {cross_listed} cross-listed), {meta['k']} clusters, {meta['embedding']}, {a.method} -> {a.out}")

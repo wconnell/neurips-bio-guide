@@ -1,6 +1,6 @@
-# NeurIPS life-science workshop guide
+# NeurIPS bio workshop guide
 
-A yearly semantic map of the papers at the NeurIPS life-science workshops, published on GitHub Pages.
+A yearly semantic map of the papers at the NeurIPS bio workshops, published on GitHub Pages.
 Each paper is embedded (Sentence-BERT `all-MiniLM-L6-v2` on `title + keywords + abstract`, ordered so keywords are never truncated by the 256-token window), projected to 2D (UMAP by default, PCA-aligned with isotropic scaling; PCA or t-SNE via `layout`), and clustered (KMeans, labeled with title/keyword-weighted distinctive terms via document-frequency log-likelihood). Cross-listed papers accepted at multiple workshops are merged into a single point while preserving every workshop appearance. Click a paper to highlight its cluster and semantic nearest neighbors. The index below the map groups papers by topic cluster.
 
 Same idea as the [2024 AIDrugX map](https://wconnell.github.io/aidrugx/), widened to several workshops.

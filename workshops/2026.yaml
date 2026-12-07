@@ -1,4 +1,4 @@
-# NeurIPS life-science workshop guide — per-year config.
+# NeurIPS bio workshop guide — per-year config.
 # Next year: copy this file to workshops/<year>.yaml and edit. Nothing else changes.
 year: 2026
 conference: NeurIPS 2026
@@ -39,7 +39,7 @@ topics:
 
 me:
   name: Will Connell
-  tagline: Find me at the life-science workshops in Sydney
+  tagline: Find me at the bio workshops in Sydney
   days: [Fri Dec 11, Sat Dec 12]
   topics:
     - AI for drug discovery and translation
