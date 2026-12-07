@@ -496,17 +496,16 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
   .mapcol { position: static; height: clamp(330px, 86vw, 430px); min-height: 0; }
   .mapwrap { touch-action: pan-y; }
   .mapwrap.zoomed { touch-action: none; }
-  .mapwrap.idle .pt path.sym { opacity: .88; }
+  .mapwrap.idle .pt path.sym { opacity: .42; }
   .map-hud-tl { top: 10px; left: 12px; }
   .stat-chip { padding: 3px 8px; font-size: 11px; }
   .pill { padding: 3px 8px; font-size: 11px; }
   .clearbtn { padding: 3px 8px; font-size: 11px; }
   .map-hud-br { right: 12px; bottom: 10px; }
-  .clabel .lbg { display: none; }
-  .clabel text { paint-order: stroke; stroke: var(--canvas); stroke-width: 3.5px; stroke-linejoin: round; }
-  .clabel .l1 { font-size: 9.5px; font-weight: 600; }
+  .clabel .l1 { font-size: 10px; font-weight: 600; }
   .clabel .l2 { display: none; }
-  .clabel { filter: none; }
+  .clabel .lbg { stroke-width: 1px; fill-opacity: .92; }
+  .clabel { filter: drop-shadow(0 1px 2px rgba(15,20,25,.06)); }
   .drawer { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 74vh; transform: translateY(20px); }
   .index { padding: 22px 14px 18px; }
   .index > header h2 { font-size: 16px; }
@@ -623,6 +622,10 @@ const DATA = /*__DATA__*/null;
   const $ = id => document.getElementById(id);
   const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
   const ctitle = c => cap(clusters[c]?.title || clusters[c]?.label || `Topic ${Number(c) + 1}`);
+  const cshort = c => {
+    const t = ctitle(c).split(/\s+&\s+/)[0];
+    return t.split(/\s+/).slice(0, 2).join(" ");
+  };
   const csub = c => clusters[c]?.subtitle || "";
   const cname = c => { const t = ctitle(c), s = csub(c); return s ? `${t} · ${s}` : t; };
   const fmtN = n => n.toLocaleString("en-US");
@@ -988,44 +991,42 @@ const DATA = /*__DATA__*/null;
     const boxes = [];
     clusterOrder.forEach(c => {
       const info = clusters[c];
+      const compact = W < 640;
       const g = mk("g", { class: "clabel" });
       const t1 = mk("text", { class: "l1", y: 0 });
-      t1.textContent = ctitle(c);
+      t1.textContent = compact ? cshort(c) : ctitle(c);
       g.appendChild(t1);
       const sub = csub(c);
-      if (sub) {
+      if (sub && !compact) {
         const t2 = mk("text", { class: "l2", y: 15 });
         t2.textContent = sub;
         g.appendChild(t2);
       }
       lg.appendChild(g);
       const bb = g.getBBox();
-      const compact = W < 640;
-      const padX = compact ? 3 : 11, padY = compact ? 2 : 7;
-      if (!compact) {
-        const rect = mk("rect", {
-          class: "lbg",
-          x: (bb.x - padX).toFixed(1),
-          y: (bb.y - padY).toFixed(1),
-          width: (bb.width + padX * 2).toFixed(1),
-          height: (bb.height + padY * 2).toFixed(1),
-          rx: 7,
-        });
-        g.insertBefore(rect, t1);
-      }
+      const padX = compact ? 6 : 11, padY = compact ? 3.5 : 7;
+      const rect = mk("rect", {
+        class: "lbg",
+        x: (bb.x - padX).toFixed(1),
+        y: (bb.y - padY).toFixed(1),
+        width: (bb.width + padX * 2).toFixed(1),
+        height: (bb.height + padY * 2).toFixed(1),
+        rx: compact ? 5 : 7,
+      });
+      g.insertBefore(rect, t1);
       const w = bb.width + padX * 2, h = bb.height + padY * 2;
-      const margin = compact ? 6 : 16;
+      const margin = compact ? 8 : 16;
       const x0 = Math.min(Math.max(sx(info.x), w / 2 + margin), W - w / 2 - margin);
-      const y0 = Math.min(Math.max(sy(info.y), compact ? 42 : 64), H - (compact ? 38 : 60));
+      const y0 = Math.min(Math.max(sy(info.y), compact ? 44 : 64), H - (compact ? 42 : 60));
       let bx = x0, by = y0;
-      const gap = compact ? 4 : 10;
+      const gap = compact ? 6 : 10;
       const overlaps = (x, y) => boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + gap && Math.abs(b.y - y) < (b.h + h) / 2 + gap);
       if (overlaps(bx, by)) {
-        outer: for (let r = compact ? 10 : 18; r <= 200; r += compact ? 8 : 14) {
+        outer: for (let r = compact ? 12 : 18; r <= 200; r += compact ? 10 : 14) {
           for (let a = 0; a < 12; a++) {
             const ang = (a * Math.PI * 2) / 12;
             const cx = Math.min(Math.max(x0 + Math.cos(ang) * r, w / 2 + margin), W - w / 2 - margin);
-            const cy = Math.min(Math.max(y0 + Math.sin(ang) * r * 0.72, compact ? 42 : 64), H - (compact ? 38 : 60));
+            const cy = Math.min(Math.max(y0 + Math.sin(ang) * r * 0.72, compact ? 44 : 64), H - (compact ? 42 : 60));
             if (!overlaps(cx, cy)) { bx = cx; by = cy; break outer; }
           }
         }
