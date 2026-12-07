@@ -1,15 +1,13 @@
-name: Collect, build, deploy
+name: Build and deploy
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"   # every 6 hours; papers trickle in before the workshops
   workflow_dispatch:
     inputs:
       year:
         description: "Guide year (workshops/<year>.yaml)"
         required: false
   push:
-    branches: [main]
+    branches: [main, master]
     paths: ["workshops/**", "build.py", "collect.py", "site/template.html", "data/**"]
 
 permissions:

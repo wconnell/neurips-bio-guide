@@ -1,6 +1,1127 @@
 {
  "workshop": "asci",
  "venue_id": "NeurIPS.cc/2026/Workshop/ASCI",
- "collected_at": "2026-12-06T23:41:50+00:00",
- "papers": []
+ "collected_at": "2026-12-07T01:27:12+00:00",
+ "papers": [
+  {
+   "id": "asci-8afd56d1de",
+   "workshop": "asci",
+   "title": "364 Slides a Shift, Not 222, on the GPU You Already Own: A Deployment Card for Cancer Pathology Foundation Models at Hospital Scale",
+   "authors": [
+    "Manpreet Singh"
+   ],
+   "affiliations": [
+    []
+   ],
+   "abstract": "Cancer pathology foundation models (FMs) are compared almost entirely on area under the curve on retrospective cohorts, where competitive backbones now differ in the third decimal place. That is not the number a pathology department decides on. A department decides on how many slides a card clears in a shift, how many cards it must therefore buy, what the recurring energy bill is, whether the capability survives whichever accelerator procurement supplied, and above all whether protected health information has to leave the building. We argue that the reporting gap, not the accuracy gap, is what currently separates cancer pathology FMs from clinical impact, and we propose a deployment card: five axes, reported jointly on one declared clinical workload, in units a department already plans in. We fill the card in end to end on a real ~12,400-tile clinical slide, across three ViT backbones spanning an order of magnitude in size (DINO ViT-S, UNI, Virchow), on both an NVIDIA H100 and an AMD MI300X, using fused inference operators written once and run unmodified on either vendor. For UNI, one card goes from 222 to 364 slides per 8-hour shift on NVIDIA and 224 to 348 on AMD, energy per slide halves, cost per slide falls by 1.64-2.02x on NVIDIA and 1.55-1.92x on AMD under any electricity rate or amortization schedule, and across four cancer cohorts every |dAUC| is at most 0.001 with mean embedding cosine 0.9998. Read in departmental units the result stops being a benchmark and becomes a procurement fact: a 2,000-slide day that needed ten on-premises cards needs six. It is also a research budget. Continual adaptation after a backbone refresh, and few-shot work on rare cancers and emerging biomarkers, both begin by re-encoding a retrospective archive; for 100,000 slides that falls from 150 GPU-days to 92, and from 2,020 to 1,000 kWh. Weights, numeric precision and diagnostic heads are unchanged by design, so a site can assess the change under its own software change-control and validation procedures rather than as a change to the validated model. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://neurips.cc/virtual/2026/172069",
+   "pdf": null
+  },
+  {
+   "id": "IRqx5r3CXJ",
+   "workshop": "asci",
+   "title": "Attention Is Not the Only Readout: A Free Localization Signal in Trained MIL Models, and the Regime Where It Fails",
+   "authors": [
+    "Maulik Shah",
+    "Swapnil Bhat",
+    "Devansh Lalwani",
+    "Rimlee Dutta"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "A weakly supervised multiple-instance learning (MIL) model is trained only on slide-level labels, yet is routinely asked which regions of the slide carry the evidence. The field's standard answer is the attention map. We show that it is only one of several per-patch maps already contained in a trained model, that it is usually the weakest of them, and that, across most of our experimental grid, the choice of readout changes measured localization more than the choice of architecture. Three maps can be extracted from identical trained weights with no retraining, no added parameters, and no annotations. The first is the attention weight assigned to each patch. The second, proposed in prior work, is each patch's attention-weighted contribution to the slide prediction. The third, which we advocate, applies the model's own slide classifier independently to each patch embedding and requires only a single matrix multiplication. We compare all three under a unified protocol across two pathology foundation-model encoders (UNI and Virchow2, extracted on identical patch grids), two MIL architectures (ABMIL and CLAM-SB), and three cohorts spanning two organs, scoring every map against public pixel-level annotations. Each configuration is trained with five random seeds (three on PANDA), and readouts are compared using paired bootstrap and Wilcoxon tests over slides. On Camelyon16, reading ABMIL through the classifier rather than attention raises the per-slide patch AUC from 0.847 to 0.978 (+0.131, 95% CI [+0.099, +0.168]), outperforming attention on 96% of slides and reducing the proportion of slides localized below 0.9 AUC from 58% to 6%. The same models applied to Camelyon17, five centres removed from training, show the largest gains on the smallest and most difficult lesions: isolated tumour cells improve from 0.881 to 0.986 (across the 11 of 16 scorable ITC slides), micrometastases from 0.841 to 0.961, compared with only +0.047 on macrometastases. Replacing ABMIL with CLAM-SB while keeping the readout fixed changes the same metric 1.7 to 4.0 times less. The gap is not an artefact of checkpoint selection. Evaluated across eleven training checkpoints, attention localization peaks after a single epoch (0.946) and then declines monotonically to 0.850, whereas the classifier readout remains stable throughout training (0.954–0.979). Consequently, the performance gap grows from +0.011 to +0.127 as the slide-level objective converges, and at no checkpoint does attention become the better readout. The advantage is not universal. Across 1,187 annotated prostate biopsies, the ordering reverses for ABMIL, with attention outperforming the classifier (0.832 vs. 0.756), while the classifier remains superior for CLAM-SB (0.822 vs. 0.791). To compare cohorts of differing difficulty on a common scale, we train a supervised patch classifier using training-slide annotations and express every readout as its chance-corrected recovery of that reference. Attention remains within a narrow 14-point band (68–81%) across every cohort, encoder, and architecture, whereas the classifier readout spans 40 points, ranging from 95–99% on lymph node datasets to 60–75% on prostate. This difference characterizes how the regimes differ rather than explaining why. Finally, we show that two cross-slide normalization conventions, both defensible and neither typically reported, reverse the lesion-level FROC ranking in three of four experimental settings despite using identical model checkpoints. We recommend that localization studies explicitly report the readout used, include at least one alternative readout, and benchmark both against a supervised reference. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172045",
+   "pdf": null
+  },
+  {
+   "id": "IIzULFE92f",
+   "workshop": "asci",
+   "title": "Auditing Reporting Practices in Cancer Pathology Foundation Model Papers: A Reproducible Rubric and Checklist",
+   "authors": [
+    "Yuvanguru Balagurumoorthy"
+   ],
+   "affiliations": [
+    []
+   ],
+   "abstract": "Foundation models for computational pathology are introduced and compared at a fast pace, but the literature reporting them has not itself been audited for whether these comparisons rest on adequate evaluation practice. We conduct a structured audit of 64 papers that introduce or benchmark a cancer pathology foundation model, drawn from a stated, reproducible multi-angle search over arXiv, medRxiv/bioRxiv, and major venues (NeurIPS, CVPR, MICCAI, Nature-family journals) spanning 2022-2026. Each paper is scored against a 7-item rubric fixed before any paper was read, covering external validation, unit-of-analysis leakage checks, scanner/stain/site confound disclosure, label provenance and review, variance reporting, prospective framing, and code/weight availability; a blind independent re-scoring of a random 21-paper subsample gives 85.7% exact agreement and quadratic-weighted kappa=0.86. External validation and variance reporting are more common than expected (67% [95% CI 55-77] and 55% [43-66] of papers fully meet them), but two practices are rare field-wide: only 5% [2-13] document a labeling protocol with pathologist review or adjudication, and only 2% [0-8] include any prospective or externally time-split validation, with 89% [79-95] neither performing nor flagging the absence of one. Both gaps survive leave-one-group-out and access-level sensitivity analyses. Two further results bear on what happens next: adherence is statistically flat between 2022-2024 and 2025-2026 (no criterion improves after correction for multiple comparisons), and peer-reviewed papers score no better than preprints - so neither time nor peer review is currently closing these gaps. We release the rubric, the full per-paper coding, and a minimal reporting checklist as concrete artifacts for authors and reviewers. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172047",
+   "pdf": null
+  },
+  {
+   "id": "mD2Cb5rqWd",
+   "workshop": "asci",
+   "title": "Beyond Segmentation Accuracy: Evaluating Biological Fidelity in Spatial Pathology",
+   "authors": [
+    "Nevenka Dimitrova",
+    "Marjan Stoimchev",
+    "Aveline Filliol",
+    "Sara Flowers",
+    "Anthony Cipriano",
+    "Pranav Suresh",
+    "Paul Romesser",
+    "Scott Lowe"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Multiplex immunofluorescence (MxIF) resolves cellular identity, state, and spatial organization within tumor tissue, enabling higher-order representations of cancer ecosystems including immune infiltration, multicellular neighborhoods, and tissue niches. Yet these analyses depend on a deceptively simple first step: accurately identifying individual cells. Segmentation errors can alter marker quantification, cellular phenotypes, cell–cell relationships, and ultimately the spatial organization inferred from an image. Consequently, improvements in conventional segmentation benchmarks matter biologically only if they propagate to more faithful representations of the tumor microenvironment. We test this relationship directly using an expert-curated benchmark of more than 21,000 annotated cells under a leave-slide-out protocol. We compare a domain-specific self-supervised encoder, adapted to multiplex tissue imaging, with supervised, microscopy-specific, prompted generalist, and general-purpose vision models, and pass every method’s predicted cells through an identical downstream pipeline. We evaluate fidelity across four levels: cell segmentation, phenotype assignment, spatial neighborhood structure, and tumor–immune organization. The resulting hierarchy reveals that these levels do not improve in lockstep. Cellular phenotype assignment is comparatively robust to segmentation differences, whereas missed cells increasingly disrupt neighborhood structure and tumor–immune interactions. As a stringent spatial-interaction test, tumor–CD8+ contact recovery is poorly predicted by conventional segmentation quality (Panoptic Quality: ρ = 0.20), while errors specifically at tumor–immune interfaces are strongly associated with contact fidelity (ρ = −0.80). Methods with nearly identical segmentation accuracy can therefore produce substantially different biological representations. These results argue that cell segmentation for spatial pathology should be evaluated not only by boundary and instance accuracy, but also by preservation of the biological relationships that downstream analyses are intended to measure. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172017",
+   "pdf": null
+  },
+  {
+   "id": "PN5HPT1KTF",
+   "workshop": "asci",
+   "title": "Can Your Benchmark Tell First from Second? Reporting Resolution in Pathology Model Evaluation",
+   "authors": [
+    "Raj Patel",
+    "Poojak Patel"
+   ],
+   "affiliations": [
+    [],
+    []
+   ],
+   "abstract": "Pathology foundation models (PFMs) are increasingly selected for downstream clinical use on the basis of leaderboard position: model A is preferred over model B because it reported a higher area under the receiver operating characteristic curve (AUC) on a benchmark cohort. We ask a question that precedes any comparison of models, and that a benchmark can answer about itself: can this evaluation cohort tell first place from second? We call that property the resolution of a benchmark, the smallest performance difference its cohort can distinguish from sampling noise. We treat the leaderboard as an estimator, measure its sampling distribution by resampling evaluation cohorts, and study resolution as a protocol-level property governed by cohort size, performance gap, prevalence, and the correlation between model predictions on shared cases. We deliberately separate the evaluation protocol from PFM architecture: real-data experiments use fixed prediction pipelines on two pathology-derived cytopathology cohorts (569 and 683 fine needle aspirate cases) with different feature and annotation protocols, and calibrated simulations isolate the same quantities in the regime where PFMs are compared. A 200-case cohort recovers the reference top-ranked pipeline only 41 to 57 percent of the time, orderings separated by less than 0.01 AUC reverse on 21 percent of resampled cohorts, and a paired DeLong test between the top two entries reaches significance in at most 1 percent of draws at any size we study, while coarse discrimination survives: pairs separated by more than 0.05 AUC reverse at most 0.7 percent of the time. Resolution is also being wasted. Model scores on shared cases are strongly correlated (median 0.784), yet comparing per-model intervals rather than a paired interval on the difference inflates interval width by a median factor of 2.01, which in simulation turns 0.78 power into 0.13 at a 0.02 AUC gap and 1000 cases, so benchmarks can extract substantially more resolution from data they already hold. Our deliverable is a four-item Resolution Report, adoptable without collecting a single new case, so that a leaderboard states not only who ranks first, but whether its cohort could tell first from second. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172037",
+   "pdf": null
+  },
+  {
+   "id": "asci-cabc5449cf",
+   "workshop": "asci",
+   "title": "Community Learning Ledgers for Cancer Navigation in Small Island Developing States",
+   "authors": [
+    "Allana Roach",
+    "Amy Amow",
+    "Rajini Haraksingh",
+    "Nicholas Archer",
+    "Elena Cyrus",
+    "Alexander Newton Evans",
+    "Neville Calleja",
+    "Robertico Croes",
+    "Irman Forghani",
+    "Anil Bajnath",
+    "Dexter Hadley"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://asci.artificialintelligencepathology.org/papers/RoachAmow2026",
+   "pdf": null
+  },
+  {
+   "id": "Gs7BZ9XI3r",
+   "workshop": "asci",
+   "title": "Contrastive fine-tuning against stain and scanner bias improves robustness and downstream performance across pathology foundation models",
+   "authors": [
+    "Ryan Kim",
+    "Hassan Muhammad",
+    "Anish Dulal",
+    "Paul Steven Scotti",
+    "Tanishq Mathew Abraham"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Histopathology foundation models achieve strong performance across diverse downstream tasks, yet their representations have been shown to encode scanner- and site-specific biases, creating generalization gaps and potentially limiting real-world utility. We introduce SPECTRA (Scanner and Pathology Embedding Contrastive Tuning for Robust Alignment), a model-agnostic contrastive learning framework which explicitly encourages scanner- and stain-robust representations, to optimize performance and generalization on downstream applications. Using parameter-efficient LoRA adapters trained on matched multi-scanner and multi-stain whole-slide images sourced from the PLISM dataset, our method aligns representations of same-location, different-scanner regions while repelling different-location, same-scanner regions. SPECTRA improved PathoROB robustness index, gene-expression prediction on HEST, slide-level classification AUC on CPTAC, and held-out PLISM retrieval for every model. Overall tile-level classification on THUNDER also improved, with exceptions for segmentation and calibration tasks. We open-source our training and evaluation codebases and release adapters and model weights for selected backbones. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172049",
+   "pdf": null
+  },
+  {
+   "id": "bcQAiBjmgf",
+   "workshop": "asci",
+   "title": "Efficient Representations for Whole Slide Image Classification",
+   "authors": [
+    "Ravi Kant Gupta",
+    "Shambhavi Shanker",
+    "Dharani Dadi",
+    "Amit Sethi"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "The advent of digital pathology has transformed diagnostic and research capabilities, of- fering unprecedented insights through the analysis of high-resolution whole slide images (WSIs). However, the gigapixel size and complexity of WSIs present significant compu- tational challenges. To address this, we propose a scalable and efficient pipeline for WSI classification that integrates patch-based feature extraction, clustering, and advanced repre- sentation techniques. Our methodology begins by extracting features from patches identified based on their pathological significance using deep feature embeddings from a pre-trained convolutional neural network (CNN) fine tuned on a histology dataset under noisy labels. This approach ensures that the extracted features are robust and tailored to histopatho- logical patterns despite the inherent noise in the training data. These embeddings are then clustered using K-means clustering to group semantically similar regions. To represent these clusters effectively, we experimented with two strategies: first, using the cluster mean to summarize each cluster; and second, employing Fisher vector (FV) encoding to model the distribution of patch embeddings within clusters using a parametric Gaussian mixture model (GMM). The resulting high-dimensional feature vector encapsulates both local and global tissue structures, enabling robust classification of WSIs. This approach significantly reduces computational overhead while maintaining high accuracy, as validated across mul- tiple datasets. Our innovative framework combines the precision of Fisher vectors with the scalability of clustering, establishing an efficient and precise solution for WSI analysis that advances the practical application of digital pathology in medical diagnostics and research. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172025",
+   "pdf": null
+  },
+  {
+   "id": "kBQM1dHfYK",
+   "workshop": "asci",
+   "title": "Enhancing Clinical Interpretability in Whole Slide Imaging via Pathology Foundation Models and Attribute-based MIL",
+   "authors": [
+    "Fatemeh Hadizadeh",
+    "Mahsa Jalali"
+   ],
+   "affiliations": [
+    [],
+    []
+   ],
+   "abstract": "Digital Pathology and Whole Slide Imaging (WSI) present significant computational challenges due to their gigapixel resolution. While Multiple Instance Learning (MIL) is the standard paradigm, current frameworks often rely on generic image encoders (e.g., ResNet-50), which act as black boxes and fail to capture complex pathological morphologies. In this work, we integrated state-of-the-art Pathology Foundation Models (specifically UNI2-h) with the AttriMIL framework to classify non-small cell lung cancer (TCGA-NSCLC). We successfully engineered a data harmonization pipeline to project high-dimensional semantic embeddings ( D = 1536 ) into the framework's native latent space, while independently constructing a structured k -Nearest Neighbor ( k -NN) spatial graph capturing physical tissue topology. Operating under severe hardware and infrastructure limitations, our optimized pipeline demonstrated unprecedented data efficiency and accelerated training dynamics, converging to an optimal state in just 18 epochs using only half the standard training data. Evaluated on a strictly isolated patient-level hold-out set of unseen WSIs via Monte Carlo bootstrapping, our approach achieved a state-of-the-art AUC-ROC of 0.9742 ± 0.0063 and an Accuracy of 0.9220 ± 0.0116 . Furthermore, we developed a comprehensive Vision-Language Clinical Alignment strategy utilizing NLP and Point-Biserial correlation, complemented by a qualitative morphological validation pipeline for clinical hallmarks like keratinization and necrosis, proving the clinical interpretability of our model. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172019",
+   "pdf": null
+  },
+  {
+   "id": "LSZsSPM4oW",
+   "workshop": "asci",
+   "title": "Evaluating Pathology Foundation Models for Grading Cervical Cancer Precursor Lesions",
+   "authors": [
+    "Abdulkadir Albayrak",
+    "Ahmet Said Saglam",
+    "Selcan Yagmur Atak",
+    "Mine Elif Karslıgil"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Evaluating Pathology Foundation Models for Grading Cervical Cancer Precursor Lesions Background: Pathology foundation models (PFMs) such as UNI, Virchow/Virchow2, Prov-GigaPath, CONCH, Phikon, etc., are visual transformers which are self-supervised, and pre-trained on hundreds of thousands to millions of whole-slide images (WSIs) image patches. PFMs have shown that they are promising replacements for task specific architectures within computational pathology. PFMs produce task-agnostic embeddings of a given image, which have proven to provide strong transferability across diagnostic and prognostic endpoints when minimally fine-tuned with few task-specific exemplars. Cervical intraepithelial neoplasia (CIN) grading is a challenging case for many transfer learning scenarios, as boundaries in grading are continuously variable rather than discrete; even expert pathologists show significant inter- and intra-observer variability when grading CIN/SIL, making them good candidates for tools that assist in more reproducible and consistent grading. Although PFMs are now abundant, league-controlled, head-to-head comparisons on cervical histopathology grading are still lacking. Methods: Eighteen publicly available PFMs were benchmarked as frozen pre-trained extractors of patch-level embeddings for CIN grading. Cross-validation of 5 patient groups was implemented on 49 patients (949 patches) to ensure that no patient’s patches appeared in both train and test. The models’ embeddings were assessed with 4 different probing methods: logistic regression (LR), k-nearest neighbors (k-NN, k=20), a linear layer, and a one-hidden-layer MLP. The models were trained and early stopping were implemented on a different patient split. The models were evaluated on their balanced accuracy (BA), macro-F1 (m-F1), and macro-Area Under the Receiver Operating Characteristic Curve (m-AUROC). Results: The strongest-performing models—virchow2, gigapath, kaiko vitb16, conch, kaiko vitb8, and kaiko vitl14—achieved balanced accuracies between 54.2% and 56.6% when evaluated with logistic-regression probing, compared with a 25% chance level. Across the 18 models, the MLP and logistic-regression probes each produced the best result for 8 models, while k-NN and the plain linear probe were each best for only one model. The confusion patterns were also fairly consistent across the best-performing models. Grades 0 and 3 were generally well distinguished, whereas most of the errors occurred between the two intermediate grades. Macro-AUROC (one-vs-rest, four-class average) for the top 6 models ranged from 79.9% to 81.9% (virchow2: 81.9%, gigapath: 81.1%, kaiko vitb16: 81.5%, conch: 81.3%, kaiko vitb8: 80.7%, kaiko vitl14: 79.9%), placing all evaluated models in the \"good discrimination\" band and considerably closer together than their balanced-accuracy spread alone would suggest. This AUROC–balanced-accuracy gap (~80% vs. ~55%) indicates that embeddings reliably rank patches by grade likelihood even when the corresponding hard 4-way classification decision is less consistent, consistent with the adjacent-grade (1↔2) confusion observed across models. Embedding dimensionality also appeared to have only a weak relationship with downstream accuracy. In particular, several encoders with fewer than 1,000 dimensions performed as well as or better than the largest model evaluated, which had a 3,072-dimensional embedding. Future Work: Future work will focus on several main tasks. First, we plan to address class imbalance more directly using approaches such as class-balanced or focal losses and resampling. We will also consider metrics that provide more detailed information about class-specific performance, including macro-averaged measures and per-class calibration statistics, rather than relying on balanced accuracy alone. These approaches may help reduce the errors involving the intermediate grades, particularly because some of these classes contain fewer samples. Second, we plan to reformulate the classification task using the clinically standard three-tier Squamous Intraepithelial Lesion (SIL) framework: Normal, Low-grade SIL, and High-grade SIL. This would consolidate the current four CIN grades into a simpler and potentially more clinically actionable target. The revised task will be evaluated using ordinal-aware measures, such as quadratic-weighted kappa, alongside balanced accuracy and AUROC. This formulation may better reflect established clinical decision thresholds while also accounting for the ordered nature of the grading categories. Third, the dataset's dual-pathologist annotations will be used to quantify inter-observer variability (Cohen's/weighted kappa, percent agreement by grade) and to test whether model errors preferentially fall on patches where the two pathologists themselves disagreed — a step toward benchmarking PFM-based grading against a clinically realistic, rather than single-rater, reference standard. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172041",
+   "pdf": null
+  },
+  {
+   "id": "PzgwiRyMxx",
+   "workshop": "asci",
+   "title": "Evidence-Gated Claim Ledgers: A Reporting Standard for Pathology Foundation Models",
+   "authors": [
+    "Enrique Zueco",
+    "David Scott Lewis",
+    "Haley Yi"
+   ],
+   "affiliations": [
+    [],
+    [],
+    []
+   ],
+   "abstract": "Pathology foundation models underwrite clinical-adjacent decisions across grading, subtype prediction, and biomarker inference, yet the field has no shared surface for recording what a model asserted about an individual slide and what verdict a common standard would assign to that assertion. Current practice reports aggregate metrics and cites confidence scores that carry no shared operational meaning across backbones. We introduce EGCL — Evidence-Gated Claim Ledgers — a lightweight, model-agnostic reporting standard for per-slide pathology-FM outputs. EGCL treats every prediction as a typed Claim, routes it through an Evidence Gate that returns a Verdict from a four-value release-policy vocabulary (SUPPORTED, UNSUPPORTED, NOT_APPLICABLE, CONTESTED), and persists the outcome to an append-oriented Claim Ledger. An Anti-Fabrication Guard refuses to release any downstream artefact whose numeric claims cannot be resolved to a SUPPORTED ledger entry or a declared ledger aggregation. On the public PANDA prostate cohort with the Phikon-v2 backbone we demonstrate an existence proof: on an N=500 cohort evaluated out-of-fold, the verdict vocabulary separates operationally. Under attention pooling (ABMIL) the gate releases 90 slides at SUPPORTED accuracy 0.811, whose 95% Wilson interval [0.718, 0.879] does not overlap CONTESTED [0.412, 0.514]; a simple mean-pool head releases only 9 slides (coverage 1.8%, accuracy 0.778) and is reported as the low-coverage floor. Both orderings of per-verdict subset accuracy run SUPPORTED > CONTESTED > the head's own full-cohort balanced-accuracy base rate > UNSUPPORTED — the ordering a calibrated model should produce, which is the sanity check the gate must pass rather than a gain it creates. The gate is stable across three MIL heads (mean-pool, ABMIL, CLAM-SB). The standard also surfaces a clinically-critical blind spot aggregate metrics hide: the SUPPORTED channel is class-monopolised by benign predictions under both heads — all 9 mean-pool releases and 83 of 90 under ABMIL — so it releases 2 and 15 missed cancers respectively. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172035",
+   "pdf": null
+  },
+  {
+   "id": "e8CiL6J8vN",
+   "workshop": "asci",
+   "title": "From Clinical to Preclinical: Transfer and Interpretability of a Human Pathology Foundation Model in Rabbit Histology",
+   "authors": [
+    "Mahsa Geshvadi",
+    "Justina Bonaventura",
+    "Sarang Joshi",
+    "Funda Durupinar",
+    "Allison Payne",
+    "Beatrice Knudsen"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Research involving non-human species is fundamental to preclinical drug discovery and toxicological assessment. In this study, we evaluate the transferability of a pathology foundation model—previously demonstrated mainly in human diagnostic tasks—to rabbit histopathology at 5 × magnification, establishing, to our knowledge, the first performance baseline in this domain. We evaluate frozen UNI2-h embeddings on a new dataset of ∼ 1 , 000 rabbit whole-slide images acquired at 5 × magnification from 17 animals inoculated with VX2 tumor cells and treated with high-intensity focused ultrasound. Five of these slides, each from a different animal, are densely annotated across muscle, necrosis, immune infiltrate, and mixed categories. Linear probes trained on those five slides under leave-one-animal-out cross-validation perform multi-label classification of three tissue categories at macro-F1 0.84 and macro-AUROC 0.97, and predict QuPath-derived cell counts at R 2 = 0.89 (per-animal range 0.85 to 0.95), despite simultaneous shifts in species and resolution. These results characterize how far human-trained representations extend to preclinical rabbit histology, and whether low-magnification archives can be analyzed without rescanning. The black-box nature of these embeddings limits their interpretability. To address this, we train a sparse autoencoder (SAE) on UNI2-h embeddings from five million rabbit H\\&E tiles, decomposing them into sparse, interpretable features corresponding to distinct biological characteristics. Extending Le et al. (2025) to a non-human species at low magnification, we identify latents whose activation correlates with QuPath-derived cell counts even at 5 × magnification. In a separate exploratory analysis of tumor and immune-cell-rich regions, we find that some features activate selectively in immune-cell-rich regions, whereas others activate selectively in tumor regions, enabling these tissue categories to be distinguished through individual SAE features. These findings provide evidence that a pathology foundation model pretrained on large-scale human clinical histology contains transferable biological representations that capture meaningful structures in rabbit tissue, and offer an interpretable framework for preclinical digital pathology. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172021",
+   "pdf": null
+  },
+  {
+   "id": "8BhSZbCYU8",
+   "workshop": "asci",
+   "title": "From Patches to Whole-Slide Images: Robustness Analysis of Pathology Foundation Models",
+   "authors": [
+    "Najma Moalin",
+    "Fayyaz ul Amir Afsar Minhas",
+    "Dheyey Yajnik",
+    "Mark Eastwood",
+    "Amina Asif"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Pathology foundation models have achieved strong performance across histopathology tasks, but reliable clinical use requires robustness beyond clean test data. Robustness analysis is also relevant to model development because self-supervised training often relies on perturbation-based invariance, meaning poorly tolerated transformations may reveal weaknesses in learned representations and inform future augmentation choices. A combined evaluation was conducted at both patch and whole-slide image levels to examine how pathology foundation models respond to image degradation, distribution shift and spatially heterogeneous corruption. At patch level, twelve pathology foundation models and ResNet baselines were evaluated across clinically motivated perturbations and deliberately dissimilar data splits, revealing substantial variation in robustness between model families and showing that larger model size alone does not guarantee stronger robustness or generalisation. Whole-slide robustness was then evaluated for oestrogen receptor (ER) and progesterone receptor (PR) prediction using 1,006 diagnostic H&E whole-slide images from TCGA-BRCA. Six frozen encoders, Virchow2, Phikon, Phikon-v2, Kaiko ViT-B/8, RetCCL and ResNet18, were combined with target-specific Attention-MIL and evaluated using five-fold patient-level cross-validation. Classification heads were trained on clean data and kept fixed during robustness testing so that changes in performance reflected sensitivity to image corruption. Virchow2 achieved the strongest clean whole-slide performance, with ER AUROC of 0.908 ± 0.029 and PR AUROC of 0.807 ± 0.034, although clean performance did not consistently correspond to greater robustness. Across perturbation sweeps, mild degradation was generally well tolerated before performance declined more sharply at higher severities, with the onset and magnitude of deterioration varying across encoders and perturbation types. Gaussian blur showed little deterioration at lower tested severities followed by substantially larger losses at stronger settings, while stain perturbations were generally stable at low severities before deterioration became apparent from approximately a one-stop concentration shift. Spatial analysis further showed that whole-slide robustness depended on both the extent and spatial organisation of corruption. At 75% coverage, spatially clustered corruption produced lower AUROC than randomly distributed corruption in 31 of 36 comparisons across six encoders, three perturbation types and two prediction targets. Joint severity-and-extent analysis also showed mean harmful decision-flip rates increasing from approximately 5.7% at 25% coverage to 31.7% at full coverage. Together, these findings show that pathology foundation model robustness depends on model design, perturbation severity, spatial extent and data distribution, while systematic perturbation analysis may inform both model evaluation and future self-supervised training. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172065",
+   "pdf": null
+  },
+  {
+   "id": "wrD3jWD7Wf",
+   "workshop": "asci",
+   "title": "Grid Inference for Interactive Segmentation of Lung Tumors in CT with Deep Learning",
+   "authors": [
+    "Miguel Sepúlveda-Gonzalez",
+    "Guillermo Cabrera-Vives",
+    "Constanza Vásquez-Venegas",
+    "Roberto Rojas-Pizarro",
+    "Steffen Hartel",
+    "Gonzalo Rojas",
+    "Gonzalo Pereira",
+    "María F. Eyssautier",
+    "Julio Godoy del Campo"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Accurate delineation of lung lesions in computed tomography (CT) is crucial for tumor assessment, treatment planning, and quantitative analysis. However, manual segmentation is time-consuming, particularly in patients with multiple lesions, whereas automated methods may require substantial manual correction. Among interactive segmentation approaches, click-based methods provide a practical way for clinicians or trained users to guide lesión delineation through a limited number of interactions. Minimizing user interactions while preserving accurate lesion boundaries is therefore essential for efficient clinical workflows. We propose an interactive segmentation framework that combines positive clicks within the lesion, negative clicks on the background, and block-wise inference. We adapt “Efficient Mask Correction for Click-Based Interactive Image Segmentation”, originally developed for natural RGB images, to axial CT slices. We add a convolutional neural network after the final layer of the original model, with only the newly introduced parameters trained while the original model remained frozen. Each axial slice was divided into square blocks, processed independently, and reassembled into the complete segmentation. The model achieved a Dice similarity coefficient (DSC) of 0.96 on Medical Segmentation Decathlon (MSD) and 0.95 on Hospital Clínico Universidad de Chile (HCUCH) datasets, outperforming interactive models such as Mem3D (0.82) and RiRL (0.89) on MSD, and the automatic 3D nnU-Net (0.85) on HCUCH, for lung tumor segmentation. The average number of clicks required to reach 80%, 85%, and 90% DSC in one block was 2.58, 3.14, and 4.55 on MSD, and 2.18, 2.77, and 4.08 on HCUCH, respectively. The results demostrate that the proposed strategy achieves high segmentation accuracy with a small number of clicks. By allowing users to interact with the complete CT image while block-wise inference operates in the background, the framework has the potential to support efficient and reproducible tumor delineation, reducing annotation effort and facilitating quantitative assessment and treatment planning. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172005",
+   "pdf": null
+  },
+  {
+   "id": "asci-88e70d9f7b",
+   "workshop": "asci",
+   "title": "HistoFID: Calibrating Fréchet-Distance Evaluation across Pathology Foundation Models",
+   "authors": [
+    "Swapnil Bhat",
+    "Devansh Lalwani",
+    "Rimlee Dutta",
+    "Maulik Shah"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "The Fréchet distance (FD), the basis of the Fréchet Inception Distance, is increasingly computed using pathology foundation models instead of Inception to evaluate synthetic tiles, cohort or scanner drift, and image compression, but this substitution makes reported distances non-comparable across studies. We show that the within-cohort FD floor for an identical comparison varies by approximately 15–31× across nine commonly used patch encoders (Inception-v3, CONCH, Phikon-v2, UNI2-h, Virchow2, Prov-GigaPath, Lunit-DINO, Midnight, and Hibou-L), independent of embedding dimension, making raw FD values uninterpretable without specifying the encoder. Benchmarking all nine encoders on an internal cohort of ~500,000 H&E tiles and six external cohorts spanning multiple organs, institutions, scanners, and controlled stain perturbations, we find that expressing FD as a ratio to each encoder's own within-cohort floor reduces the pooled across-encoder coefficient of variation from 0.88 to 0.40, outperforming per-dimension standardization (0.55), trace normalization (0.49), and KID (2.43). The remaining variation is structured rather than noise: under both cohort and stain shifts, encoders separate into a sensitivity group (CONCH, Phikon-v2, Inception-v3, Lunit-DINO, Midnight, and Hibou-L) and an invariant group comprising the large DINOv2 models (UNI2-h, Virchow2, and Prov-GigaPath), which are consistently the three lowest-ratio encoders under every nuisance shift (exact permutation test, p = 0.012), providing a practical basis for selecting encoders that either detect or suppress nuisance variation. The floor ratio also serves as a feature-space fidelity metric for lossy compression, revealing feature drift missed by pixel-based measures: at matched pixel fidelity, a proprietary codec remains below the within-slide floor on every encoder, whereas JPEG, JPEG2000, and JPEG XL exceed it on the most compression-sensitive encoder. Finally, the calibrated metric aligns closely with expert perception, with feature-distance ordering matching similarity judgments from four board-certified pathologists (100 tiles; Fleiss' κ = 0.98; Spearman ρ = 0.96), while preserving this ordering through its strictly monotonic normalization. We therefore recommend reporting pathology FD as the floor-normalized ratio at a fixed sample size to obtain a comparable, human-aligned metric for clinical-scale evaluation, and we release the accompanying code. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://neurips.cc/virtual/2026/172057",
+   "pdf": null
+  },
+  {
+   "id": "8SHIqvh0kW",
+   "workshop": "asci",
+   "title": "Histology Reveals Proteomic Variation Beyond the Transcriptome",
+   "authors": [
+    "Mithil Shah",
+    "Akshath Sharma",
+    "Akhil Narayanan",
+    "Tanush S",
+    "Pranshu Nautiyal",
+    "Laksh Patel",
+    "Andrew Bae",
+    "Soham Batra",
+    "Siddharth Karuturi",
+    "Oliver Loy",
+    "Aarav Lala",
+    "Patrick Feng"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Molecularly grounded pathology foundation models connect routine H\\&E images with tumour biology, but most are supervised using RNA rather than protein abundance. This is an important limitation because RNA does not fully represent the proteome: across 715 tumours from eight CPTAC cohorts, a protein's own transcript explains a median of only 17.2\\% of its within-cohort variance. We hypothesize that H\\&E morphology captures protein-level variation not already explained by RNA. We extract UNI2-h patch features from 1,692 tumour whole-slide images, aggregate them by gated attention multiple-instance learning, and predict mass-spectrometry abundance for 13,509 proteins under patient-level cross-validation, with targets centred within cancer type so prediction cannot be driven by tissue identity. After removing the variation explained by each protein's own transcript, morphology still predicts the remainder at r = 0.233 (SD 0.025 ) against a within-cohort permutation baseline of r = 0.032 ; raw protein prediction reaches r = 0.276 , so removing transcript-associated variation costs little. Comparing four ridge models under identical splits---cognate transcript ( r = 0.414 ), full transcriptome ( r = 0.384 ), morphology alone ( r = 0.285 ), and transcriptome plus morphology ( r = 0.466 )---adding morphology improves prediction by Δ r = + 0.082 (fold-level SEM 0.007 ), with 84.6\\% of 11,997 proteins improving and 62.8\\% improving in all three folds against a 12.5\\% chance expectation ( p < 10 − 300 ). Gains are largest among the most reliably measured proteins, making measurement noise an unlikely explanation. Routine H\\&E therefore contains proteomic information that RNA does not capture. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172063",
+   "pdf": null
+  },
+  {
+   "id": "asci-b4a36a6387",
+   "workshop": "asci",
+   "title": "Input- and Feature-Space Correction for Cross-Hospital IHC Grading",
+   "authors": [
+    "Jongwoon Lee",
+    "Jhair Gallardo",
+    "Christopher Kanan"
+   ],
+   "affiliations": [
+    [],
+    [],
+    []
+   ],
+   "abstract": "Pathology foundation models (FMs) are trained predominantly on hematoxylin and eosin (H&amp;E) images but are increasingly used as frozen feature extractors for immunohistochemistry (IHC), where cross-hospital differences can impair grading. However, systematic comparisons of correction methods for cross-hospital IHC grading remain limited. To address this gap, we benchmark label-free transformations applied to input images before frozen-FM encoding and to features after frozen-FM encoding using UNI and Virchow2, three IHC markers, and six directed cross-hospital transfers, yielding 12 settings. Among the evaluated input-space methods, our proposed method FIX achieved the largest macro-F1 improvement over no correction, outperforming well-known stain normalization techniques. Among feature-space methods, a simple feature-wise standardization achieved the best improvement over no correction, outperforming CORAL. Under patient-averaged tile-level evaluation, combining FIX with feature-wise standardization improved macro-F1 and quadratic weighted kappa (QWK) by 0.181 and 0.208, respectively, and reduced ordinal error by 0.209 relative to no correction. These results show that input- and feature-space transformations can provide complementary benefits for cross-hospital IHC grading with frozen pathology FMs. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://neurips.cc/virtual/2026/172059",
+   "pdf": null
+  },
+  {
+   "id": "53dvsPErr1",
+   "workshop": "asci",
+   "title": "Nanopath: Fast, Fair, Open Experimentation for Pathology Foundation Models",
+   "authors": [
+    "Paul Steven Scotti",
+    "Hassan Muhammad",
+    "Ryan Kim",
+    "Nima Ashjaee",
+    "Ratna Sagari Grandhi",
+    "Saman Rahbar",
+    "Raymond Biju",
+    "Anish Dulal",
+    "Chao Feng",
+    "Connor Lane",
+    "Benjamin Warner",
+    "Tanishq Mathew Abraham"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "We introduce nanopath, an open-source framework and benchmark for rapidly training and evaluating small-scale pathology foundation models. Using a single H100 GPU, a typical nanopath model trains in a little over an hour on up to one million TCGA pathology tile presentations and evaluates within 25 minutes on a broad suite of tile-level and slide-level tasks. Nanopath enables rapid exploration of research ideas at small scale, so promising training recipes can subsequently be tested with more data and compute. To enable fair comparisons between ideas, we constrain submissions to fixed data and compute budgets while keeping the downstream evaluation protocol fixed. Anyone may clone the codebase, automatically download the data, reproduce or modify existing models, and submit a run to Labless, our public experiment ledger where researchers and AI agents can search through prior attempts. Since its public release in June 2026, nanopath has received 1,269 experiments from 20 contributors. Here, we detail its design and assess how well its rapid evaluation tracks standardized THUNDER, HEST, and PathoBench (CPTAC) benchmarks across six nanopath and 14 reference foundation models. Nanopath's fast evalution suite strongly tracked these standardized benchmarks, and a few 22M parameter nanopath models even outperformed giant 1.1B parameter models on a subset of downstream tasks. We subsequently discuss how we have since optimized nanopath's evaluation suite to be an even more faithful, quick proxy for external benchmarking. Nanopath provides an accessible testbed for students, researchers, and AI agents to explore pathology foundation modeling through fair, transparent, and directly comparable experiments. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172071",
+   "pdf": null
+  },
+  {
+   "id": "GfwNxsZUbF",
+   "workshop": "asci",
+   "title": "NEXUS: Spatially Informed Graph Attention Learning of Pathology Foundation-Model Embeddings for Cancer Tissue-of-Origin Prediction",
+   "authors": [
+    "Saicharan Vellanki",
+    "Paraic A Kenny"
+   ],
+   "affiliations": [
+    [],
+    []
+   ],
+   "abstract": "Cancer of Unknown Primary (CUP) accounts for 3–5% of cancer diagnoses and refers to metastatic cancer in which the tumor origin remains ambiguous despite extensive diagnostic testing, complicating treatment decisions. Molecular assays can help, but they require additional tissue samples, introducing concerns regarding tissue stewardship and increasing costs. Previous architectures for predicting tumor origin have shown that H&E whole-slide images contain useful morphological information, while spatial pathology studies suggest that tissue organization may also matter. However, it is still unclear whether tissue topology provides additional tissue-of-origin information beyond the features captured by pathology foundation models. We developed NEXUS, a Kolmogorov-Arnold Graph Attention Network trained on UNI2-h pathology foundation-model embeddings from TCGA patients, with embeddings modeled according to their spatial organization using a fixed-radius proximity graph. Across site-stratified five-fold cross-validation, NEXUS achieved 93.46% Top-1 accuracy across 26 cancer origins. To test whether the model was truly benefiting from spatial organization, we disrupted the original spatial arrangement by randomly reassigning tile locations and rebuilding the proximity graph from the shuffled coordinates. Performance dropped by about 0.93%, suggesting that spatial organization provides useful information beyond morphology alone. NEXUS also achieved 93.74% accuracy on an independent CPTAC cohort, supporting generalization across patient populations. Overall, NEXUS reveals that tissue of origin may be reflected not only in morphologic patterns, but also in tissue topology, offering more robust spatially informed learning and grounded biological insight in digital pathology. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172051",
+   "pdf": null
+  },
+  {
+   "id": "asci-ddd14aec97",
+   "workshop": "asci",
+   "title": "OncoNoteBERT: A Foundation Representation Model for Natural Language Processing of Real-World Outpatient Oncology Notes",
+   "authors": [
+    "Wuraola Oyewusi",
+    "Eliana Vasquez Osorio",
+    "Goran Nenadic",
+    "Gareth Price"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Real-world outpatient oncology notes contain specialised terminology, tumour staging expressions, treatment names, toxicity descriptions, and institution-specific de-identification markers that may not be represented efficiently by general biomedical or adjacent clinical language models. We developed and evaluated oncology-specific BERT-style encoders using a governed UK outpatient oncology corpus comprising 290,026 notes from 21,564 patients treated for lung or head-and-neck cancer. We compared RadBERT and PathologyBERT with two local strategies: OncoNote-RadBERT, produced by continued masked language model pretraining, and OncoNoteBERT, trained from scratch with an oncology WordPiece tokenizer. Models were evaluated using masked language modelling loss and perplexity on the validation set, together withtokenizer fragmentation metrics, clinical term tokenisation, masked-token probes, and exploratory representation analysis.We found that both external encoders fit the oncology corpus poorly in zero-shot evaluation (perplexity 113.04 for RadBERT, 2035.03 for PathologyBERT), while continued pretraining produced the strongest fit;(perplexity 2.10 for OncoNote-RadBERT). OncoNoteBERT achieved perplexity of 2.83 but produced the most efficient tokenisation, with lower subword fertility and shorter normalised sequence length. It also returned a clinically acceptable prediction for 12 of 13 masked-token probes compared with 7 of 13 for OncoNote-RadBERT. This divergence between corpus-level language fit and masked-token performance was partly attributable to tokenizer fragmentation rather than learned semantics alone. Both locally developed models represented the institutional placeholder as a single learnable token, enabling explicit representation of redacted spans within the governed corpus. These findings show that continued adaptation and bespoke tokenisation provide complementary benefits, and that representation-layer design matters before adjacent-domain encoders are applied to oncology NLP. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://neurips.cc/virtual/2026/172023",
+   "pdf": null
+  },
+  {
+   "id": "asci-bd2f02b243",
+   "workshop": "asci",
+   "title": "One Click per Cell Type Suffices: Training-free Group Interaction for Cell Instance Segmentation",
+   "authors": [
+    "Sanghyun Jo",
+    "Seo Jin Lee",
+    "Seohyung Hong",
+    "Yoorim Gang",
+    "Hyeongsub Kim",
+    "Hyungseok Seo",
+    "Kyungsu Kim"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Cell instance segmentation models trained on cell-specific datasets suffer severe performance drops on out-of-distribution cell types, while interactive foundation models overcome this through per-instance prompting at a cost that is prohibitively expensive for histopathology images containing hundreds to thousands of densely packed instances. We introduce **Group Prompting**, which shifts interactive segmentation from per-instance O ( N ) to per-type O ( T ) , where a single click per cell type suffices to segment all instances of that type. Our key observation is that the frozen image encoder of the Segment Anything Model (SAM) already clusters same-type cells in its feature space before any prompt is given, and that this clustering holds across staining modalities without any training. Exploiting this property, we propose **Chain-of-Prompts (CoP)**, a training-free framework that recursively expands a single user click by (1) identifying reliable same-type locations through non-parametric gating of multi-scale encoder features, and (2) selecting the most spatially distant reliable point as the next prompt to maximize coverage. On eleven benchmarks, CoP generalizes to both unseen cell types and unseen imaging modalities without any adaptation: with one click per type it retains over 90\\% of SAM3's per-instance performance on three cell-type-annotated datasets while surpassing fully-supervised methods, and with one click per image it retains over 95\\% on eight datasets spanning both H\\&E and non-H\\&E imaging. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://neurips.cc/virtual/2026/172073",
+   "pdf": null
+  },
+  {
+   "id": "NYDM6Ab7jr",
+   "workshop": "asci",
+   "title": "One-Slide Calibration of Pathology Foundation Models",
+   "authors": [
+    "Ming Ren Hou",
+    "Tianyi Huang"
+   ],
+   "affiliations": [
+    [],
+    []
+   ],
+   "abstract": "Scanner variation changes how pathology foundation models represent the same tissue. We introduce SlideRuler, which uses regions within a slide as internal controls to estimate and correct acquisition-induced shifts in other regions. A transfer map learned from paired rescans enables calibration from a single scan at inference while keeping the foundation model fixed. Across two encoders and five SCORPION scanners, learned transfer reduces mean target-to-source embedding distance by 16.3-38.5\\% relative to raw embeddings. Comparisons with unrelated same-scanner controls reveal a positive same-slide contribution across all four evaluation settings, including scanner holdout. A source-anchored variant reduces source-feature displacement by 47.7-83.6\\% relative to learned transfer while retaining most of its alignment gain. By drawing calibration information from the slide itself, SlideRuler offers a path toward more consistent use of frozen pathology models across imaging systems. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172039",
+   "pdf": null
+  },
+  {
+   "id": "7r3LUxqAGm",
+   "workshop": "asci",
+   "title": "Partial Participation and Data Heterogeneity in Cross-Clinic Federated Medical Image Segmentation: An Empirical Study",
+   "authors": [
+    "Anna Martynova",
+    "Rimma Filatova",
+    "Valery Parfenov",
+    "Dmitry Bylinkin",
+    "Daniil Medyakov",
+    "Vladimir Aletov",
+    "Aleksandr Beznosikov"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Precise medical image segmentation is a core component of automated diagnosis and treatment planning. Since the amount of data available at any single clinic is often limited, federated learning (FL) provides a natural framework for jointly training models across institutions without exchanging raw patient data. One of the key practical challenges in FL is partial client participation: some clinics may be unavailable in a given communication round because of connectivity, resource constraints, or clinical workload. Importantly, the resulting degradation can be further amplified by cross-clinic data heterogeneity, as participating clients may represent systematically different data distributions due to differences in acquisition protocols, imaging equipment, and patient populations. We study this problem in two medical image segmentation setups, both based on encoder–decoder architectures with client-specific encoders and a shared decoder. The first considers brain tumor segmentation with SegResNet on multi-modal FeTS dataset with natural heterogeneity. The second considers abdominal multi-organ segmentation on BTCV using a pretrained SwinUNETR model. We then investigate whether the adverse effects of partial client participation can be mitigated. Our results show that the error-corrected aggregation scheme PPBC yields more stable convergence under partial participation than baseline aggregation. These findings suggest that error-corrected aggregation can mitigate the combined effects of intermittent client availability and heterogeneous local data, providing a more robust training mechanism for real-world cross-clinic federations in which consistent participation of all institutions cannot be assumed. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172067",
+   "pdf": null
+  },
+  {
+   "id": "2JuBmoaYxE",
+   "workshop": "asci",
+   "title": "Partial Participation with Bias Correction for Hospital-Scale Hierarchical Federated Multi-Task Segmentation",
+   "authors": [
+    "Nikolay Spitsyn",
+    "Daniil Medyakov",
+    "Dmitry Bylinkin",
+    "Vladimir Aletov",
+    "Aleksandr Beznosikov"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Federated learning (FL) enables clinical institutions to collaboratively train deep learning models without sharing patient data, but a single central server is often impractical across national or regional regulatory and network boundaries. Hierarchical FL addresses this through regional aggregation servers; yet combining it with partial, heterogeneous client participation and multi-task learning can introduce participation bias and amplify task- and client-level data heterogeneity. We compare averaging-based aggregation schemes under full and partial client participation on two benchmark neuroimaging segmentation tasks, ATLAS for ischemic stroke lesion segmentation and BraTS for glioma segmentation. Experiments span hierarchical vs. single-server topologies and single-task vs. joint multi-task training under heterogeneous participation patterns. To our knowledge, this is the first systematic study to combine hierarchical multi-server FL, multi-task joint training, and explicit participation-bias correction for neuroimaging segmentation across ATLAS and BraTS. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172075",
+   "pdf": null
+  },
+  {
+   "id": "asci-8a917a5df5",
+   "workshop": "asci",
+   "title": "Pathology attention-based multi-instance learning predicts single-cell gene expression from histopathology",
+   "authors": [
+    "Xiao Tan",
+    "Andrew Su",
+    "Samuel Tan",
+    "Zherui Xiong",
+    "Ashandeep Kaur",
+    "Blake O'Brien",
+    "Dominic Purcell",
+    "Peter Soyer",
+    "Kiarash Khosrotehrani",
+    "Quan Nguyen"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Understanding the tumour microenvironment, its diversity of cell types and underlying gene programs is essential for cancer research and clinical translation. Spatial transcriptomics maps gene expression in intact tissues and has uncovered many biological and prognostic insights, however, the cost and complexity of these methods have limited its application. Furthermore, many well established spatial transcriptomic methods lack the single-cell resolution for detailed characterisation the tumour microenvironment. Deep learning models have been developed to predict gene expression directly from histopathology images, but these models are often constrained to the spatial resolution of the data they are trained on. We developed PathMIL, an interpretable, spatial multi-instance learning approach that uses pathology foundation model extracted features to predict single-cell resolution expression of thousands of genes from standard histopathology images. PathMIL formulates each spot-level measurement as a bag of fine-grained patch-token embeddings. A gene-specific gated attention mechanism assigns distinct attention distributions across tokens, allowing not only for different genes to selectively attend to distinct cellular and morphological niches, but also explainability at gene and pathway levels. The spot-level prediction is supervised via attention-weighted aggregation, enabling the model to infer single-cell spatial expression maps in a single forward pass without requiring cellular-level ground-truth supervision. Applying our model to melanoma Visium datasets for training, we showed accurate prediction at single-cell resolution compared to Xenium ground-truth. The model further benchmarked across 18 HEST-1K breast cancer Xenium single-cell validation slides and demonstrated that PathMIL achieves a mean per-gene Pearson correlation coefficient (PCC) of 0.359, outperforming existing state-of-the-art methods (an increase by 7--160\\%) across overlapping spatially variable genes (SVGs). Evaluated on the latest whole-transcriptome 10X Atera data, PathMIL attained PCCs of 0.601 and 0.528 for the top 100 and top 300 SVGs, respectively. With the PathMIL breast cancer trained model applied to H&amp;E images from TCGA-BRCA, IMPRESS and TransNEO cohorts, we demonstrated robust cross-platform generalisation and successfully stratified patients by overall survival and therapeutic responses. Thus, PathMIL offers a scalable approach for single-cell level interpretation of the tumour microenvironment from traditional histopathological tissue images. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://neurips.cc/virtual/2026/172029",
+   "pdf": null
+  },
+  {
+   "id": "asci-384067acf2",
+   "workshop": "asci",
+   "title": "Predicting Single-Cell Spatial Gene Expression from H&E using Pathology Foundation Models",
+   "authors": [
+    "Ashley P. Tsang",
+    "Evan Liu",
+    "Conrad Foo",
+    "Bob Chen",
+    "Hassaan Maan",
+    "Donny Chan",
+    "Elisa Penna",
+    "Veronica Ibarra Lopez",
+    "Hector Corrada Bravo",
+    "Aicha BenTaieb",
+    "Lisa M. McGinnis",
+    "Runmin Wei",
+    "Kenneth T Gao"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://asci.artificialintelligencepathology.org/#asci-spotlights",
+   "pdf": null
+  },
+  {
+   "id": "neurips-172013",
+   "workshop": "asci",
+   "title": "Predicting Single-Cell Spatial Gene Expression from H\\&E using Pathology Foundation Models",
+   "authors": [
+    "Ashley P. Tsang",
+    "Evan Liu",
+    "Conrad Foo",
+    "Bob Chen",
+    "Hassaan Maan",
+    "Donny Chan",
+    "Elisa Penna",
+    "Veronica I Lopez",
+    "Hector Corrada Bravo",
+    "Aicha BenTaieb",
+    "Lisa M McGinnis",
+    "Runmin Wei",
+    "Kenneth Gao"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Predicting gene expression directly from hematoxylin and eosin (H\\&E) images offers a scalable and cost-effective approach to deriving spatial molecular insights from routine histology. Pathology foundation models (FMs) provide a promising basis for this task because they learn rich visual representations from large collections of H\\&E images. These models are typically pretrained using tile-level objectives, making their representations well suited to spot-level spatial transcriptomics (ST), in which each measurement aggregates expression across multiple cells. However, as ST technologies advance toward single-cell resolution, we find that these tile-level representations are not directly suited for predicting gene expression at the single-cell level. In this work, we systematically evaluate and establish domain-informed and task-specific strategies for adapting pathology FMs to single-cell spatial gene expression prediction. On a Xenium 5K dataset with over 5,000 genes, our method improves mean gene-wise Pearson correlation by 2.64 × over the standard zero-shot baseline and achieves state-of-the-art performance on this task. Furthermore, we stratify performance by biologically relevant gene sets, cell types, and pathways, lending valuable insights into which gene expression signals are already well captured, which benefit the most from our single-cell adaptations, and which remain challenging to infer from histology alone. Font Awesome fontawesome.com --> Link",
+   "keywords": [],
+   "venue": "ASCI 2026",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172013",
+   "pdf": null
+  },
+  {
+   "id": "r4E8wdczKJ",
+   "workshop": "asci",
+   "title": "Quantifying MIL Prediction Robustness and Instability in Histology WSI: Towards Responsible AI",
+   "authors": [
+    "Shubham Makwana",
+    "Mrudula Katarni",
+    "Anshuman Sharma",
+    "Jaykumar Vijay Patel",
+    "Meera Santosh",
+    "Saurabh R. Nagar",
+    "Swapnil Ulhas Rane",
+    "Tripti Bameta"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Multiple-instances learning (MIL) has become a widely used approach to whole-slide image (WSI) classification because it learns from slide level labels only. However, responsible deployment requires more than discriminative accuracy: a model should give consistent predictions for parallel sections of the same block, and standard measures such as the area under the ROC curve (AUC) do not capture this. We propose a quantitative measure of the robustness of MIL prediction that takes advantage of common practice in any pathology laboratory - multiple parallel cuts of the same paraffin block are on one or more slides. The corresponding cuts were identified with a YOLO-based detector, each cut was classified independently, and the instability was quantified as the range of predicted tumor probabilities within a parallel-cut group. We applied this measure to Clustering-constrained Attention MIL (CLAM) and Attention-based Deep MIL (ABMIL) for tumour versus non-tumour classification of head-and-neck biopsy WSIs across training sizes from 150 to 900 slides. Both models achieved test AUC above 0.92, and at 900 slides CLAM reached a marginally higher AUC than ABMIL (0.9611 versus 0.9539). Under the robustness measure the picture reversed: CLAM produced more frequent and larger deviations across parallel cuts, while ABMIL gave consistent probabilities. AUC alone would therefore favour the less stable model. Parallel-cut analysis quantifies a dimension of model behaviour that accuracy metrics miss, requires no additional annotation, and offers a practical route to identifying predictions that warrant pathologist review — a necessary step toward responsible AI in histopathology. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172015",
+   "pdf": null
+  },
+  {
+   "id": "VKxLlae8F6",
+   "workshop": "asci",
+   "title": "Scalable Fully Bayesian Gaussian Process Classification for Cancer Histopathology: Calibrated Uncertainty Under Distribution Shift",
+   "authors": [
+    "Yunru Zheng",
+    "Wun Ting Chan",
+    "Sampras Dsouza",
+    "Zhenyu Hong"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Reliable uncertainty quantification is essential for clinical deployment of cancer diagnosis models, yet neural networks and variational Gaussian process methods can produce overconfident predictions, particularly under the distribution shifts that arise when models trained at one hospital are applied at another. We present a scalable Bayesian Gaussian Process Classification (GPC) framework that operates on frozen pathology foundation model embeddings (\\textit{Phikon}) and combines accelerated Randomly Pivoted Cholesky (RPCholesky) for low-rank kernel factorization, Hamiltonian Monte Carlo (HMC) with non-centered parameterization for posterior sampling, and a pivots-as-inducing-points scheme for prediction. This makes HMC posterior sampling in the low-rank latent representation tractable at N ≈ 300 , 000 training points, enabling HMC-based low-rank GPC on substantially larger datasets than prior MCMC-based demonstrations. We evaluate on two histopathology benchmarks for breast cancer metastasis detection: \\textbf{PCam} and \\textbf{CAMELYON17-WILDS}, where the latter tests calibration under hospital-level distribution shift. Compared to stochastic variational GP and neural network baselines, our method improves calibration and predictive performance — reducing expected calibration error by up to 88\\% and false negative rate by up to 90\\% — with the largest gains appearing under distribution shift, suggesting that HMC-based posterior sampling provides more trustworthy uncertainty estimates for cross-site pathology classification. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172033",
+   "pdf": null
+  },
+  {
+   "id": "toaWra70is",
+   "workshop": "asci",
+   "title": "Spatio-Frequency Adversarial Attack Is All You Need: Finding Vulnerable Regions in Pathology AI",
+   "authors": [
+    "Abdull-Nassir Shaib Hassan",
+    "Tushar Shinde"
+   ],
+   "affiliations": [
+    [],
+    []
+   ],
+   "abstract": "Whole-slide image (WSI) foundation models and computational pathology systems can achieve strong diagnostic performance, yet their robustness to localized perturbations remains poorly understood. In this work, we introduce a spatial–frequency framework for discovering adversarially sensitive regions in pathology images. Rather than perturbing an entire WSI, our approach first identifies regions that are intrinsically sensitive to model decisions using three complementary strategies: Spatial, which captures localized spatial sensitivity; Frequency, which characterizes sensitivity to high-frequency image structure; and Spatial+Frequency, which jointly models both domains. We then perform localized adversarial attacks restricted to the identified regions and quantify the resulting degradation in diagnostic performance. We evaluate the methods under controlled perturbation budgets and cross-node distribution shifts on CAMELYON17-CLEAN, comparing spatial, frequency, joint, and random-region selection using AUROC, AUPRC, and performance degradation. This experimental design enables us to distinguish regions that are merely visually salient from regions that are genuinely consequential to model predictions. Our central hypothesis is that combining spatial and frequency information can identify substantially more influential vulnerability regions than either domain alone, while requiring perturbations over only a small fraction of the image. Beyond measuring adversarial robustness, the proposed framework provides a mechanism for localized failure discovery, revealing where and what type of image information pathology AI systems rely upon when making predictions. These findings aim to establish adversarial sensitivity as a practical tool for evaluating the reliability, interpretability, and clinical deployment readiness of pathology foundation models. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172011",
+   "pdf": null
+  },
+  {
+   "id": "asci-3da107b4f5",
+   "workshop": "asci",
+   "title": "Stain-Invariant Invasive-Region Detection from a Pathology Foundation Model: Cross-Cohort and Cross-Stain Transfer without Retraining",
+   "authors": [
+    "Devansh Lalwani",
+    "Swapnil Bhat",
+    "Rimlee Dutta"
+   ],
+   "affiliations": [
+    [],
+    [],
+    []
+   ],
+   "abstract": "Delineating invasive tumour regions is a prerequisite for nearly every quantitative immunohistochemistry (IHC) biomarker, including Ki-67, ER/PR, and HER2, yet existing region-detection models are typically trained separately for each stain and cohort and rarely transfer across domains. We investigate whether a single invasive-region detector can be trained once and reused across stains and institutions by combining a frozen pathology foundation model with a stain-invariant image representation. Both H&E and IHC images are first transformed into a shared hematoxylin-only space using stain-independent colour deconvolution, and we demonstrate that the nuclear signal remains physically preserved even under heavy DAB chromogen deposition (approximately threefold above background in the highest-burden decile), providing a common substrate for analysis. Frozen Virchow2 embeddings are then extracted, and only a linear classification head is trained, without any fine-tuning of the foundation model. Trained on the TIGER breast H&E dataset, the model achieves an AUC of 0.95 and Dice score of 0.90 under five-fold cross-case validation, and transfers zero-shot to the independent BACH cohort, collected in a different country using different scanners, with an AUC of 0.80 while maintaining high precision and specificity, with the invasive-versus-in-situ boundary remaining the primary source of error. Across stains, an unsupervised, label-free feature alignment improves invasive-region recall on IHC from near zero to approximately 50%, and with only 12 exhaustively annotated Ki-67 slides, the same linear head achieves a Dice score of 0.89 and precision of 0.96 under leave-one-slide-out evaluation, yielding a strong whole-slide invasive-region detector (pending prospective validation). These results demonstrate that stain-invariant rendering combined with a frozen foundation model enables a single reusable, label-efficient invasive-region detector that transfers across cohorts and stains within the evaluated setting, without requiring stain-specific or cohort-specific model retraining. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://neurips.cc/virtual/2026/172043",
+   "pdf": null
+  },
+  {
+   "id": "vxOGPko2tR",
+   "workshop": "asci",
+   "title": "State-Aware Interaction MIL for Rare Joint Molecular Phenotype Prediction in Colorectal Cancer and Lung Adenocarcinoma",
+   "authors": [
+    "Dasari Naga Raju",
+    "Tripti Bameta"
+   ],
+   "affiliations": [
+    [],
+    []
+   ],
+   "abstract": "Joint molecular phenotype prediction is complicated by small joint-positive populations and overlapping histological features across alternative molecular states. Existing computational pathology approaches typically predict biomarkers independently or formulate the joint-positive phenotype as a binary endpoint. Independent prediction does not model interactions between biomarker-specific histological representations, whereas binary joint prediction collapses the double-negative and two single-positive configurations into a single negative class. We propose State-Aware Interaction MIL, a weakly supervised method that preserves biomarker-specific histological representations, models their interaction, and supervises the complete four-state molecular configuration. We evaluate the proposed approach for joint BRAF+/MSI+ prediction in colorectal cancer and EGFR+/TP53+ prediction in lung adenocarcinoma using frozen UNI2-h and CONCH pathology foundation-model representations. With UNI2-h, State-Aware Interaction MIL achieved an average precision of 0.5566 in colorectal cancer (joint-positive prevalence 6.8%) compared with 0.5161 for NaiveMTL, and 0.2784 in lung adenocarcinoma (joint-positive prevalence 8.6%) compared with 0.2525 for IndependentPair. With CONCH, State-Aware achieved an average precision of 0.4410 compared with 0.3932 for DirectJoint in colorectal cancer and 0.1659 compared with 0.1226 for DirectJoint in lung adenocarcinoma. Four-state analysis showed that joint-positive prediction scores differed across molecular configurations, and the joint-positive group had elevated median scores in both cohorts. These results indicate that pathology foundation-model representations contain predictive information for rare joint molecular phenotypes and that preserving biomarker-specific representations within a structured molecular-state formulation can improve prediction of these phenotypes from histopathology. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172007",
+   "pdf": null
+  },
+  {
+   "id": "F849s963u8",
+   "workshop": "asci",
+   "title": "Stress-Testing Histology-Based KRAS Prediction in Colorectal Cancer",
+   "authors": [
+    "Yancheng Liu",
+    "Ryan Liu",
+    "Ying Xiao",
+    "Zhicheng Jiao",
+    "Shaolei Lu"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Gene-level discrimination from histology does not establish transfer to new specimen settings, finer genotype resolution, or faithful score reconstruction from tissue composition. We stress-test colorectal KRAS prediction in 1,239 source patients and five target settings using frozen-feature multiple-instance learning (MIL). Source UNI-v1 AUROC was 0.693; after restricting fixed scores to MSS/pMMR, BRAF -WT tumors, common-support standardization retained an AUROC gain of 0.028. Source-only models reached AUROCs of 0.706 in CPTAC and 0.747 in RIH primaries, whereas metastatic discrimination remained uncertain. For molecular resolution, shared-positive controls held positive patients fixed while replacing mutant negatives with matched wild-type patients. Codon-12-versus-other-mutant and G12D-versus-other-mutant AUROCs were 0.483 and 0.495, while repeated wild-type controls ranged 0.623-0.667 and 0.632-0.679, supporting two source-population, protocol-specific limits; three within-codon tasks remained unresolved. A 32-concept abundance representation achieved KRAS AUROC 0.601 but reconstructed only part of MIL-score variance ( R 2 = 0.195 ). These results show that validation must match the intended population, molecular endpoint, and explanatory claim. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172053",
+   "pdf": null
+  },
+  {
+   "id": "ZUG3svZWP1",
+   "workshop": "asci",
+   "title": "Time-Aware Contrastive Transformer for Longitudinal Patient Representation Learning",
+   "authors": [
+    "Anni Heinolainen",
+    "Linh Tran",
+    "Arushi Arora",
+    "Suvi Silén",
+    "Risto Renkonen",
+    "Miika Koskinen"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Learning high-quality longitudinal patient representations from irregular electronic health records (EHRs) is essential for understanding disease progression of time-evolving diseases, such as cancer, in a heterogeneous population. Longitudinal patient representation learning methods often rely on external labels for downstream tasks or do not model the temporal dynamics between medical events explicitly, which makes the learned disease trajectories clinically less relevant. In this work, we propose the Time-Aware-Contrastive-Transformer (TACT), a transformer-based model that integrates explicit temporal modeling with a fully self-supervised contrastive learning framework. We introduce a sampling-based data augmentation workflow that leverages the internal structure of clinical events together with the hierarchical taxonomies of diagnoses and medications to enrich representation learning. Evaluated on a real-world five-year timeseries of 77,628 cancer patients, TACT demonstrates robust performance across patient representation and event embedding metrics and outperforms two time-aware transformer baseline models. Unlike the other models, TACT successfully combines contrastive learning with medical hierarchies, allowing it to track precise disease trajectories and discover clinically actionable patient phenotypes. TACT establishes a comprehensive framework for characterizing patient heterogeneity as it enables the identification of subgroups with distinct disease progression profiles. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172027",
+   "pdf": null
+  },
+  {
+   "id": "EMxDaYPhjJ",
+   "workshop": "asci",
+   "title": "Toward a Breast-Cancer-Specific Pathology Foundation Model: Preliminary Analysis",
+   "authors": [
+    "Gregory Hannum",
+    "Robert J. Prill",
+    "Hyun Park",
+    "Ayesha Syeda",
+    "Omid Haji-Maghsoudi",
+    "Mark Hollenbeck",
+    "Cathy Cha",
+    "Benjamin Bluhm",
+    "Amin Mazloom"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "Digital pathology foundation models trained with self-supervised learning are increasingly used as general-purpose feature extractors. Most current models are trained across many tissue and cancer types at once, which may dilute tissue-specific signals. This work-in-progress report describes an early breast-cancer-specific pathology foundation model: a 1.1-billion-parameter, DINOv3-based Vision Transformer trained on a balanced, curated image corpus from a large breast cancer registry. A key methodological choice is adapting explicitly at native 20× field of view during a high-resolution adaptation phase intended to better preserve cellular- and nuclear-level detail. We evaluate the resulting representations qualitatively via patch-level cosine-similarity and principal component analysis visualizations that reveal coherent tissue structure and an emergent tissue-vs-background segmentation with no dedicated supervision. We also evaluate quantitative metrics against an open pathology foundation model, including cell classification and rotation-equivariance. Benchmarked against H-optimus-0, a size-matched public general-purpose pathology foundation model, our final model shows a modest but consistent advantage on cell classification and lower rotation drift. This paper is an early look at foundation-model training for a breast-cancer-specific cohort — further benchmarks, downstream task-specific modeling, and scaling to a ~7-billion-parameter model are in progress. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172055",
+   "pdf": null
+  },
+  {
+   "id": "asci-b76bb11635",
+   "workshop": "asci",
+   "title": "Virtual Stain Translation from H&E to PD-L1 IHC with Latent Conditional Flow Matching",
+   "authors": [
+    "Arjun Gurjar",
+    "Ameya Daigavane",
+    "Andrew Benz",
+    "Lucas Samir Ramalho Cavalcante",
+    "Michela Meister",
+    "Yubin Xie",
+    "Dexter Antonio",
+    "Ryan Dalton",
+    "Dulce Ovando Morales",
+    "Rodney Collins",
+    "Francis Fernandez",
+    "Anastasia Mavropoulos",
+    "Joy S Tea",
+    "Emily Corse",
+    "Ryosuke Kita",
+    "Lacey J Padron",
+    "Daniel Bear",
+    "Ronald W Alfa",
+    "Meromit Singer",
+    "Eshed Margalit"
+   ],
+   "affiliations": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "abstract": "PD-L1 immunohistochemistry (IHC) is a critical pathology assay that guides immunotherapy treatment strategy, but consumes scarce tissue samples and yields results that can vary across different PD-L1 assays. Hematoxylin and eosin (H&E) stains are comparatively cheap and easy to acquire. Thus, developing “virtual staining” systems that can accurately infer PD-L1 IHC images from existing H&E images would enable reproducible, cheap, rapid, and easily deployed assessment of PD-L1 expression. While virtual staining models have been proposed for other proteins in breast cancer, most models have focused on other cancer types. Here, we present Flow Stain Translator (FlowSTAIT), a conditional flow matching model trained to infer accurate PD-L1 IHC staining patterns from pathology foundation model (PFM) embeddings of H&E images. FlowSTAIT is trained on a large, curated dataset of aligned H&E and PD-L1 IHC whole slide images from 902 lung cancer patients. Compared with two virtual staining models retrained on our dataset, it achieves the lowest Fréchet image distances and competitive tile-level DAB stain correlation. These results suggest that PFM-conditioned flow matching is a viable paradigm for virtual staining. When FlowSTAIT is evaluated on H&E images from held-out patients, we find that it infers PD-L1 IHC images that have realistic morphology and staining profiles, recapitulating variation in PD-L1 intensity that may be relevant for clinical scoring. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Spotlight",
+   "decision": "spotlight",
+   "url": "https://neurips.cc/virtual/2026/172061",
+   "pdf": null
+  },
+  {
+   "id": "tzAzb2r3rK",
+   "workshop": "asci",
+   "title": "What Do Multimodal Conflict Detectors in Pathology Actually Detect?",
+   "authors": [
+    "Zhuoyu Li",
+    "Zhaolu Liu"
+   ],
+   "affiliations": [
+    [],
+    []
+   ],
+   "abstract": "Multimodal pathology models fuse a tissue image with its written report, so a mismatched pair can quietly corrupt their predictions. The usual safeguard test swaps reports and reads a high conflict score as evidence that the model catches clinical contradiction. We show this reading is unsafe: a swap can be flagged merely because the new report names a different tumour, follows a different template, or belongs to a different patient. Using a ladder of controlled comparisons over six frozen encoders, we ask what a conflict score actually responds to. A lung benchmark first confirms that swapped reports both harm prediction and are easy to flag, yet a plain count of diagnosis phrases flags them just as well. Holding each image fixed, we then separate a broad different-patient response from the added response to diagnostic class, and compare a parameter-free cosine score with a small learned detector on the same embeddings. The detector sharpens class separation for five of six encoders but leaves the different-patient response uncertain, and its advantage rarely survives graded text replacement or transport to other cancers. What a conflict detector detects therefore depends on the representation, the scoring rule, and how the disagreement is constructed, so a swap score alone cannot certify clinical conflict detection. Font Awesome fontawesome.com --> Link",
+   "keywords": [
+    "cancer pathology",
+    "foundation models"
+   ],
+   "venue": "ASCI 2026 Poster",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172009",
+   "pdf": null
+  },
+  {
+   "id": "neurips-172031",
+   "workshop": "asci",
+   "title": "When Less Is More: Robust Data Compression for Cross-Site Pathology Anomaly Detection",
+   "authors": [
+    "Tushar Shinde"
+   ],
+   "affiliations": [
+    []
+   ],
+   "abstract": "Large-scale computational pathology relies on heterogeneous image corpora whose storage, preprocessing, and transfer costs grow with dataset size. We ask whether such corpora can be compressed by two orders of magnitude while preserving cross-site anomaly-detection performance. We introduce \\method, a site-aware representation-space coreset strategy that combines proportional acquisition-site coverage, local-density weighting, and within-site diversity. On CAMELYON17-Clean, we evaluate 1 % retention ( 100 × reduction) using leave-one-node-out evaluation, with each held-out node treated as an unseen acquisition domain. \\method\\ achieves AUROC 0.5913 ± 0.1101 and AUPRC 0.7694 ± 0.0914 , compared with 0.5890 ± 0.0969 and 0.7513 ± 0.0887 for the full-data reference, 0.5864 ± 0.0998 and 0.7476 ± 0.0923 for random sampling, and 0.5062 ± 0.0988 and 0.7332 ± 0.1029 for k -center selection. Given substantial fold-to-fold variability, we interpret these results as performance preservation rather than statistically established improvement. Moreover, \\method\\ has a higher FPR95 than both full-data and random references. Overall, the results suggest that carefully structured data compression can preserve aggregate cross-site ranking performance under extreme retention, while revealing important site-level and operating-point trade-offs. Font Awesome fontawesome.com --> Link",
+   "keywords": [],
+   "venue": "ASCI 2026",
+   "decision": "poster",
+   "url": "https://neurips.cc/virtual/2026/172031",
+   "pdf": null
+  }
+ ]
 }

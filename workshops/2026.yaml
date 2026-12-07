@@ -6,6 +6,37 @@ location: Sydney
 openreview_prefix: NeurIPS.cc/2026/Workshop   # `python collect.py --list-venues 2026` lists venues under this
 layout: umap          # umap, tsne or pca; build.py --method overrides
 
+# Optional curated topic labels matched to discovered clusters by semantic similarity.
+# Omit in a new year to fall back to automatic contrastive phrase labeling.
+topics:
+  - title: AI Scientists & Verification
+    subtitle: auditing, oversight & reproducibility
+    match: autonomous AI scientists, auditing executed work, tool traces, scientific verification, reproducibility, multi-agent hypothesis evaluation
+  - title: Closed-Loop Experimental Design
+    subtitle: active discovery & adaptive search
+    match: closed-loop experimentation, adaptive experiment planning, active learning, Bayesian optimization, CRISPR screening, self-improvement loops, agentic program search
+  - title: Genomics & Single-Cell Biology
+    subtitle: regulatory DNA & transcriptomics
+    match: regulatory genomics, DNA foundation models, sequence-to-expression, enhancer-gene linking, variant effects, single-cell perturbation, spatial transcriptomics
+  - title: Biomedical Evidence & Clinical Audits
+    subtitle: provenance, clinical AI & evidence grounding
+    match: biomedical literature synthesis, evidence verification, claim auditing, provenance, clinical variant curation, clinical trial audits, ChEMBL curation, abstention
+  - title: Drug Discovery & ADMET Screening
+    subtitle: QSAR, drug-target affinity & repurposing
+    match: drug discovery, ADMET prediction, QSAR, drug-target affinity, drug repurposing, phenotypic screening, metabolomics, molecular representations, peptide-MHC
+  - title: Molecular Generation & Dynamics
+    subtitle: 3D molecule design, docking & trajectories
+    match: de novo molecule generation, molecular dynamics, molecular docking, synthesis-aware generation, GFlowNets, chemical diffusion, molecular graphs, trajectory prediction
+  - title: Protein Structure & Binding
+    subtitle: co-folding, antibodies & protein fitness
+    match: protein structure prediction, co-folding models, AlphaFold, antibody-antigen complexes, protein language models, protein fitness and mutation effects
+  - title: Physics Surrogates & Biosignals
+    subtitle: PDEs, inverse problems & uncertainty
+    match: neural PDE solvers, physical surrogates, inverse problems, uncertainty quantification, EEG and EMG biosignal foundation models, cellular morphology
+  - title: Cancer Pathology & Histology
+    subtitle: WSI, H&E & pathology foundation models
+    match: cancer pathology foundation models, histopathology, whole-slide imaging, H&E staining, IHC grading, multiple instance learning, cell instance segmentation, oncology notes
+
 me:
   name: Will Connell
   tagline: Find me at the life-science workshops in Sydney
@@ -24,9 +55,9 @@ workshops:
     short: AI4DD
     day: Fri Dec 11
     venue_id: NeurIPS.cc/2026/Workshop/AI4DD
-    note: Submissions are private on OpenReview; only papers the authors made public appear here.
     links:
       neurips: https://neurips.cc/virtual/2026/workshop/137529
+      site: https://ai4dd-neurips2026.github.io
       openreview: https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AI4DD
   - key: icbinb-bio
     name: "ICBINB: Failure Modes of AI in Biology"
@@ -51,9 +82,9 @@ workshops:
     short: ASCI
     day: Fri Dec 11
     venue_id: NeurIPS.cc/2026/Workshop/ASCI
-    note: No papers are public on OpenReview yet.
     links:
       neurips: https://neurips.cc/virtual/2026/workshop/137513
+      site: https://asci.artificialintelligencepathology.org
       openreview: https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/ASCI
   - key: ai4science
     name: "AI for Science: Verification in the Age of AI Scientists"

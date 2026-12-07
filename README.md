@@ -1,9 +1,7 @@
 # NeurIPS life-science workshop guide
 
 A yearly semantic map of the papers at the NeurIPS life-science workshops, published on GitHub Pages.
-Each paper is embedded (Sentence-BERT `all-MiniLM-L6-v2` on title + abstract + keywords), projected to 2D
-(UMAP by default; PCA or t-SNE via `layout`), and clustered (KMeans, labeled with top c-TF-IDF terms). Click a paper to highlight its
-cluster and list its nearest neighbors. The table below the map groups papers by cluster.
+Each paper is embedded (Sentence-BERT `all-MiniLM-L6-v2` on `title + keywords + abstract`, ordered so keywords are never truncated by the 256-token window), projected to 2D (UMAP by default, PCA-aligned with isotropic scaling; PCA or t-SNE via `layout`), and clustered (KMeans, labeled with title/keyword-weighted distinctive terms via document-frequency log-likelihood). Cross-listed papers accepted at multiple workshops are merged into a single point while preserving every workshop appearance. Click a paper to highlight its cluster and semantic nearest neighbors. The index below the map groups papers by topic cluster.
 
 Same idea as the [2024 AIDrugX map](https://wconnell.github.io/aidrugx/), widened to several workshops.
 
@@ -46,8 +44,7 @@ A workshop that fails to collect keeps its previous `data/` file, so the site ne
 
 ## GitHub Pages
 
-Settings → Pages → Source: **GitHub Actions**. The workflow runs every 6 hours, on manual dispatch, and on
-pushes that touch config, code or data (push runs rebuild from committed data without collecting).
+Settings → Pages → Source: **GitHub Actions**. The workflow rebuilds and deploys from committed `data/` on pushes that touch config, code, or data, and supports manual `workflow_dispatch` to re-run `collect.py` on demand.
 
 ## Color and encoding
 
