@@ -381,7 +381,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-2); flex-wrap: wrap; }
 .drawer h3 { font: 600 17px/1.3 var(--sans); letter-spacing: -0.015em; margin: 10px 0 8px; }
 .drawer .au { font-size: 12.5px; line-height: 1.5; color: var(--ink); }
-.drawer .inst { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; }
 .drawer .appearances { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; background: var(--bg); border-radius: 7px; }
 .drawer .app { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
 .drawer .app a { font: 500 11px/1 var(--mono); color: var(--ink); }
@@ -542,7 +541,7 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
       <div class="search">
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <label class="vh" for="q">Search papers</label>
-        <input id="q" type="search" placeholder="Search titles, authors, labs…" autocomplete="off">
+        <input id="q" type="search" placeholder="Search titles, authors, keywords…" autocomplete="off">
       </div>
       <button class="orals-chip" id="orals-chip" aria-pressed="false" title="Show only orals and spotlights">Orals</button>
     </div>
@@ -651,8 +650,7 @@ const DATA = /*__DATA__*/null;
     p.workshops = p.workshops?.length ? p.workshops : [p.workshop];
     p.appearances = p.appearances?.length ? p.appearances : [{ workshop: p.workshop, decision: p.decision, venue: p.venue, url: p.url, pdf: p.pdf }];
     p.workshops.forEach(w => { counts[w] = (counts[w] || 0) + 1; });
-    p.insts = [...new Set((p.affiliations || []).flat())];
-    p.hay = [p.title, p.authors.join(" "), p.insts.join(" "), p.abstract, (p.keywords || []).join(" "), p.workshops.map(k => WS[wsIndex[k]]?.short || k).join(" ")].join(" ").toLowerCase();
+    p.hay = [p.title, p.authors.join(" "), p.abstract, (p.keywords || []).join(" "), p.workshops.map(k => WS[wsIndex[k]]?.short || k).join(" ")].join(" ").toLowerCase();
   });
 
   const activeWorkshop = p => p.workshops.find(w => state.on.has(w)) || p.workshop;
@@ -1130,7 +1128,6 @@ const DATA = /*__DATA__*/null;
       <div class="meta">${glyph(activeWorkshop(p), 12)} <span>${esc(p.workshops.map(k => `${WS[wsIndex[k]].short} · ${WS[wsIndex[k]].day}`).join(" / "))}</span>${isHighlight(p) ? `<span class="badge">${esc(p.decision)}</span>` : ""}</div>
       <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
       <div class="au">${esc(p.authors.join(", "))}</div>
-      ${p.insts.length ? `<div class="inst">${esc(p.insts.join(" · "))}</div>` : ""}
       <div class="appearances">
         ${p.appearances.map(a => {
           const w = WS[wsIndex[a.workshop]];
