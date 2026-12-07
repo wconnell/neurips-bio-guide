@@ -464,6 +464,7 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
   .topics button.on { border-color: var(--ink); }
   .mapcol { position: static; height: clamp(380px, 96vw, 480px); min-height: 0; }
   .mapwrap { touch-action: pan-y; }
+  .mapwrap.zoomed { touch-action: none; }
   .clabel .l1 { font-size: 10px; }
   .clabel .l2 { display: none; }
   .drawer { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 74vh; transform: translateY(20px); }
@@ -740,6 +741,7 @@ const DATA = /*__DATA__*/null;
   function applyZoom() {
     if (!viewportEl) return;
     const { k, tx, ty } = state.zoom;
+    wrap.classList.toggle("zoomed", k > 1.01);
     viewportEl.setAttribute("transform", `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${k.toFixed(4)})`);
     const inv = 1 / Math.pow(k, 0.55);
     ptEls.forEach((el, i) => {
@@ -780,8 +782,8 @@ const DATA = /*__DATA__*/null;
 
   let drag = null;
   wrap.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch") return;
     if (e.target.closest(".drawer, .pt, .clabel, .map-hud-tl, .map-hud-br")) return;
-    if (e.pointerType === "touch" && state.zoom.k <= 1.01) return;
     drag = { x: e.clientX, y: e.clientY, tx: state.zoom.tx, ty: state.zoom.ty, moved: false };
     wrap.classList.add("dragging");
   });
@@ -800,6 +802,77 @@ const DATA = /*__DATA__*/null;
     wrap.classList.remove("dragging");
     if (!wasMoved) clearFocus();
   });
+
+  // Native two-finger pinch-zoom + touch pan on mobile
+  let pinch = null, tpan = null;
+  const touchMetrics = (touches, r) => {
+    const a = touches[0], b = touches[1];
+    return {
+      dist: Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1,
+      mx: (a.clientX + b.clientX) / 2 - r.left,
+      my: (a.clientY + b.clientY) / 2 - r.top,
+    };
+  };
+  wrap.addEventListener("touchstart", e => {
+    if (e.target.closest(".drawer, .map-hud-tl, .map-hud-br")) return;
+    const r = wrap.getBoundingClientRect();
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      tpan = null;
+      pinch = touchMetrics(e.touches, r);
+    } else if (e.touches.length === 1) {
+      pinch = null;
+      const t = e.touches[0];
+      tpan = {
+        x: t.clientX, y: t.clientY,
+        tx: state.zoom.tx, ty: state.zoom.ty,
+        moved: false,
+        canPan: state.zoom.k > 1.01,
+        onEmpty: !e.target.closest(".pt, .clabel"),
+      };
+    }
+  }, { passive: false });
+  wrap.addEventListener("touchmove", e => {
+    if (e.target.closest(".drawer, .map-hud-tl, .map-hud-br")) return;
+    const r = wrap.getBoundingClientRect();
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      const m = touchMetrics(e.touches, r);
+      if (pinch) {
+        const k0 = state.zoom.k;
+        const k1 = Math.min(8, Math.max(0.85, k0 * (m.dist / pinch.dist)));
+        const ratio = k1 / k0;
+        state.zoom.tx = m.mx - (pinch.mx - state.zoom.tx) * ratio;
+        state.zoom.ty = m.my - (pinch.my - state.zoom.ty) * ratio;
+        state.zoom.k = k1;
+        applyZoom();
+      }
+      pinch = m;
+      tpan = null;
+    } else if (e.touches.length === 1 && tpan && tpan.canPan) {
+      e.preventDefault();
+      const t = e.touches[0];
+      const dx = t.clientX - tpan.x, dy = t.clientY - tpan.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) tpan.moved = true;
+      state.zoom.tx = tpan.tx + dx;
+      state.zoom.ty = tpan.ty + dy;
+      applyZoom();
+    }
+  }, { passive: false });
+  wrap.addEventListener("touchend", e => {
+    if (e.touches.length === 1 && pinch) {
+      const t = e.touches[0];
+      pinch = null;
+      tpan = { x: t.clientX, y: t.clientY, tx: state.zoom.tx, ty: state.zoom.ty, moved: true, canPan: state.zoom.k > 1.01, onEmpty: false };
+      return;
+    }
+    if (e.touches.length === 0) {
+      if (tpan && !tpan.moved && tpan.onEmpty) clearFocus();
+      pinch = null;
+      tpan = null;
+    }
+  });
+  wrap.addEventListener("touchcancel", () => { pinch = null; tpan = null; });
 
   function ensurePointClearOfDrawer(p) {
     if (W < 960) return;
