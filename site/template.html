@@ -489,8 +489,11 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
   .pill { padding: 3px 8px; font-size: 11px; }
   .clearbtn { padding: 3px 8px; font-size: 11px; }
   .map-hud-br { right: 12px; bottom: 10px; }
-  .clabel .l1 { font-size: 10.5px; }
+  .clabel .lbg { display: none; }
+  .clabel text { paint-order: stroke; stroke: var(--canvas); stroke-width: 3.5px; stroke-linejoin: round; }
+  .clabel .l1 { font-size: 9.5px; font-weight: 600; }
   .clabel .l2 { display: none; }
+  .clabel { filter: none; }
   .drawer { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 74vh; transform: translateY(20px); }
   .index { padding: 22px 14px 18px; }
   .index > header h2 { font-size: 16px; }
@@ -951,10 +954,10 @@ const DATA = /*__DATA__*/null;
       const inner = mk("g", { class: "zscale" });
       inner.appendChild(mk("path", { class: "sym", d: shapeOf(ws), fill: colorOf(ws) }));
       el.appendChild(inner);
-      el.addEventListener("mouseenter", e => showTip(p, e));
-      el.addEventListener("mousemove", moveTip);
+      el.addEventListener("mouseenter", e => { if (matchMedia("(hover: hover)").matches) showTip(p, e); });
+      el.addEventListener("mousemove", e => { if (matchMedia("(hover: hover)").matches) moveTip(e); });
       el.addEventListener("mouseleave", hideTip);
-      el.addEventListener("click", e => { e.stopPropagation(); select(p.i); });
+      el.addEventListener("click", e => { e.stopPropagation(); hideTip(); select(p.i); });
       pg.appendChild(el);
       return el;
     });
@@ -979,29 +982,31 @@ const DATA = /*__DATA__*/null;
       lg.appendChild(g);
       const bb = g.getBBox();
       const compact = W < 640;
-      const padX = compact ? 6 : 11, padY = compact ? 4 : 7;
-      const rect = mk("rect", {
-        class: "lbg",
-        x: (bb.x - padX).toFixed(1),
-        y: (bb.y - padY).toFixed(1),
-        width: (bb.width + padX * 2).toFixed(1),
-        height: (bb.height + padY * 2).toFixed(1),
-        rx: compact ? 5 : 7,
-      });
-      g.insertBefore(rect, t1);
+      const padX = compact ? 3 : 11, padY = compact ? 2 : 7;
+      if (!compact) {
+        const rect = mk("rect", {
+          class: "lbg",
+          x: (bb.x - padX).toFixed(1),
+          y: (bb.y - padY).toFixed(1),
+          width: (bb.width + padX * 2).toFixed(1),
+          height: (bb.height + padY * 2).toFixed(1),
+          rx: 7,
+        });
+        g.insertBefore(rect, t1);
+      }
       const w = bb.width + padX * 2, h = bb.height + padY * 2;
-      const margin = compact ? 8 : 16;
+      const margin = compact ? 6 : 16;
       const x0 = Math.min(Math.max(sx(info.x), w / 2 + margin), W - w / 2 - margin);
-      const y0 = Math.min(Math.max(sy(info.y), compact ? 52 : 64), H - (compact ? 42 : 60));
+      const y0 = Math.min(Math.max(sy(info.y), compact ? 42 : 64), H - (compact ? 38 : 60));
       let bx = x0, by = y0;
-      const gap = compact ? 5 : 10;
+      const gap = compact ? 4 : 10;
       const overlaps = (x, y) => boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + gap && Math.abs(b.y - y) < (b.h + h) / 2 + gap);
       if (overlaps(bx, by)) {
-        outer: for (let r = compact ? 12 : 18; r <= 200; r += compact ? 10 : 14) {
+        outer: for (let r = compact ? 10 : 18; r <= 200; r += compact ? 8 : 14) {
           for (let a = 0; a < 12; a++) {
             const ang = (a * Math.PI * 2) / 12;
             const cx = Math.min(Math.max(x0 + Math.cos(ang) * r, w / 2 + margin), W - w / 2 - margin);
-            const cy = Math.min(Math.max(y0 + Math.sin(ang) * r * 0.72, compact ? 52 : 64), H - (compact ? 42 : 60));
+            const cy = Math.min(Math.max(y0 + Math.sin(ang) * r * 0.72, compact ? 42 : 64), H - (compact ? 38 : 60));
             if (!overlaps(cx, cy)) { bx = cx; by = cy; break outer; }
           }
         }
@@ -1065,10 +1070,8 @@ const DATA = /*__DATA__*/null;
       path.classList.toggle("active", fc === +c);
       path.classList.toggle("off", fc != null && fc !== +c);
     });
-    const compact = W < 640;
     Object.entries(labelEls).forEach(([c, g]) => {
-      const hideOnMobile = compact && state.cluster == null;
-      g.classList.toggle("hidden", hideOnMobile || (state.cluster != null && state.cluster !== +c));
+      g.classList.toggle("hidden", state.cluster != null && state.cluster !== +c);
       g.classList.toggle("off", fc != null && fc !== +c);
     });
     $("topics").querySelectorAll("button").forEach(b => {
@@ -1206,6 +1209,7 @@ const DATA = /*__DATA__*/null;
   }
 
   function select(i, fromIndex) {
+    hideTip();
     if (state.sel !== i) state.absOpen = false;
     state.sel = state.sel === i ? null : i;
     if (state.cluster != null && state.sel != null && papers[state.sel].cluster !== state.cluster) state.cluster = null;
