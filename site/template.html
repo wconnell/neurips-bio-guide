@@ -450,6 +450,9 @@ footer {
 }
 footer a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule-2); }
 
+.search-row { display: contents; }
+.orals-chip, .ws-caption { display: none; }
+
 @media (max-width: 960px) {
   .topbar { min-height: 46px; padding: 6px 14px; align-items: center; gap: 8px; }
   .brand { gap: 2px 8px; padding: 4px 0; }
@@ -459,9 +462,24 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
   .top-right { gap: 4px; }
   .atlas { grid-template-columns: minmax(0, 1fr); }
   .rail { border-right: 0; border-bottom: 1px solid var(--rule); padding: 10px 14px 10px; gap: 8px; }
-  .rail .group-head { display: none; }
+  .rail .group-head, .filtergroup, .topicsgroup { display: none; }
+  .search-row { display: flex; align-items: center; gap: 8px; }
+  .search-row .search { flex: 1; min-width: 0; }
   .search input { padding: 6px 10px 6px 28px; font-size: 13px; }
   .search svg { top: 8px; left: 9px; }
+  .orals-chip {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--rule);
+    background: var(--canvas);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .orals-chip[aria-pressed="true"] { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
   #legend { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 1px 0 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   #legend::-webkit-scrollbar { display: none; }
   #legend .day { display: none; }
@@ -473,14 +491,9 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
   .ws .nm { font-size: 12px; }
   .ws .full, .ws .flag { display: none; }
   .ws-right .ct { font-size: 11px; min-width: auto; }
-  .seg button { padding: 4px 8px; font-size: 11.5px; }
-  .topicsgroup { display: block; }
-  .topics { flex-direction: row; overflow-x: auto; gap: 6px; padding: 1px 0 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .topics::-webkit-scrollbar { display: none; }
-  .topics li { flex: none; }
-  .topics button { width: auto; margin: 0; padding: 5px 9px; border: 1px solid var(--rule); background: var(--canvas); border-radius: 99px; font-size: 11.5px; gap: 5px; }
-  .topics button.on { border-color: var(--ink); }
-  .mapcol { position: static; height: clamp(320px, 84vw, 420px); min-height: 0; }
+  .ws-caption.show { display: block; font-size: 11.5px; color: var(--ink-2); padding: 4px 2px 0; line-height: 1.35; }
+  .ws-caption .wday { color: var(--ink-3); font-family: var(--mono); font-size: 10.5px; margin-left: 6px; }
+  .mapcol { position: static; height: clamp(330px, 86vw, 430px); min-height: 0; }
   .mapwrap { touch-action: pan-y; }
   .mapwrap.zoomed { touch-action: none; }
   .mapwrap.idle .pt path.sym { opacity: .88; }
@@ -497,7 +510,8 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
   .drawer { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 74vh; transform: translateY(20px); }
   .index { padding: 22px 14px 18px; }
   .index > header h2 { font-size: 16px; }
-  .indexcontrols .seg { width: 184px; }
+  .indexcontrols .seg { width: auto; }
+  .indexcontrols .seg button { white-space: nowrap; padding: 5px 10px; font-size: 11.5px; }
   .cgroup { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 0 12px; }
   .paper { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .paper .w { grid-column: 1; grid-row: auto; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 4px; }
@@ -525,18 +539,22 @@ footer a { color: var(--ink-2); text-decoration: underline; text-decoration-colo
 
 <section class="atlas">
   <nav class="rail" aria-label="Filters">
-    <div class="search">
-      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <label class="vh" for="q">Search papers</label>
-      <input id="q" type="search" placeholder="Search titles, authors, labs…" autocomplete="off">
+    <div class="search-row">
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <label class="vh" for="q">Search papers</label>
+        <input id="q" type="search" placeholder="Search titles, authors, labs…" autocomplete="off">
+      </div>
+      <button class="orals-chip" id="orals-chip" aria-pressed="false" title="Show only orals and spotlights">Orals</button>
     </div>
 
     <div class="group">
       <div class="group-head"><h2 class="label-caps">Workshops</h2></div>
       <div id="legend"></div>
+      <div class="ws-caption" id="ws-caption" aria-live="polite"></div>
     </div>
 
-    <div class="group">
+    <div class="group filtergroup">
       <div class="group-head"><h2 class="label-caps">Filter</h2></div>
       <div class="seg" role="group" aria-label="Decision filter">
         <button data-dec="all" aria-pressed="true">All papers</button>
@@ -701,6 +719,7 @@ const DATA = /*__DATA__*/null;
   let qt;
   $("q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); update(); }, 100); });
   document.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => { state.dec = b.dataset.dec; update(); }));
+  $("orals-chip").addEventListener("click", () => { state.dec = state.dec === "highlight" ? "all" : "highlight"; update(); });
   document.querySelectorAll("[data-group]").forEach(b => b.addEventListener("click", () => {
     state.groupBy = b.dataset.group;
     document.querySelectorAll("[data-group]").forEach(x => x.setAttribute("aria-pressed", x.dataset.group === state.groupBy));
@@ -1223,8 +1242,18 @@ const DATA = /*__DATA__*/null;
 
   function update() {
     document.querySelectorAll("[data-dec]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dec === state.dec));
+    $("orals-chip").setAttribute("aria-pressed", state.dec === "highlight");
     $("legend").querySelectorAll(".ws").forEach(el => el.setAttribute("aria-pressed", state.on.has(el.dataset.ws)));
     $("legend").querySelectorAll(".wsrow").forEach(el => el.classList.toggle("on", state.on.size === 1 && state.on.has(el.dataset.ws)));
+    const wcap = $("ws-caption");
+    if (state.on.size === 1) {
+      const wk = [...state.on][0], w = WS[wsIndex[wk]];
+      wcap.innerHTML = `${esc(fullName(w))}<span class="wday">${esc(w.day)}</span>`;
+      wcap.classList.add("show");
+    } else {
+      wcap.textContent = "";
+      wcap.classList.remove("show");
+    }
     if (state.sel != null && !visible(papers[state.sel])) state.sel = null;
     const n = papers.filter(matches).length;
     const hasFilter = state.on.size < WS.length || state.q || state.dec !== "all" || state.cluster != null || state.sel != null;
