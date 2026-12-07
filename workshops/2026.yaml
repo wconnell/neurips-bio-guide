@@ -1,0 +1,74 @@
+# NeurIPS life-science workshop guide — per-year config.
+# Next year: copy this file to workshops/<year>.yaml and edit. Nothing else changes.
+year: 2026
+conference: NeurIPS 2026
+location: Sydney
+openreview_prefix: NeurIPS.cc/2026/Workshop   # `python collect.py --list-venues 2026` lists venues under this
+layout: umap          # umap, tsne or pca; build.py --method overrides
+
+me:
+  name: Will Connell
+  tagline: Find me at the life-science workshops in Sydney
+  days: [Fri Dec 11, Sat Dec 12]
+  topics:
+    - AI for drug discovery and translation
+    - Agentic AI for biology
+    - Failure modes and evaluation of bio ML
+  contact:
+    - label: GitHub
+      url: https://github.com/wconnell
+
+workshops:
+  - key: ai4dd
+    name: "AI for Drug Discovery: Bridging the Translation Gap"
+    short: AI4DD
+    day: Fri Dec 11
+    venue_id: NeurIPS.cc/2026/Workshop/AI4DD
+    note: Submissions are private on OpenReview; only papers the authors made public appear here.
+    links:
+      neurips: https://neurips.cc/virtual/2026/workshop/137529
+      openreview: https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AI4DD
+  - key: icbinb-bio
+    name: "ICBINB: Failure Modes of AI in Biology"
+    short: ICBINB-Bio
+    day: Fri Dec 11
+    venue_id: NeurIPS.cc/2026/Workshop/ICBINB-BIO
+    links:
+      neurips: https://neurips.cc/virtual/2026/workshop/137508
+      site: https://icbinb-bio.github.io
+      openreview: https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/ICBINB-BIO
+  - key: agenticls
+    name: Agentic AI for Biological Discovery
+    short: AgenticLS
+    day: Fri Dec 11
+    venue_id: NeurIPS.cc/2026/Workshop/AgenticLS
+    links:
+      neurips: https://neurips.cc/virtual/2026/workshop/137498
+      site: https://agenticls.github.io
+      openreview: https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AgenticLS
+  - key: asci
+    name: "ASCI: Cancer Pathology Foundation Models"
+    short: ASCI
+    day: Fri Dec 11
+    venue_id: NeurIPS.cc/2026/Workshop/ASCI
+    note: No papers are public on OpenReview yet.
+    links:
+      neurips: https://neurips.cc/virtual/2026/workshop/137513
+      openreview: https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/ASCI
+  - key: ai4science
+    name: "AI for Science: Verification in the Age of AI Scientists"
+    short: AI4Science
+    day: Sat Dec 12
+    venue_id: NeurIPS.cc/2026/Workshop/AI4Science
+    links:
+      neurips: https://neurips.cc/virtual/2026/workshop/137492
+      openreview: https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AI4Science
+  - key: rcmlr
+    name: Responsible Communication of ML Research in Biomedicine
+    short: RCMLR
+    day: Sat Dec 12
+    venue_id: NeurIPS.cc/2026/Workshop/RCMLR
+    links:
+      neurips: https://neurips.cc/virtual/2026/workshop/137503
+      site: https://translatingmlresearch.github.io/RCMLR
+      openreview: https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/RCMLR

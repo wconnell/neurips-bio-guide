@@ -1,0 +1,68 @@
+name: Collect, build, deploy
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours; papers trickle in before the workshops
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Guide year (workshops/<year>.yaml)"
+        required: false
+  push:
+    branches: [main]
+    paths: ["workshops/**", "build.py", "collect.py", "site/template.html", "data/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      YEAR: ${{ inputs.year || vars.GUIDE_YEAR || '2026' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Cache sentence-transformers model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-all-MiniLM-L6-v2
+      - run: pip install -r requirements.txt
+      - name: Collect accepted papers
+        if: github.event_name != 'push'
+        env:
+          OPENREVIEW_USERNAME: ${{ secrets.OPENREVIEW_USERNAME }}
+          OPENREVIEW_PASSWORD: ${{ secrets.OPENREVIEW_PASSWORD }}
+        # A failed workshop keeps its previous data file, so a flaky API never blanks the site.
+        run: python collect.py "$YEAR" || echo "::warning::some workshops failed to collect"
+      - name: Commit refreshed data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "data: refresh $YEAR papers" && git push)
+      - run: python build.py "$YEAR"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

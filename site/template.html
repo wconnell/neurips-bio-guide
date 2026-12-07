@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f4ef; --raised: #fffefb;
+  --ink: #1b1a17; --ink-2: #6e6a62; --ink-3: #a29d93;
+  --rule: #e2ded4; --rule-2: #d3cec2; --wash: #ece8df;
+  --dim: #cfcabe; --shadow: 0 1px 2px rgba(40,30,10,.06), 0 12px 40px rgba(40,30,10,.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #121314; --raised: #1a1b1d;
+    --ink: #ecebe7; --ink-2: #9a978f; --ink-3: #64625d;
+    --rule: #26272a; --rule-2: #34353a; --wash: #1f2023;
+    --dim: #3a3b3f; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 48px rgba(0,0,0,.5);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121314; --raised: #1a1b1d;
+  --ink: #ecebe7; --ink-2: #9a978f; --ink-3: #64625d;
+  --rule: #26272a; --rule-2: #34353a; --wash: #1f2023;
+  --dim: #3a3b3f; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 48px rgba(0,0,0,.5);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 11px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+
+/* ---------- masthead ---------- */
+.mast { max-width: 1440px; margin: 0 auto; padding: 44px 32px 30px; display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; }
+.mast h1 { font: 500 clamp(34px, 4.6vw, 58px)/1.02 var(--serif); letter-spacing: -0.02em; margin: 14px 0 14px; max-width: 16ch; }
+.mast h1 em { font-style: italic; font-weight: 400; color: var(--ink-2); }
+.dek { font: 400 18px/1.45 var(--serif); color: var(--ink-2); margin: 0; max-width: 58ch; }
+.findme { border-left: 1px solid var(--rule-2); padding: 2px 0 2px 20px; max-width: 340px; font-size: 13px; color: var(--ink-2); }
+.findme .who { font: 500 18px/1.3 var(--serif); color: var(--ink); margin: 6px 0 2px; }
+.findme .days { color: var(--ink); }
+.findme ul { margin: 8px 0 10px; padding: 0; list-style: none; }
+.findme li::before { content: "—"; color: var(--ink-3); margin-right: 8px; }
+.findme .contact a { margin-right: 14px; color: var(--ink); }
+.themebtn { position: absolute; top: 20px; right: 24px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); }
+.themebtn:hover { background: var(--wash); color: var(--ink); }
+
+/* ---------- atlas ---------- */
+.atlas { max-width: 1440px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 288px 1fr; border-top: 1px solid var(--rule); }
+.rail { padding: 22px 28px 28px 0; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 26px; }
+.search { position: relative; }
+.search input { width: 100%; font: 400 15px/1.3 var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--rule-2);
+  padding: 8px 0 9px 24px; border-radius: 0; }
+.search input::placeholder { color: var(--ink-3); }
+.search input:focus { outline: none; border-bottom-color: var(--ink); }
+.search svg { position: absolute; left: 0; top: 11px; color: var(--ink-3); }
+.group h2 { margin: 0 0 10px; }
+.day { font: italic 400 14px/1.2 var(--serif); color: var(--ink-2); margin: 14px 0 4px; }
+.day:first-child { margin-top: 0; }
+.ws { display: grid; grid-template-columns: 14px 1fr auto; gap: 0 10px; align-items: start; text-align: left; padding: 7px 8px; margin: 0 -8px; border-radius: 6px; width: calc(100% + 16px); }
+.ws:hover { background: var(--wash); }
+.ws .glyph { margin-top: 3px; }
+.ws .nm { display: block; font-weight: 500; font-size: 13.5px; line-height: 1.3; }
+.ws .full { display: block; font-size: 12px; line-height: 1.35; color: var(--ink-2); margin-top: 1px; }
+.ws .full i { color: var(--ink-3); }
+.ws .ct { font-size: 12px; color: var(--ink-2); padding-top: 1px; }
+.ws[aria-pressed="false"] { opacity: .4; }
+.ws[aria-pressed="false"] .glyph path { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
+.seg { display: flex; gap: 18px; font-size: 13px; }
+.seg button { color: var(--ink-2); padding: 2px 0; border-bottom: 1px solid transparent; }
+.seg button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.topics { list-style: none; margin: 0; padding: 0; }
+.topics button { width: calc(100% + 16px); margin: 0 -8px; padding: 5px 8px; border-radius: 6px; display: flex; justify-content: space-between; gap: 10px; text-align: left; font-size: 13px; line-height: 1.3; }
+.topics button:hover { background: var(--wash); }
+.topics button .ct { color: var(--ink-3); font-size: 12px; }
+.topics button.on { background: var(--ink); color: var(--paper); }
+.topics button.on .ct { color: var(--paper); opacity: .7; }
+.topics button.off { color: var(--ink-3); }
+
+.mapwrap { position: relative; height: clamp(560px, 82vh, 920px); }
+.mapwrap > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pt { cursor: pointer; }
+.pt path { stroke: var(--paper); stroke-width: 1.5px; paint-order: stroke; transition: opacity .15s; }
+.pt.dim path { opacity: .22; fill: var(--dim); }
+.pt.sel path { stroke: var(--ink); stroke-width: 1.4px; transform: scale(1.75); }
+.pt.hidden { display: none; }
+.clabel { font: 600 10.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; fill: var(--ink); cursor: pointer;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; transition: opacity .15s; }
+.clabel:hover { fill: var(--ink-2); }
+.clabel.off { opacity: .22; }
+.maphint { position: absolute; left: 24px; bottom: 18px; font-size: 12px; color: var(--ink-3); pointer-events: none; max-width: 60%; }
+.status { position: absolute; left: 24px; top: 20px; font-size: 12px; color: var(--ink-2); pointer-events: none; }
+.status b { font: 500 22px/1 var(--serif); color: var(--ink); margin-right: 4px; }
+.tip { position: absolute; pointer-events: none; max-width: 300px; background: var(--raised); color: var(--ink);
+  border-radius: 8px; padding: 10px 12px; font-size: 12px; box-shadow: var(--shadow); opacity: 0; transition: opacity .08s; z-index: 3; }
+.tip .t { font: 500 14px/1.3 var(--serif); margin: 4px 0 0; }
+
+/* ---------- drawer ---------- */
+.drawer { position: absolute; top: 16px; right: 16px; bottom: 16px; width: min(400px, calc(100% - 32px)); background: var(--raised);
+  border-radius: 12px; box-shadow: var(--shadow); overflow: auto; padding: 22px 24px 26px; z-index: 2;
+  transform: translateX(16px); opacity: 0; pointer-events: none; transition: transform .2s ease, opacity .2s ease; }
+.drawer.open { transform: none; opacity: 1; pointer-events: auto; }
+.drawer .close { position: sticky; top: 0; float: right; margin: -8px -10px 0 8px; width: 30px; height: 30px; border-radius: 50%; color: var(--ink-2); font-size: 18px; line-height: 1; background: var(--raised); }
+.drawer .close:hover { background: var(--wash); color: var(--ink); }
+.meta { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
+.drawer h3 { font: 500 22px/1.22 var(--serif); letter-spacing: -0.01em; margin: 10px 0 10px; }
+.drawer h3 a { text-decoration: none; }
+.drawer h3 a:hover { text-decoration: underline; text-decoration-color: var(--rule-2); }
+.drawer .au { font-size: 13px; line-height: 1.5; }
+.drawer .inst { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+.drawer .links { display: flex; gap: 16px; margin: 14px 0 0; font-size: 13px; }
+.drawer h4 { margin: 22px 0 8px; }
+.drawer .abs { font: 400 15px/1.55 var(--serif); color: var(--ink); }
+.drawer .abs.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.more { font-size: 12px; color: var(--ink-2); margin-top: 6px; text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
+.kw { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.nn { list-style: none; margin: 0; padding: 0; }
+.nn li { border-top: 1px solid var(--rule); }
+.nn li:last-child { border-bottom: 1px solid var(--rule); }
+.nn button { display: grid; grid-template-columns: 12px 1fr; gap: 10px; text-align: left; padding: 9px 0; font: 400 14px/1.35 var(--serif); width: 100%; }
+.nn button:hover { color: var(--ink-2); }
+.nn .glyph { margin-top: 3px; }
+.badge { font: 600 10px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; padding: 3px 5px 2px; white-space: nowrap; }
+
+/* ---------- index ---------- */
+.index { max-width: 1440px; margin: 0 auto; padding: 56px 32px 24px; border-top: 1px solid var(--rule); }
+.index > header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+.index > header h2 { font: 500 30px/1.1 var(--serif); letter-spacing: -0.015em; margin: 0; }
+.cgroup { display: grid; grid-template-columns: 288px 1fr; border-top: 1px solid var(--rule); padding: 22px 0 14px; }
+.cgroup .ch { padding-right: 28px; }
+.cgroup .ch button { text-align: left; font: 500 19px/1.25 var(--serif); }
+.cgroup .ch button:hover { text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 4px; }
+.cgroup .ch .ct { display: block; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+.papers { list-style: none; margin: 0; padding: 0; }
+.paper { display: grid; grid-template-columns: 1fr 150px; gap: 4px 24px; padding: 9px 10px; margin: 0 -10px; border-radius: 6px; cursor: pointer; }
+.paper:hover { background: var(--wash); }
+.paper.sel { background: var(--wash); box-shadow: inset 2px 0 0 var(--ink); }
+.paper .t { font: 400 16px/1.35 var(--serif); }
+.paper .t .badge { margin-left: 8px; vertical-align: 2px; }
+.paper .a { grid-column: 1; font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+.paper .w { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; color: var(--ink-2); padding-top: 3px; }
+.paper .w .glyph { margin-top: 2px; flex: none; }
+.none { font: italic 16px var(--serif); color: var(--ink-2); padding: 24px 0; }
+footer { max-width: 1440px; margin: 0 auto; padding: 28px 32px 56px; font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--rule); }
+footer a { color: var(--ink-2); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .mast { grid-template-columns: 1fr; padding: 36px 16px 22px; }
+  .findme { border-left: 0; border-top: 1px solid var(--rule-2); padding: 16px 0 0; max-width: none; }
+  .atlas { grid-template-columns: 1fr; padding: 0 16px; }
+  .rail { border-right: 0; border-bottom: 1px solid var(--rule); padding: 20px 0 22px; gap: 20px; }
+  .topicsgroup { display: none; }
+  .mapwrap { height: 72vh; min-height: 440px; margin: 0 -16px; }
+  .drawer { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 72vh; transform: translateY(24px); }
+  .index { padding: 40px 16px 16px; }
+  .cgroup { grid-template-columns: 1fr; }
+  .cgroup .ch { padding: 0 0 8px; }
+  .paper { grid-template-columns: 1fr; }
+  .paper .w { grid-column: 1; grid-row: auto; padding-top: 0; }
+  footer { padding: 24px 16px 40px; }
+  .themebtn { top: 10px; right: 8px; }
+}
+@media (forced-colors: active) { .pt path { stroke: CanvasText; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<button class="themebtn" id="theme" aria-label="Toggle light or dark theme" title="Light / dark">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"/></svg>
+</button>
+
+<header class="mast">
+  <div>
+    <div class="eyebrow" id="kicker"></div>
+    <h1 id="title"></h1>
+    <p class="dek" id="dek"></p>
+  </div>
+  <aside class="findme" id="findme" aria-label="Find me"></aside>
+</header>
+
+<section class="atlas">
+  <nav class="rail" aria-label="Filters">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <label class="vh" for="q">Search papers</label>
+      <input id="q" type="search" placeholder="Search titles, authors, labs" autocomplete="off">
+    </div>
+    <div class="group">
+      <h2 class="eyebrow">Workshops</h2>
+      <div id="legend"></div>
+    </div>
+    <div class="group">
+      <h2 class="eyebrow">Show</h2>
+      <div class="seg" role="group" aria-label="Decision filter">
+        <button data-dec="all" aria-pressed="true">All papers</button>
+        <button data-dec="highlight" aria-pressed="false">Orals &amp; spotlights</button>
+      </div>
+    </div>
+    <div class="group topicsgroup">
+      <h2 class="eyebrow">Topics <span class="num" id="ntopics"></span></h2>
+      <ul class="topics" id="topics"></ul>
+    </div>
+  </nav>
+
+  <div class="mapwrap" id="mapwrap">
+    <svg id="svg" role="img" aria-label="Semantic map of workshop papers"></svg>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="maphint" id="maphint"></div>
+    <div class="tip" id="tip" role="tooltip"></div>
+    <aside class="drawer" id="drawer" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="index" id="index" aria-label="Papers by topic">
+  <header><h2>Papers by topic</h2><span class="eyebrow num" id="indexcount"></span></header>
+  <div id="table"></div>
+</section>
+<footer id="footer"></footer>
+
+<script>
+const DATA = /*__DATA__*/null;
+(() => {
+  const { config, papers, clusters, meta } = DATA;
+  const WS = config.workshops;
+  const wsIndex = Object.fromEntries(WS.map((w, i) => [w.key, i]));
+  // Workshop identity = marker shape (primary) + fixed palette slot (redundant). Order follows the config, never rank.
+  // Six hues fail the all-pairs scatter checks; shapes are assigned so the failing pairs (slot 2/4 orange-yellow,
+  // 2/6 orange-green under protan, 3/5 aqua-magenta under deutan) get the most different silhouettes.
+  const SHAPES = [
+    "M0,-4.6A4.6,4.6 0 1,1 0,4.6A4.6,4.6 0 1,1 0,-4.6Z",            // circle
+    "M-4,-4H4V4H-4Z",                                                // square
+    "M0,-5.4L4.9,3.1H-4.9Z",                                         // triangle up
+    "M-1.6,-5.2H1.6V-1.6H5.2V1.6H1.6V5.2H-1.6V1.6H-5.2V-1.6H-1.6Z",  // plus
+    "M0,-5.6L5.6,0L0,5.6L-5.6,0Z",                                   // diamond
+    "M0,5.4L4.9,-3.1H-4.9Z",                                         // triangle down
+  ];
+  const shapeOf = k => SHAPES[wsIndex[k] % SHAPES.length];
+  const colorOf = k => `var(--s${(wsIndex[k] % 6) + 1})`;
+  const glyph = (k, size = 14) => `<svg class="glyph" width="${size}" height="${size}" viewBox="-6.5 -6.5 13 13" aria-hidden="true"><path d="${shapeOf(k)}" fill="${colorOf(k)}"/></svg>`;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $ = id => document.getElementById(id);
+  const cname = c => { const l = clusters[c]?.label || ""; return l.charAt(0).toUpperCase() + l.slice(1).split(", ").join(" · "); }; // label casing comes from build.py
+  const fmtN = n => n.toLocaleString("en-US");
+  // Full workshop name without a leading "SHORT:" prefix that repeats the short name.
+  const fullName = w => { const m = w.name.match(/^([^:]+):\s*(.+)$/); return m && w.short.toLowerCase().startsWith(m[1].toLowerCase().slice(0, 4)) ? m[2] : w.name; };
+
+  const state = { on: new Set(WS.map(w => w.key)), q: "", dec: "all", sel: null, cluster: null, emph: null, absOpen: false };
+  papers.forEach((p, i) => {
+    p.i = i;
+    p.insts = [...new Set((p.affiliations || []).flat())];
+    p.hay = [p.title, p.authors.join(" "), p.insts.join(" "), p.abstract, (p.keywords || []).join(" ")].join(" ").toLowerCase();
+  });
+  const counts = {}; papers.forEach(p => counts[p.workshop] = (counts[p.workshop] || 0) + 1);
+  const isHighlight = p => ["oral", "spotlight", "talk", "best paper"].includes(p.decision);
+  const visible = p => state.on.has(p.workshop);
+  const matches = p => visible(p) && (!state.q || p.hay.includes(state.q)) && (state.dec === "all" || isHighlight(p));
+  const focusCluster = () => state.sel != null ? papers[state.sel].cluster : state.cluster;
+  const authorsShort = (p, n = 5) => esc(p.authors.slice(0, n).join(", ")) + (p.authors.length > n ? ` <span style="color:var(--ink-3)">+${p.authors.length - n}</span>` : "");
+
+  // ---------- masthead ----------
+  const days = [...new Set(WS.map(w => w.day))];
+  $("kicker").textContent = `${config.conference} · ${config.location} · ${days.join(" & ")}`;
+  $("title").innerHTML = `Life-science workshops, <em>mapped</em>`;
+  $("dek").textContent = papers.length
+    ? `${fmtN(papers.length)} accepted papers from ${WS.length} workshops, placed by what they are about. Nearby papers share a subject; labels name the ${meta.k} topics.`
+    : `No papers collected yet. Run collect.py, then build.py.`;
+  const me = config.me || {};
+  $("findme").innerHTML = `<div class="eyebrow">Find me</div>
+    <div class="who">${esc(me.name)}</div>
+    ${me.days ? `<div class="days">At the workshops ${esc(me.days.join(" & "))}</div>` : ""}
+    ${me.topics ? `<ul>${me.topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    ${me.contact ? `<div class="contact">${me.contact.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("")}</div>` : ""}`;
+
+  // ---------- rail: workshops grouped by day ----------
+  $("legend").innerHTML = days.map(d => `<div class="day">${esc(d)}</div>` + WS.filter(w => w.day === d).map(w => `
+    <button class="ws" aria-pressed="true" data-ws="${esc(w.key)}" title="${esc(w.note || "Click to show or hide; hover to emphasize")}">
+      ${glyph(w.key, 14)}
+      <span><span class="nm">${esc(w.short)}</span><span class="full">${esc(fullName(w))}${w.note && !counts[w.key] ? ` <i>· papers not public yet</i>` : ""}</span></span>
+      <span class="ct num">${counts[w.key] || 0}</span>
+    </button>`).join("")).join("");
+  $("legend").querySelectorAll(".ws").forEach(el => {
+    const k = el.dataset.ws;
+    el.addEventListener("click", () => {
+      state.on.has(k) ? state.on.delete(k) : state.on.add(k);
+      if (!state.on.size) WS.forEach(w => state.on.add(w.key));
+      update();
+    });
+    el.addEventListener("mouseenter", () => { if (counts[k]) { state.emph = k; paint(); } });
+    el.addEventListener("mouseleave", () => { state.emph = null; paint(); });
+  });
+
+  // ---------- rail: topics ----------
+  const clusterOrder = Object.keys(clusters).map(Number).sort((a, b) => clusters[b].n - clusters[a].n);
+  $("ntopics").textContent = clusterOrder.length ? `· ${clusterOrder.length}` : "";
+  $("topics").innerHTML = clusterOrder.map(c => `<li><button data-cluster="${c}"><span>${esc(cname(c))}</span><span class="ct num">${clusters[c].n}</span></button></li>`).join("");
+  $("topics").querySelectorAll("button").forEach(b => b.addEventListener("click", () => focusTopic(+b.dataset.cluster)));
+
+  // ---------- controls ----------
+  let qt; $("q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); update(); }, 120); });
+  document.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => { state.dec = b.dataset.dec; update(); }));
+  $("theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  });
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  document.addEventListener("keydown", e => { if (e.key === "Escape") clearFocus(); });
+
+  function focusTopic(c) { state.sel = null; state.cluster = state.cluster === c ? null : c; update(); }
+  function clearFocus() { state.sel = null; state.cluster = null; update(); }
+
+  // ---------- map ----------
+  const svg = $("svg"), tip = $("tip"), wrap = $("mapwrap");
+  const NS = "http://www.w3.org/2000/svg";
+  let W = 800, H = 600, ptEls = [], labelEls = {};
+  const mk = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+  function draw() {
+    W = wrap.clientWidth; H = wrap.clientHeight;
+    const padX = Math.max(28, W * 0.04), padT = 64, padB = 48;
+    const sx = x => padX + x * (W - 2 * padX), sy = y => padT + (1 - y) * (H - padT - padB);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    const bg = mk("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" });
+    bg.addEventListener("click", clearFocus);
+    svg.appendChild(bg);
+    if (!papers.length) {
+      const t = mk("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: "var(--ink-2)", "font-family": "var(--serif)", "font-size": 18, "font-style": "italic" });
+      t.textContent = "No papers yet"; svg.appendChild(t); return;
+    }
+    const g = mk("g"); svg.appendChild(g);
+    ptEls = papers.map(p => {
+      const el = mk("g", { class: "pt", transform: `translate(${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)})` });
+      el.append(mk("circle", { r: 8, fill: "transparent" }), mk("path", { d: shapeOf(p.workshop), fill: colorOf(p.workshop) }));
+      el.addEventListener("mouseenter", e => showTip(p, e));
+      el.addEventListener("mousemove", moveTip);
+      el.addEventListener("mouseleave", hideTip);
+      el.addEventListener("click", e => { e.stopPropagation(); select(p.i); });
+      g.appendChild(el); return el;
+    });
+    const lg = mk("g"); svg.appendChild(lg);
+    labelEls = {}; const boxes = [];
+    clusterOrder.forEach(c => {
+      const info = clusters[c];
+      const t = mk("text", { class: "clabel", "text-anchor": "middle" });
+      t.textContent = cname(c); lg.appendChild(t);
+      const w = t.getBBox().width, h = 13;
+      let x = Math.min(Math.max(sx(info.x), w / 2 + 8), W - w / 2 - 8), y = sy(info.y);
+      for (let k = 0; k < 60; k++) {
+        const hit = boxes.find(b => Math.abs(b.x - x) < (b.w + w) / 2 + 10 && Math.abs(b.y - y) < h + 4);
+        if (!hit) break;
+        y = hit.y + (y >= hit.y ? h + 5 : -(h + 5));
+      }
+      y = Math.min(Math.max(y, padT - 20), H - 16);
+      boxes.push({ x, y, w });
+      t.setAttribute("x", x.toFixed(1)); t.setAttribute("y", y.toFixed(1));
+      t.addEventListener("click", e => { e.stopPropagation(); focusTopic(c); });
+      labelEls[c] = t;
+    });
+    paint();
+  }
+
+  function paint() {
+    if (!ptEls.length) return;
+    const fc = focusCluster();
+    papers.forEach((p, i) => {
+      const el = ptEls[i];
+      el.classList.toggle("hidden", !visible(p));
+      el.classList.toggle("dim", !matches(p) || (fc != null && p.cluster !== fc) || (!!state.emph && p.workshop !== state.emph));
+      el.classList.toggle("sel", state.sel === i);
+    });
+    if (state.sel != null) ptEls[state.sel].parentNode.appendChild(ptEls[state.sel]);
+    Object.entries(labelEls).forEach(([c, t]) => t.classList.toggle("off", fc != null && fc !== +c));
+    $("topics").querySelectorAll("button").forEach(b => {
+      b.classList.toggle("on", fc === +b.dataset.cluster);
+      b.classList.toggle("off", fc != null && fc !== +b.dataset.cluster);
+    });
+  }
+
+  function showTip(p, e) {
+    const w = WS[wsIndex[p.workshop]];
+    tip.innerHTML = `<div class="meta">${glyph(p.workshop, 11)} ${esc(w.short)}${isHighlight(p) ? ` <span class="badge">${esc(p.decision)}</span>` : ""}</div><div class="t">${esc(p.title)}</div>`;
+    tip.style.opacity = 1; moveTip(e);
+  }
+  function moveTip(e) {
+    const r = wrap.getBoundingClientRect();
+    let x = e.clientX - r.left + 16, y = e.clientY - r.top + 16;
+    if (x + tip.offsetWidth + 8 > r.width) x = e.clientX - r.left - 16 - tip.offsetWidth;
+    if (y + tip.offsetHeight + 8 > r.height) y = e.clientY - r.top - 16 - tip.offsetHeight;
+    tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(4, y) + "px";
+  }
+  function hideTip() { tip.style.opacity = 0; }
+
+  // ---------- drawer ----------
+  function renderDrawer() {
+    const d = $("drawer");
+    if (state.sel == null) { d.classList.remove("open"); return; }
+    const p = papers[state.sel], w = WS[wsIndex[p.workshop]];
+    const nn = (p.nn || []).map(j => papers[j]).filter(visible).slice(0, 5);
+    d.innerHTML = `
+      <button class="close" aria-label="Close">×</button>
+      <div class="meta">${glyph(p.workshop, 12)} <span>${esc(w.short)} · ${esc(w.day)}</span>${isHighlight(p) ? `<span class="badge">${esc(p.decision)}</span>` : ""}</div>
+      <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+      <div class="au">${esc(p.authors.join(", "))}</div>
+      ${p.insts.length ? `<div class="inst">${esc(p.insts.join(" · "))}</div>` : ""}
+      <div class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">OpenReview ↗</a>${p.pdf ? `<a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}</div>
+      <h4 class="eyebrow">Abstract</h4>
+      <div class="abs${state.absOpen ? "" : " clamp"}" id="abs">${esc(p.abstract)}</div>
+      <button class="more" id="more">${state.absOpen ? "Show less" : "Read full abstract"}</button>
+      ${nn.length ? `<h4 class="eyebrow">Nearest papers</h4><ul class="nn">${nn.map(q => `<li><button data-sel="${q.i}">${glyph(q.workshop, 12)}<span>${esc(q.title)}</span></button></li>`).join("")}</ul>` : ""}
+      <h4 class="eyebrow">Topic</h4>
+      <div><a href="#" data-cluster="${p.cluster}">${esc(cname(p.cluster))}</a> <span class="num" style="color:var(--ink-3)">· ${clusters[p.cluster]?.n} papers</span></div>
+      ${p.keywords?.length ? `<h4 class="eyebrow">Keywords</h4><div class="kw">${p.keywords.map(esc).join(" · ")}</div>` : ""}`;
+    d.classList.add("open");
+    d.scrollTop = 0;
+    d.querySelector(".close").addEventListener("click", clearFocus);
+    const abs = d.querySelector("#abs"), more = d.querySelector("#more");
+    if (!state.absOpen && abs.scrollHeight <= abs.clientHeight + 2) more.remove();
+    else more.addEventListener("click", () => { state.absOpen = !state.absOpen; renderDrawer(); });
+    d.querySelectorAll("[data-sel]").forEach(b => b.addEventListener("click", () => select(+b.dataset.sel)));
+    d.querySelectorAll("[data-cluster]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); focusTopic(+a.dataset.cluster); }));
+  }
+
+  // ---------- index ----------
+  function renderTable() {
+    const fc = focusCluster();
+    const rows = papers.filter(matches);
+    const groups = {};
+    rows.forEach(p => (groups[p.cluster] ||= []).push(p));
+    const order = Object.keys(groups).map(Number).sort((a, b) => (a === fc ? -1 : b === fc ? 1 : groups[b].length - groups[a].length));
+    $("indexcount").textContent = `${fmtN(rows.length)} papers`;
+    $("table").innerHTML = order.length ? order.map(c => `
+      <div class="cgroup">
+        <div class="ch"><button data-cluster="${c}">${esc(cname(c))}</button><span class="ct num">${groups[c].length} paper${groups[c].length === 1 ? "" : "s"}</span></div>
+        <ul class="papers">
+        ${groups[c].sort((a, b) => (isHighlight(b) - isHighlight(a)) || a.title.localeCompare(b.title)).map(p => `
+          <li class="paper${state.sel === p.i ? " sel" : ""}" data-sel="${p.i}" tabindex="0">
+            <div class="t">${esc(p.title)}${isHighlight(p) ? `<span class="badge">${esc(p.decision)}</span>` : ""}</div>
+            <div class="a">${authorsShort(p)}</div>
+            <div class="w">${glyph(p.workshop, 12)}<span>${esc(WS[wsIndex[p.workshop]].short)}</span></div>
+          </li>`).join("")}
+        </ul>
+      </div>`).join("") : `<p class="none">No papers match.</p>`;
+    $("table").querySelectorAll(".paper").forEach(li => {
+      const go = () => select(+li.dataset.sel, true);
+      li.addEventListener("click", go);
+      li.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    });
+    $("table").querySelectorAll("[data-cluster]").forEach(b => b.addEventListener("click", () => { focusTopic(+b.dataset.cluster); wrap.scrollIntoView({ behavior: "smooth", block: "center" }); }));
+  }
+
+  function select(i, fromIndex) {
+    if (state.sel !== i) state.absOpen = false;
+    state.sel = state.sel === i ? null : i; state.cluster = null; update();
+    if (fromIndex && state.sel != null) wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function update() {
+    document.querySelectorAll("[data-dec]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dec === state.dec));
+    $("legend").querySelectorAll(".ws").forEach(el => el.setAttribute("aria-pressed", state.on.has(el.dataset.ws)));
+    if (state.sel != null && !visible(papers[state.sel])) state.sel = null;
+    const n = papers.filter(matches).length, fc = focusCluster();
+    $("status").innerHTML = papers.length ? `<b class="num">${fmtN(n)}</b> of ${fmtN(papers.length)} papers${fc != null && state.sel == null ? ` · ${esc(cname(fc))}` : ""}` : "";
+    $("maphint").textContent = papers.length ? (fc != null ? "Esc or click empty space to clear" : "Hover a paper for its title · click for details and nearest neighbors") : "";
+    paint(); renderDrawer(); renderTable();
+  }
+
+  const LAYOUT = { pca: "PCA", tsne: "t-SNE", umap: "UMAP" };
+  $("footer").innerHTML = papers.length
+    ? `Layout: ${LAYOUT[meta.layout] || esc(meta.layout)} of ${esc(meta.embedding)} embeddings of title, abstract and keywords; topics by k-means. Position has no units. Data from OpenReview, built ${esc(meta.built_at.replace("T", " "))} UTC. <a href="https://github.com/wconnell/neurips-bio-guide">Source</a>`
+    : `<a href="https://github.com/wconnell/neurips-bio-guide">Source</a>`;
+
+  let rt, lastSize = "";
+  new ResizeObserver(() => { const s = wrap.clientWidth + "x" + wrap.clientHeight; if (s === lastSize) return; lastSize = s; clearTimeout(rt); rt = setTimeout(draw, 60); }).observe(wrap);
+  document.fonts?.ready.then(() => { lastSize = ""; draw(); });
+  draw(); update();
+})();
+</script>
+</body>
+</html>

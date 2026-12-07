@@ -1,0 +1,5 @@
+openreview-py>=1.40
+sentence-transformers>=2.7
+scikit-learn>=1.4
+pyyaml>=6
+umap-learn>=0.6

@@ -1,0 +1,2456 @@
+{
+ "workshop": "icbinb-bio",
+ "venue_id": "NeurIPS.cc/2026/Workshop/ICBINB-BIO",
+ "collected_at": "2026-12-06T23:44:53+00:00",
+ "papers": [
+  {
+   "id": "kU3yMlOy0l",
+   "workshop": "icbinb-bio",
+   "title": "A Generalisation Signal Need Not Be a Model-Selection Signal",
+   "authors": [
+    "Aditya Nagarsekar",
+    "M P Ashish Bhat",
+    "Aadi Nesarkar",
+    "Vrishti Godhwani",
+    "Rahul Yedida",
+    "Aditya Challa",
+    "Sravan Danda",
+    "Snehanshu Saha"
+   ],
+   "affiliations": [
+    [
+     "Birla Institute of Technology and Science"
+    ],
+    [
+     "Birla Institute of Technology and Science"
+    ],
+    [
+     "Birla Institute of Technology and Science"
+    ],
+    [
+     "Birla Institute of Technology and Science"
+    ],
+    [
+     "LexisNexis"
+    ],
+    [
+     "Birla Institute of Technology and Science"
+    ],
+    [
+     "BITS Pilani Goa"
+    ],
+    [
+     "Birla Institute of Technology and Science, Dhirubhai Ambani Institute Of Information and Communication Technology"
+    ]
+   ],
+   "abstract": "Model selection in computational biology often relies on validation data drawn from the training regime, even when deployment lies outside it. When validation no longer preserves which model is best, a natural alternative is to rank candidates using properties of the trained network itself. We test this idea using a novel, forward-only proxy motivated by the norm of the Hessian, alongside common Hessian measures, across molecular property, protein fitness, and drug-response tasks. Contrary to our hypothesis, geometry does not become more useful as validation Spearman correlation deteriorates: augmenting validation helps some shifts but significantly harms others. More surprisingly, the proxy still correlates with generalisation gap on most tasks even when Hessian trace and top-eigenvalue relationships are weak or reversed, yet this signal does not reliably identify the deployment-best model. A curvature bound need not preserve cross-model rankings, and low geometric scores can even favour collapsed predictors. Thus, a generalisation signal need not be a model-selection signal.",
+   "keywords": [
+    "model selection",
+    "distribution shift",
+    "out-of-distribution generalisation",
+    "generalisation measures",
+    "Hessian geometry",
+    "hyperparameter optimisation",
+    "computational biology"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=kU3yMlOy0l",
+   "pdf": "https://openreview.net/pdf?id=kU3yMlOy0l"
+  },
+  {
+   "id": "jtn8EwOTho",
+   "workshop": "icbinb-bio",
+   "title": "AI-based Docking Methods Fail to Predict Olfactory Receptor Activation",
+   "authors": [
+    "Khue Tran",
+    "Judith Amores",
+    "Kevin K Yang"
+   ],
+   "affiliations": [
+    [
+     "Cold Spring Harbor Laboratory",
+     "State University of New York at Stony Brook"
+    ],
+    [
+     "Research, Microsoft"
+    ],
+    []
+   ],
+   "abstract": "The combinatorial mapping from odorants to olfactory receptors (ORs) remains a central mystery for the chemical senses. We evaluate physics-based docking methods, structure prediction models, and OR-specific frameworks on a ligand-generalization benchmark. Across model families, performance approaches chance when predicting functional activation for unseen odorants across a panel of human ORs. Further analysis reveals that all models consistently underperform simple ligand marginals and fail to demonstrate robust ligand-receptor specificity.",
+   "keywords": [
+    "Olfactory receptor activation",
+    "odorant–receptor interactions",
+    "molecular docking",
+    "protein–ligand prediction",
+    "scaffold generalization",
+    "benchmark evaluation",
+    "negative results"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=jtn8EwOTho",
+   "pdf": "https://openreview.net/pdf?id=jtn8EwOTho"
+  },
+  {
+   "id": "mL96zxIINX",
+   "workshop": "icbinb-bio",
+   "title": "Any Promoter Will Do: Auditing a Sequence-to-Expression Model on Patient-Derived Data",
+   "authors": [
+    "Suphachat Sriharan",
+    "Chotika Wangbenjasukee"
+   ],
+   "affiliations": [
+    [
+     "Chulalongkorn University"
+    ],
+    [
+     "Chulalongkorn University"
+    ]
+   ],
+   "abstract": "Deep models that predict mRNA abundance from promoter sequence work well on reference genomes, but it is not obvious that they keep working when the input is a patient's own exome. We audit a publicly released convolutional model of this kind, trained on patient-derived whole-exome data for 15,370 human genes. The released files carry one row per gene with no per-sample column, so the artifact is a gene-level dataset derived from patient sequencing rather than a per-patient one, and all of our results concern gene-level prediction rather than the personalised task the model targets. The released checkpoint reports R² = 0.329 and we reproduce it (0.330). We then add the baselines and ablations the original release did not include. Three findings follow. First, evaluating a single released checkpoint understates the model: retrained networks reach R² = 0.352 ± 0.018, and two of three significantly beat gradient boosting on eight scalar mRNA-stability features (ΔR² = +0.041 and +0.050; their mean prediction gives +0.052, p = 0.003), whereas the released checkpoint does not (p = 0.39). Second, and more surprisingly, the advantage survives destroying the promoter. Swapping promoters between genes, shuffling each promoter while holding its dinucleotide content fixed, and scrambling it to bare base composition all change R² by less than 0.010 in either direction, with no consistent sign, against the 0.029 that removing the promoter altogether costs. Shifting the input window by thousands of base pairs is almost as free, in seven of eight model-window combinations. What the promoter branch supplies is scale, not information: zeroing it largely preserves the ranking of predictions while collapsing their spread, the signature of a calibration term. Third, the architecture, inherited from Xpresso, fails to train from a cold start in 3 of 6 attempts, collapsing to constant mean-prediction through a two-unit ReLU bottleneck. Our experiments do not separate two explanations for the unused promoter, a poorly constructed input and a shortcut through the scalar features, and we name the experiment that would.",
+   "keywords": [
+    "model auditing",
+    "reproducibility",
+    "regulatory genomics",
+    "gene expression prediction",
+    "ablation study",
+    "baselines",
+    "convolutional neural networks",
+    "computational biology"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=mL96zxIINX",
+   "pdf": "https://openreview.net/pdf?id=mL96zxIINX"
+  },
+  {
+   "id": "yxtHnO73pR",
+   "workshop": "icbinb-bio",
+   "title": "Attachability Is Not Portability: A Pretrained Nucleotide n-Gram Memory Does Not Transfer to Frozen DNA Language Models",
+   "authors": [
+    "Ke Ding",
+    "Brian J. Parker",
+    "Jiayu Wen"
+   ],
+   "affiliations": [
+    [
+     "Australian National University"
+    ],
+    [],
+    [
+     "Australian National University"
+    ]
+   ],
+   "abstract": "A hashed n-gram memory trained inside a nucleotide language model is trivially easy to detach and bolt onto a different, frozen DNA language model: addressed by hashes of raw nucleotides, it is indifferent to how the host tokenises DNA, and a zero-initialised projection makes the attachment an exact identity at initialisation. We separate two properties this convenience invites one to conflate. Attachability — mechanical reuse across incompatible tokenisers — holds, and cheaply: 2–8% FLOP overhead, no host weight modified. Portability — a benefit attributable to the pretrained contents, holding across hosts — does not. A natural grafted-versus-ungrafted comparison appears to establish portability, but it introduces 1.5–1.8M trainable parameters, so it measures the augmentation package rather than the learned contents. Against a capacity-matched control differing from the treatment in exactly one tensor — the frozen memory table — the apparent host-general benefit disappears: the content effect is heterogeneous in sign across three hosts, and negative on all three for the representation probe the experiment was built to run. The gain also decomposes differently on each host, so pooled comparisons obscure its source, and an apparent depth trend belongs to one host. Across three hosts spanning single-nucleotide, 6-mer and BPE tokenisation, four tasks, three depths and 1,188 fine-tuning runs, the conclusion is not that memory augmentation fails but that neither attachability nor whole-graft improvement establishes portability of learned contents.",
+   "keywords": [
+    "negative results",
+    "memory augmentation",
+    "DNA language models"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=yxtHnO73pR",
+   "pdf": null
+  },
+  {
+   "id": "JSqvm2j7FA",
+   "workshop": "icbinb-bio",
+   "title": "Attribution Without Action: Why Gradient-Based Data Curation Fails for Cross-Protein Fitness Prediction",
+   "authors": [
+    "Betty Xiong",
+    "Russ B Altman"
+   ],
+   "affiliations": [
+    [
+     "Stanford University"
+    ],
+    [
+     "Stanford University"
+    ]
+   ],
+   "abstract": "Data curation has improved model training in natural language processing and vision, and gradient-based data attribution offers a principled way to identify training examples that help or hurt a target prediction. We test one specific instance of this premise for cross-protein variant-effect prediction from deep mutational scanning (DMS) data: ranking source proteins by the sign of their aggregate TRAK output attribution and discarding the negatively attributed ones. We fine-tune ESM-2 to predict fitness effects for held-out proteins, reaching a cross-protein macro Spearman correlation of 0.470. Because computing TRAK attribution for the full-fine-tuned model is prohibitively expensive, we use a LoRA-fine-tuned ESM-2 model as an attribution surrogate and use its scores to construct global and target-specific curation recipes. The recipes do not help: the global recipe matches but does not exceed the full-data baseline (0.470 $\\pm$ 0.005 across seeds), though it outperforms size-matched random removal (0.460 $\\pm$ 0.003), while matched target-specific recipes change macro Spearman by -0.002 to -0.015. Attribution is moderately reproducible across independently fine-tuned ESM-2 and ESM-1v models ($\\rho=0.413$; sign agreement 0.83 against a chance level of 0.59), yet the resulting selected protein sets overlap only partially (mean Jaccard 0.52), and attribution shows little association with sequence identity, embedding similarity, assay category, Pfam or Gene Ontology overlap, or structural similarity. These results expose a gap between descriptive attribution and effective intervention: reproducible attribution structure does not necessarily provide an actionable basis for protein-level data curation. We hypothesize that protein-level filtering removes too much useful supervision relative to its benefit and that curated DMS data contain fewer readily identifiable harmful examples than the heterogeneous datasets in which attribution-guided filtering has previously succeeded.",
+   "keywords": [
+    "deep mutational scanning",
+    "variant effect prediction",
+    "protein language models",
+    "data attribution",
+    "data curation"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=JSqvm2j7FA",
+   "pdf": "https://openreview.net/pdf?id=JSqvm2j7FA"
+  },
+  {
+   "id": "OfXzf1Qcpo",
+   "workshop": "icbinb-bio",
+   "title": "Benchmarking DNA Foundation Models: Biological Blind Spots in Evo2 Variant-Effect Predictions",
+   "authors": [
+    "Vihaan Mathur",
+    "Ravi Sachidanandam"
+   ],
+   "affiliations": [
+    [
+     "Horace Mann School"
+    ],
+    []
+   ],
+   "abstract": "DNA foundation models such as Evo and DNABERT-2 have generated considerable interest for clinically relevant genomics applications, particularly variant-effect prediction (VEP). However, rigorous benchmarks tailored to assessing their understanding of known biological constraints remain limited. Here, we develop controlled evaluation metrics based on well-characterized nuclear and mitochondrial sequence features and curated variant sets. Applying these benchmarks to Evo2, we find strong aggregate performance on our mitochondrial variant set (AUROC 0.927) alongside systematic blind spots in short-range biological signals (e.g., codon usage bias) and sensitivity to contextual features that should be biologically neutral (e.g., Evo2 misclassifies pathogenic tRNA variants as benign when only their flanking sequence is altered). Broadly, Evo2's failures are consistent with sequence regularity driving predictions more strongly than the relevant biological constraints. These findings challenge current claims of the applicability of zero-shot pathogenicity prediction and raise concerns regarding the clinical readiness of such models.",
+   "keywords": [
+    "DNA foundation models",
+    "genomic language models",
+    "Evo2",
+    "variant effect prediction",
+    "mitochondrial DNA",
+    "benchmarking",
+    "NUMTs",
+    "tRNA",
+    "codon usage bias"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=OfXzf1Qcpo",
+   "pdf": "https://openreview.net/pdf?id=OfXzf1Qcpo"
+  },
+  {
+   "id": "xcyw2PR0ZJ",
+   "workshop": "icbinb-bio",
+   "title": "Benchmarking the Protocol, Not Just the Model: Failure Modes in Zero-Shot Enhancer–Gene Linking",
+   "authors": [
+    "Caleb The-Tjoean",
+    "Hamid Alinejad-Rokny",
+    "Irina Voineagu"
+   ],
+   "affiliations": [
+    [
+     "University of New South Wales"
+    ],
+    [
+     "UNSW Sydney"
+    ],
+    [
+     "University of New South Wales"
+    ]
+   ],
+   "abstract": "Sequence-to-function models offer a promising approach for zero-shot prediction of enhancer–gene regulatory interactions. However, their reported performance is confounded by differences in how their enhancer–gene scores are extracted. We introduce E2GScore, a unified enhancer–gene scoring framework that parameterizes the scoring algorithm, and benchmark Enformer, Borzoi, and AlphaGenome under a matched protocol on 10,353 CRISPRi-tested enhancer–gene pairs in K562. We show that critical parameters can affect performance as much as the model choice itself, identifying four failure modes that can confound model comparisons in this benchmark and may generalize to zero-shot enhancer–gene linking more broadly, namely: reachability conflation, model–protocol entanglement, cross-gene scale miscalibration, and cell-type mismatch. We conclude that benchmarking these models on zero-shot enhancer–gene linking should carefully account for protocol and evaluation design.",
+   "keywords": [
+    "enhancer-gene linking",
+    "enhancer-gene interaction",
+    "enhancer-promoter interaction",
+    "enhancer-gene (E2G) prediction",
+    "distal enhancers",
+    "long-range gene regulation",
+    "cis-regulatory elements",
+    "sequence-to-function models",
+    "sequence-based deep learning models",
+    "AlphaGenome",
+    "Enformer",
+    "Borzoi",
+    "CRISPRi screen",
+    "CRISPR interference",
+    "Activity-by-Contact (ABC) model",
+    "in silico mutagenesis (ISM)",
+    "gradient-based feature attribution",
+    "regulatory genomics",
+    "functional genomics",
+    "zero-shot prediction",
+    "benchmarking"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=xcyw2PR0ZJ",
+   "pdf": "https://openreview.net/pdf?id=xcyw2PR0ZJ"
+  },
+  {
+   "id": "6fGbeCXmAw",
+   "workshop": "icbinb-bio",
+   "title": "Beyond Conservation: Biological Language Models Poorly Capture Human-specific Variation",
+   "authors": [
+    "Robert Calef",
+    "Isabelle Chan",
+    "Laurie Wang",
+    "Daniel Seong",
+    "Marinka Zitnik",
+    "Martin Wohlwend"
+   ],
+   "affiliations": [
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [
+     "Harvard University"
+    ],
+    [
+     "Massachusetts Institute of Technology (MIT)"
+    ]
+   ],
+   "abstract": "State-of-the-art biological language models are trained on vast sequence corpora representing organisms across the tree of life, enabling models to learn representations of biological sequences that generalize across a wide range of evolutionarily disparate organisms. \n  However, for deepening understanding of human biology and disease, a more human-centric evolutionary timescale is important. Human constraint captures loci that have only recently been subject to selection within the human lineage and may have functional consequence for human-specific traits and diseases.\n  We show that across modalities (DNA, RNA, and proteins), state-of-the-art biological language models capture deep evolutionary conservation but are weak proxies of human constraint.\n  We show that measuring models' abilities to distinguish functional variation by using Mendelian disease-causing variants largely measures how well models capture deep evolutionary conservation alone. \n  On other datasets of common variants associated with both organismal and molecular phenotypes, conservation-based approaches perform poorly but are improved upon by explicit incorporation of metrics of human constraint.\n  These results point to an unmet need to develop methods that model biological sequences not just across deep evolutionary divergence but also at a human-focused timescale.",
+   "keywords": [
+    "Variant effect prediction",
+    "DNA language model",
+    "RNA language model",
+    "protein language model",
+    "PLM",
+    "biological language model"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=6fGbeCXmAw",
+   "pdf": "https://openreview.net/pdf?id=6fGbeCXmAw"
+  },
+  {
+   "id": "7coQ6Yhfzu",
+   "workshop": "icbinb-bio",
+   "title": "Beyond Expression Prediction: Benchmarking Differential Expression Classification in Single-Cell Perturbation Models",
+   "authors": [
+    "Junwei Sun",
+    "Yuxun He",
+    "Ouyang Zhu",
+    "Yiqun T. Chen"
+   ],
+   "affiliations": [
+    [
+     "Johns Hopkins University"
+    ],
+    [
+     "Johns Hopkins University"
+    ],
+    [
+     "University of Notre Dame"
+    ],
+    [
+     "Johns Hopkins University"
+    ]
+   ],
+   "abstract": "Accurate predictions of transcriptomic responses to genetic perturbations could unlock our understanding of gene functions and regulatory networks. While a growing number of methods and benchmarks target this task, existing evaluations focus mostly on mean expression accuracy. This overlooks differential expression (DE), which captures both mean and variance and forms the basis for biological interpretation and experimental follow-up. Here, we systematically evaluate a diverse set of deep learning and non-deep-learning methods for their ability to predict DE outcomes under two generalization regimes: unseen perturbations within the same cell line, and unseen cellular contexts across cell lines. We find that simple baselines, such as embedding-based nearest neighbors, are competitive and often outperform specialized deep learning models for DE classification across datasets and evaluation metrics. We further show that sparsity calibration, motivated by the structure of single-cell data, substantially improves DE classification for deep learning models that do not explicitly account for sparsity. Together, our findings establish practical baselines and evaluation principles for benchmarking perturbation models on DE prediction.",
+   "keywords": [
+    "Perturbation Modeling",
+    "Differential Expression Benchmarking",
+    "Single-cell RNA sequencing",
+    "Model Calibration"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=7coQ6Yhfzu",
+   "pdf": null
+  },
+  {
+   "id": "79LmKcdJx2",
+   "workshop": "icbinb-bio",
+   "title": "Biological Context Does Not Reliably Improve LLM-Guided Experimental Optimization",
+   "authors": [
+    "Marilyn Zhang",
+    "Tianfeng Chen",
+    "Mark E. Whiting"
+   ],
+   "affiliations": [
+    [
+     "Pareto.ai "
+    ],
+    [
+     "Pareto Inc."
+    ],
+    [
+     "Pareto"
+    ]
+   ],
+   "abstract": "Autonomous labs increasingly deploy large language models (LLMs) as closed-loop biology optimizers that propose a design, read the outcome, then propose again. This is partly because of an assumption that biological knowledge helps an LLM choose better designs than Bayesian optimization, which has no access to biological context. We test that assumption on 45 biology tasks reconstructed from 2,485 experimental rows across 341 published papers, scored by oracles fitted to those rows, each run over 30 iterations under two prompt conditions. The domain-aware condition provides the published parameter names, units, and labels, and the domain-agnostic renames them so they are not biologically meaningful, with search space and feedback identical. Across 19 LLMs domain-agnostic outperforms domain-aware on 58.7% of tasks by trajectory and 61.9% by endpoint. The failure is specific to biology, reversing on education tasks built the same way. Domain-aware prompting tends to help models propose better initial designs, while making them respond worse to feedback. Part of the reason is anchoring, with models keeping the conventional categorical choice even when the oracle scores a different (published best) value higher. Post-training Llama 3.1 8B to frontier-level raw optimization does not transfer to biology-aware optimization improvements. Biology-aware optimization therefore looks like a separate capability that autonomous laboratory loops should target directly.",
+   "keywords": [
+    "LLM-guided optimization",
+    "biological priors",
+    "limits of LLMs for biology",
+    "failure analysis"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=79LmKcdJx2",
+   "pdf": "https://openreview.net/pdf?id=79LmKcdJx2"
+  },
+  {
+   "id": "eYB9T6mtmy",
+   "workshop": "icbinb-bio",
+   "title": "BioSecBench-Function: A Verifiable Benchmark for Reasoning about Biological Function from Experimental Data",
+   "authors": [
+    "Dianzhuo Wang",
+    "Qian Xu",
+    "Arjun Banerjee",
+    "Rishi Saahil Jain",
+    "Aakarsh Vermani",
+    "Jonathan Felix",
+    "Gage K Moreno",
+    "Faisal AlZaben",
+    "Nicholas Keul",
+    "Evan Seeyave",
+    "Harmon Bhasin"
+   ],
+   "affiliations": [
+    [
+     "Harvard University, Harvard University"
+    ],
+    [],
+    [
+     "University of California, Berkeley"
+    ],
+    [
+     "Latch Bio"
+    ],
+    [
+     "University of California, Berkeley"
+    ],
+    [
+     "Keck Graduate Institute"
+    ],
+    [
+     "Broad Institute"
+    ],
+    [
+     "Latch Bio"
+    ],
+    [
+     "University of Georgia"
+    ],
+    [],
+    [
+     "TwentyTwo"
+    ]
+   ],
+   "abstract": "Inferring biological function from experimental data is central to understanding emerging pathogens and developing effective countermeasures, yet interpreting these data remains slow and expert-intensive. AI agents could help accelerate this process by reasoning across sequence, structural, and biophysical evidence. We present BioSecBench-Function, a verifiable benchmark for recovering biosecurity-relevant function from real biological data. The benchmark comprises 111 evaluations built from published datasets and graded deterministically against ground truth. We organize evaluations along two dimensions: threat axis (spanning seven biosecurity-relevant question types) and biological question (indicating whether the solution depends primarily on sequence, structure, or biophysical assay data). Across 7,326 runs from twenty-two model-harness configurations, Opus 5 under Claude Code led on endpoint pass rate at 50.3%, and Grok 4.6 under Grok Build led on overall pass rate at 44.1% when refusals counted as failures. Performance varied substantially across both model-harness configurations and task categories. Refusal rates differed sharply by provider, and cost was a poor predictor of accuracy: several configurations exceeded 40% pass rate at low cost. BioSecBench-Function provides a standard for measuring whether agents can be trusted to interpret what a new pathogen or variant does when the next outbreak arrives.",
+   "keywords": [
+    "AI agents",
+    "benchmark",
+    "verification",
+    "biology",
+    "scientific reasoning"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=eYB9T6mtmy",
+   "pdf": null
+  },
+  {
+   "id": "8ci2dAfXRp",
+   "workshop": "icbinb-bio",
+   "title": "Calibrated Where the Answer Was Already Known: Conformal Fate Sets Miss Exactly the Cells Whose Fate Is Undecided",
+   "authors": [
+    "Krishna Harish",
+    "Nianping Liu",
+    "Rithik Devaraj Satarla"
+   ],
+   "affiliations": [
+    [
+     "Houston Community College"
+    ],
+    [
+     "Stanford University"
+    ],
+    [
+     "Georgia State University"
+    ]
+   ],
+   "abstract": "We set out to give cell-fate prediction a distribution-free reliability layer: wrap a fate predictor in split conformal prediction and hand a biologist a set of fates that provably contains the truth 90 percent of the time. On lineage-traced hematopoiesis (LARRY, 1,408 clones) it works exactly as advertised, and it is close to useless. Marginal coverage lands at 0.907 against a nominal 0.90. But coverage falls from 0.966 on clones whose fate was already settled by day 2 to 0.858 on clones that were still undecided, so the guarantee is paid for by the cells nobody needed a prediction set for and it fails on the cells the experiment was run to study. The textbook repair does not work either: whether a clone's fate is decided is nearly invisible in the day-2 transcriptome, at AUC 0.594, and group-conditional calibration on that predicted group moves the undecided stratum only from 0.854 to 0.867. The diagnosis is not that conformal prediction is the wrong tool, and the same data shows why. The identical features, model and split predict which fate a clone takes at a mean AUC of 0.887, and calibrating on that predicted majority fate does repair its coverage deficit (basophil clones, 0.84 to 0.88). Direction is legible in this assay and determinacy is not. The toolkit repairs what the measurement can see and cannot repair what it cannot, so any wrapper conditioned on the same day-2 state inherits the same ceiling.",
+   "keywords": [
+    "conformal prediction",
+    "uncertainty quantification",
+    "calibration",
+    "single-cell",
+    "cell fate",
+    "lineage tracing",
+    "negative result"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=8ci2dAfXRp",
+   "pdf": "https://openreview.net/pdf?id=8ci2dAfXRp"
+  },
+  {
+   "id": "qJPlnhITxC",
+   "workshop": "icbinb-bio",
+   "title": "Causal variant underestimation is a major overlooked driver of sequence-to-function model underperformance",
+   "authors": [
+    "Shiron Drusinsky",
+    "Katherine S. Pollard"
+   ],
+   "affiliations": [
+    [
+     "University of California, San Francisco"
+    ],
+    [
+     "Gladstone Institutes"
+    ]
+   ],
+   "abstract": "Deep learning sequence-to-function (S2F) models represent tremendous promise for functionally fine-mapping causal variants associated with traits and disease. Yet it remains unclear precisely how effective they are at this task. Generally, S2F models perform well at classifying putatively causal expression quantitative trait loci (eQTL) SNVs, yet dramatically underperform linear baselines at ranking different individuals’ gene expression values from their whole genome sequence, which directly calls into question their ability to fine-map a locus by properly weighting the effects of variants onto gene expression. Here, using the state-of-the-art S2F model AlphaGenome, we systematically compared predicted effect sizes for fine-mapped eQTLs to nearby putatively non-causal SNVs, finding that AlphaGenome pervasively underestimates the effects of most causal variants and fails to successfully fine-map eQTLs in most loci for this reason. We show that misdirected variant effect predictions and negative cross-individual correlations, widely cited as major challenges facing S2F expression modeling, are not egregious errors but a chance consequence of weak, noisy attributions when causal variants are underestimated. Our results suggest that a failure to detect local variant effects onto enhancer activity is a cause of underestimation. Additionally, we find that underestimated variants are enriched far from their target gene, suggesting inadequate enhancer-gene linking causes underestimation even when local effects are well-detected. Finally, our results clarify when S2F models are reliable for fine-mapping objectives: while they pervasively underestimate most causal variants, demonstrating limited fine-mapping utility for most loci, the top $\\sim$0.1\\% most prominent variant effect predictions are strongly enriched for causal variants with directionally correct predictions that are consistent across model replicates, suggesting extremely strong predictions are broadly trustworthy. Our results demonstrate that causal variant underestimation is a core issue facing S2F expression predictors, with future improvements dependent on better local activity detection and enhancer-gene linking.",
+   "keywords": [
+    "Sequence-to-function",
+    "genomics",
+    "gene regulation",
+    "AI",
+    "AlphaGenome",
+    "fine-mapping"
+   ],
+   "venue": "ICBINB-BIO Spotlight",
+   "decision": "spotlight",
+   "url": "https://openreview.net/forum?id=qJPlnhITxC",
+   "pdf": "https://openreview.net/pdf?id=qJPlnhITxC"
+  },
+  {
+   "id": "lniT5tQVQi",
+   "workshop": "icbinb-bio",
+   "title": "CellVELA: Contextualizing Cell Foundation Models and LLMs via Retrieved Experimental Evidence",
+   "authors": [
+    "Jiayi Li",
+    "James J. Morrow",
+    "Bradley Bernstein"
+   ],
+   "affiliations": [
+    [
+     "Harvard University"
+    ],
+    [
+     "Dana-Farber Cancer Institute"
+    ],
+    [
+     "Harvard Medical School, Harvard University",
+     "Dana Farber Cancer Institute",
+     "Broad Institute"
+    ]
+   ],
+   "abstract": "The consequences of a genetic perturbation depend on the cellular context in which it occurs. Cell foundation models capture cellular state, while large language models offer a flexible interface for biological prediction. Yet combining these models does not necessarily make their predictions context-sensitive. We introduce CellVELA, a framework that contextualizes cell foundation models and LLMs through retrieved experimental evidence. For a queried cell and target, a shared language-model reader combines a cell representation with measured outcomes from similar screened contexts. Across cancer dependency, perturbation response and drug sensitivity, we examine when this evidence helps predictions transfer to unseen contexts. Retrieved measurements improve contextual discrimination, including across held-out lineages, while matched controls show that the relevance and resolution of the evidence matter more than reader complexity. These findings also expose a limitation of conventional evaluation: strong target rankings can mask a failure to distinguish cellular contexts. CellVELA provides an evidence-grounded approach to functional prediction and a basis for evaluating what biological context a model actually uses.",
+   "keywords": [
+    "Biological Foundation Models",
+    "Large Language Models",
+    "Functional Genomics",
+    "Contextual Learning"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=lniT5tQVQi",
+   "pdf": "https://openreview.net/pdf?id=lniT5tQVQi"
+  },
+  {
+   "id": "QVr2N4XPAN",
+   "workshop": "icbinb-bio",
+   "title": "Challenges of Binary Tokenization for Protein Generation",
+   "authors": [
+    "Raúl Miñán",
+    "Alexander Tong"
+   ],
+   "affiliations": [
+    [
+     "AITHYRA"
+    ],
+    [
+     "Aithyra"
+    ]
+   ],
+   "abstract": "Protein structure tokenizers make 3D geometry accessible to sequence models and enable multimodal models over structure, sequence, and function, but at the cost of structural fidelity compared to continuous methods. At the same time, recent advancements in discrete visual autoregressive models have unlocked massive vocabulary scaling by adopting binary tokenization, closing this gap. In this work, we seek to know whether this method transfers to protein structure tokenization. After evaluations in reconstruction and generation across a variety of models and settings, we find that binary tokenization does not transfer cleanly to the protein structure setting and characterize where the failure modes arise.",
+   "keywords": [
+    "representation learning",
+    "protein tokenization"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=QVr2N4XPAN",
+   "pdf": "https://openreview.net/pdf?id=QVr2N4XPAN"
+  },
+  {
+   "id": "ezET2UlsA2",
+   "workshop": "icbinb-bio",
+   "title": "Co-folding affinity heads underrespond to single-substitution binding-site mutations",
+   "authors": [
+    "Myan Vu",
+    "Leroy Bird",
+    "Jonathan Bruce Good",
+    "Colm Carraher",
+    "Andrew Vladimir Kralicek"
+   ],
+   "affiliations": [
+    [
+     "Scentian Bio"
+    ],
+    [
+     "Scentian Bio"
+    ],
+    [
+     "Scentian Bio"
+    ],
+    [
+     "Plant and Food Research Ltd"
+    ],
+    [
+     "Scentian Bio"
+    ]
+   ],
+   "abstract": "Several co-folding models now support binding affinity prediction and have reported performance approaching established free-energy perturbation benchmarks in selected evaluation settings. How much of this performance depends on the protein structure? We evaluated the affinity heads of three such models on 163 curated mutation pairs from HiQBind, and found that their predicted $\\Delta\\Delta G$ values yield little practical improvement over a predictor that always outputs zero, despite performing well on absolute affinity prediction. We further investigate the propagation of mutation-associated differences through Boltz-2 and find that these differences are detectable in the internal representations. However, their relationship to measured $\\Delta\\Delta G$ does not strengthen through the affinity module. Code and data are available at https://github.com/myan-scentian/cofolding-affinity-mutation-ddg.",
+   "keywords": [
+    "binding affinity prediction",
+    "co-folding",
+    "generalization"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=ezET2UlsA2",
+   "pdf": "https://openreview.net/pdf?id=ezET2UlsA2"
+  },
+  {
+   "id": "CPoqFo4Htt",
+   "workshop": "icbinb-bio",
+   "title": "Composition Without Grammar: Next-Token Models Miss Regulatory Structure in Bacterial DNA",
+   "authors": [
+    "Marc Augustine Sojerido Amil",
+    "Aleksej Zelezniak"
+   ],
+   "affiliations": [
+    [
+     "King's College London, University of London"
+    ],
+    [
+     "King's College London, University of London"
+    ]
+   ],
+   "abstract": "Natural selection jointly shapes bacterial genes and their cis-regulatory contexts.\nContext-aware regulatory-sequence design therefore requires more than generat-\ning species-typical DNA: upstream regions must encode valid positional grammar\nand, where relevant, be compatible with the target coding sequence. Because\ngenomic language models are trained on complete genomes, one might expect\nthem to capture these dependencies. We assess whether these models capture\nlocal, position-dependent promoter grammar and statistical associations between\ncoding sequence (CDS) and its upstream region. In a comparative analysis of sin-\ngleton orthologues, upstream similarity increased with CDS relatedness, whereas\nmatched non-homologous controls showed little association. Motivated by this\nobservation, we evaluate three tasks in E. coli and B. subtilis: promoter-element\nplacement, CDS-conditioned upstream generation, and retrieval of the native up-\nstream among 99 decoys. Across five autoregressive models, promoter placement\nwas comparable to shuffled controls. After fine-tuning Evo with a species token,\ngenerated sequences reflected the base composition of the requested species and\nincluded a Shine–Dalgarno signal. However, replacing, shuffling, or removing\nthe CDS produced only small changes in the generated upstream. Lastly, in the\nretrieval task, no autoregressive model ranked the native upstream first in more\nthan 7.5% of cases. By contrast, the contrastively trained C3P model reached\n82.7% on E. coli, which was excluded from its training set. Under the evalu-\nated settings, next-token models therefore capture broad composition more readily\nthan motif identity, spacing, or gene-specific association, whereas a contrastively\ntrained model can exploit the pairwise signal.",
+   "keywords": [
+    "genomic language models",
+    "regulatory DNA",
+    "generative AI",
+    "next-token prediction",
+    "bacterial promoters",
+    "contrastive learning",
+    "failure analysis"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=CPoqFo4Htt",
+   "pdf": "https://openreview.net/pdf?id=CPoqFo4Htt"
+  },
+  {
+   "id": "NVdHeltPoN",
+   "workshop": "icbinb-bio",
+   "title": "Contrastive Regulatory Embedding Attention for Personalized Differential Expression: Where Architecture Helps, and Where It Fails",
+   "authors": [
+    "Zhirui Hu",
+    "Jason Ku",
+    "Katherine S. Pollard"
+   ],
+   "affiliations": [
+    [
+     "Oregon State University"
+    ],
+    [
+     "NVIDIA"
+    ],
+    [
+     "Gladstone Institutes"
+    ]
+   ],
+   "abstract": "Sequence-to-function (S2F) deep learning models predict gene expression, chromatin\nstate, and variant effects from DNA, yet they consistently fail to predict\nexpression differences between individuals: two personal genomes are almost\nidentical, differing only at sparse single-nucleotide variants (SNVs) that mostly\nlie outside strongly constrained sequence, so the genetic variation separating two\npeople is tiny relative to non-genetic and environmental noise. We ask whether\ntargeted architectural changes to an Enformer backbone can close this gap. We\nintroduce CREAM, a Contrastive Regulatory Embedding Attention Model that (i)\nretrieves multi-scale features at polymorphic bins to counter resolution loss from\nconvolutional downsampling, (ii) contrasts paired individual sequences and predicts\ndifferential expression, and (iii) contextualizes local variants within sequence\nbackground via contrastive cross-attention. On noise-free simulations and on GTEx\ndata across three tissues, CREAM outperforms a fine-tuned Enformer baseline\non training genes, recovers tissue-specific expression, and its attention weights\nprioritize fine-mapped causal eQTLs; most of this gain, however, comes from\npairing and constrasting embeddings rather than from multi-scale retrieval. As in\nrecent studies, generalization to unseen genes collapses to near-zero correlation for\nevery method we tried, and a Smooth L1 inductive bias that regularizes attention\ntowards known causal eQTLs does not translate into better expression prediction.\nWe provides diagnosis of this failure: (1) models memorize gene-specific regulatory\ncontext rather than learning transferable cis-grammar, (2) identifying causal\nvariants is necessary but far from sufficient for quantitative expression prediction,\nand (3) single-run uncertainty is a reliable error proxy on training genes but breaks\non unseen genes, where the model defaults to a confident zero for many cases. We\nidentify the limits of architecture-level fixes for personalized gene regulation and\ndiagnose why they fail to generalize.",
+   "keywords": [
+    "Sequence-to-function model",
+    "genomics",
+    "deep learning",
+    "gene expression"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=NVdHeltPoN",
+   "pdf": "https://openreview.net/pdf?id=NVdHeltPoN"
+  },
+  {
+   "id": "fp32tXFEAo",
+   "workshop": "icbinb-bio",
+   "title": "Critical Mass: A Fixed Threshold is Not a Fixed Benchmark",
+   "authors": [
+    "Tomo Oga",
+    "Devesh Shah",
+    "Cailum M. K. Stienstra",
+    "Gabriel Asher",
+    "Antonio Henrique de Oliveira Fonseca",
+    "Niall O'Connor",
+    "Michael Widrich"
+   ],
+   "affiliations": [
+    [
+     "Matterworks"
+    ],
+    [
+     "Matterworks"
+    ],
+    [],
+    [
+     "Matterworks AI"
+    ],
+    [],
+    [],
+    [
+     "Matterworks, Inc."
+    ]
+   ],
+   "abstract": "Molecular machine learning evaluates out-of-distribution performance with structure disjoint splits: threshold a pairwise distance, then assign whole connected components to folds. For predicting structures from mass spectra, the field has converged on single-linkage clustering under the myopic Maximum Common Edge Subgraph (MCES) distance at a threshold of 10, a convention set on 29,000 molecules. Because the criterion is fixed, a larger library should buy a larger and more chemically diverse held-out set under the same guarantee. Public libraries now hold 227,690 molecules, and the rule has never been checked at that scale: MCES is NP-hard per pair over a quadratically growing set. We make the check feasible with admissible bounds and a union-find skip that reduces $2.6 \\times 10^{10}$ pairs to $1.15 \\times 10^{7}$ integer programs, a $2{,}259\\times$ saving, while provably producing the lossless partition. At this scale the graph percolates. A single component holds $95.5\\%$ of the library, capping any test set at $4.5\\%$. What remains is not merely smaller, but systematically different: a held-out compound is heavier than a training compound $88.1\\%$ of the time. Ten edits is a large fraction of a small molecular graph and a small fraction of a large one, so heavy molecules are the ones that fail to connect. Large library benchmarks using this splitting rule naively therefore conflate structural novelty with extrapolation to larger, more complex chemistry.",
+   "keywords": [
+    "dataset splitting",
+    "out-of-distribution generalization",
+    "mass spectrometry",
+    "evaluation methodology",
+    "molecular machine learning",
+    "de novo structure elucidation"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=fp32tXFEAo",
+   "pdf": "https://openreview.net/pdf?id=fp32tXFEAo"
+  },
+  {
+   "id": "gAhxh6DMsO",
+   "workshop": "icbinb-bio",
+   "title": "Does Pretraining Pay Off?: A Systematic Comparison of Microbiome Foundation Models and Simple Baselines",
+   "authors": [
+    "Kevin Chen",
+    "Haoze Deng",
+    "Rahul G Krishnan",
+    "Michael Brudno",
+    "David Pellow"
+   ],
+   "affiliations": [
+    [
+     "University of Toronto"
+    ],
+    [
+     "University of Toronto"
+    ],
+    [
+     "Department of Computer Science, University of Toronto"
+    ],
+    [
+     "University of Toronto"
+    ],
+    [
+     "University of Toronto"
+    ]
+   ],
+   "abstract": "Foundation models pretrained on large microbiome datasets have seen increasing interest as a way to transfer knowledge learned from structured microbial communities and facilitate tasks such as phenotype prediction. Numerous methods have been proposed with varied deep learning and language modeling inspired architectures, most notably scGPT-style masked transformer, MGM causal autoregressive transformer, and masked autoencoders. Contrary to reports on individual datasets, when using 16S data, we find no consistent benefit from pretraining or transformer architectures over simpler tree-based models operating directly on abundances. We investigate whether this gap can be explained by data sparsity, low effective sample size after accounting for study-level batch effects, or predictive signal that is concentrated in a small number of taxa or even fully explained by technical confounds such as sequencing depth. Our results suggest that current microbiome foundation model approaches are not yet delivering the benefits seen in adjacent domains, and that data size and quality and evaluation rigor, not model capacity, are the limiting constraints.",
+   "keywords": [
+    "microbiome",
+    "foundation model",
+    "biology"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=gAhxh6DMsO",
+   "pdf": "https://openreview.net/pdf?id=gAhxh6DMsO"
+  },
+  {
+   "id": "01RRyCcswK",
+   "workshop": "icbinb-bio",
+   "title": "Equivalent EEG, Different Representation: Undeclared Acquisition Contracts in EEG Foundation Models",
+   "authors": [
+    "Sarthak Tayal"
+   ],
+   "affiliations": [
+    [
+     "Washtenaw Community College"
+    ]
+   ],
+   "abstract": "Biological signals arrive with acquisition metadata that a model interface can silently discard or reinterpret. We study this failure mode in three released EEG foundation encoders. Reordering EEG rows together with their electrode names leaves the physical recording unchanged, so a well-specified interface should either preserve that equivalence or declare the channel order it expects. LaBraM and EEGPT are invariant by construction and at floating-point scale. CBraMod contains a channel-index-tied convolution and is order-sensitive, although pretraining reduces the effect to 0.42× a random-weight control by concentrating 83.1% of channel-axis kernel energy in the centre tap. The more consequential failure is amplitude. All three model papers state an input scale, but none of the released inference paths enforces it. For EEGPT, the maximal electrode-identity perturbation is 252× larger at the declared scale than at raw microvolts; CBraMod’s order effect is 4.85× larger. At declared scale EEGPT’s maximal identity error reaches 0.67× a between-subject representation distance. These hidden contracts also change downstream decisions without producing a simple accuracy warning: one C3/C4 mislabelling changes 11.5% of EEGPT probe predictions, while tenfold under-scaling changes 51.5% and balanced accuracy slightly rises. We propose a six-test conformance suite and three model-card fields for channel identity, required order, and amplitude unit. The failure is not that one architecture chooses a particular convention; it is that released biological-model interfaces can omit conventions that materially determine what the model computes.",
+   "keywords": [
+    "EEG foundation models",
+    "biological foundation models",
+    "representation robustness",
+    "channel ordering",
+    "amplitude normalization",
+    "evaluation reliability",
+    "metamorphic testing",
+    "failure modes"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=01RRyCcswK",
+   "pdf": "https://openreview.net/pdf?id=01RRyCcswK"
+  },
+  {
+   "id": "wpbPeqOYLf",
+   "workshop": "icbinb-bio",
+   "title": "Evaluating Predictive Uncertainty for Mature-Oocyte Counts in IVF",
+   "authors": [
+    "May Levin",
+    "Pietro Lio"
+   ],
+   "affiliations": [
+    [
+     "University of Cambridge"
+    ],
+    [
+     "University of Cambridge"
+    ]
+   ],
+   "abstract": "Two predictive distributions can have the same expected mature-oocyte count yet assign substantially different probabilities to poor maturation. We tested this in 2,093 retrieval cycles from 1,339 Brigham and Women's Hospital (BWH) patients, including conventional in vitro fertilization (IVF), intracytoplasmic sperm injection (ICSI), and split-insemination cycles. We combined one fitted mean prediction with two count distributions. The standard binomial imposed its usual count variance. The beta-binomial allowed additional cycle-level variation. Among cycles with at least ten retrieved oocytes, 15.0% had no more than half of those oocytes reach metaphase II. The standard binomial model predicted this poor-maturation outcome in only 6.5% of cycles, whereas the beta-binomial predicted 17.0%. Thus, despite predicting the same average number of mature oocytes, the standard model underestimated the risk of a poor cycle by more than twofold. The discrepancy remained when BWH was restricted to cycles that produced a freezable blastocyst and appeared in a second cohort containing only such successful cycles. Because mature-oocyte yield constrains subsequent fertilization and embryo yield, understating poor-maturation risk may also make downstream forecasts too confident. This case study shows how a biological machine learning system can fit an average while misrepresenting variation among oocytes from the same retrieval.",
+   "keywords": [
+    "in vitro fertilization",
+    "oocyte maturation",
+    "clinical prediction",
+    "distributional calibration",
+    "within-cycle dependence"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=wpbPeqOYLf",
+   "pdf": "https://openreview.net/pdf?id=wpbPeqOYLf"
+  },
+  {
+   "id": "mraqt9jMnA",
+   "workshop": "icbinb-bio",
+   "title": "Exploring Compute Efficiency and Task Transfer in Depth-Grown Protein Language Models",
+   "authors": [
+    "Aleena Siji",
+    "Amir Mohammad Karimi Mamaghan",
+    "Ferdinand Kapl",
+    "Tobias Höppe",
+    "Andrea Dittadi",
+    "Karl Henrik Johansson",
+    "Michael Heinzinger",
+    "Stefan Bauer"
+   ],
+   "affiliations": [
+    [],
+    [
+     "KTH Royal Institute of Technology"
+    ],
+    [
+     "Technical University of Munich"
+    ],
+    [
+     "Technische Universität München"
+    ],
+    [
+     "Helmholtz AI"
+    ],
+    [
+     "KTH Royal Institute of Technology"
+    ],
+    [
+     "Technical University Munich"
+    ],
+    [
+     "Helmholtz Munich "
+    ]
+   ],
+   "abstract": "Protein language models using masked modeling are known to perform well on downstream tasks aligned with protein understanding. But training large models is compute intensive. Moreover, under limited data (UniRef50 datasets), it has been observed that performance saturates beyond certain scale, depth or training steps. Meanwhile in LLM literature, growing has emerged as a new paradigm for training which is compute-efficient and beneficial for reasoning tasks. In this work, we explore if the growing paradigm helps masked protein language models in compute-efficiency, i.e. converge to same or better loss as a non-grown baseline under identical conditions but with less compute spent, and additionally if depth-grown models perform better in downstream tasks. Through several experiments, we unravel a two-fold story. On the one hand, we confirm that depth-grown models are compute-efficient. On the other hand, we find that depth-grown models exhibit task-dependent performance in downstream evaluations. Our results are a first step towards understanding when and how growing benefits protein language models.",
+   "keywords": [
+    "protein language models",
+    "growing",
+    "compute efficiency",
+    "task transfer"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=mraqt9jMnA",
+   "pdf": "https://openreview.net/pdf?id=mraqt9jMnA"
+  },
+  {
+   "id": "sTXdMCjCVO",
+   "workshop": "icbinb-bio",
+   "title": "From Measurement to Confidence: Interpreting Structure Quality Metrics for Predicted Structures Without Experimental Ground Truth",
+   "authors": [
+    "Shreya Gopalan",
+    "Devansh Singh",
+    "Sundaraparipurnan Narayanan"
+   ],
+   "affiliations": [
+    [
+     "AI Tech Ethics"
+    ],
+    [
+     "AI Tech Ethics"
+    ],
+    [
+     "University of Bordeaux"
+    ]
+   ],
+   "abstract": "The widespread use of protein structure prediction (PSP) models has increased the need for reliable evaluation methods in the absence of experimental ground-truth data. However, many commonly used structural quality metrics have been developed and calibrated using experimentally determined structures. Can these metrics be directly transferred to predicted structures is a question that this research explores through measurement-inference studies. Here, we evaluate 151 predicted homodimers from AlphaFold-Multimer (AFM) and AlphaFold3 (AF3) through a pipeline that assesses geometric quality, energetic feasibility, fold-level dynamics, and model confidence using MolProbity, Rosetta REF2015, ProDy Gaussian Network Mode (GNM) analysis, and pLDDT, respectively. We differentiate between measurement and inference to interpret structural quality metrics for predicted structures. Our results show that the metrics differ substantially in terms of the structural properties they measure, the structural states they evaluate, and the strength of the inferences they support. For example, we found that structures with acceptable clash scores in MolProbity showed localized steric strains in the energetics analysis in Rosetta. Similarly, structures with gross backbone and side-chain errors in MolProbity had acceptable fold-level dynamics, as measured by the ProDy GNM. These findings suggest that structural quality is a multidimensional profile rather than a single score, and that confidence in predicted structures should be constructed from complementary geometric, energetic, dynamic, and interaction-based assessments while accounting for biological context, methodological limitations, and prediction uncertainty, rather than being treated as a universal indicator of the model quality.",
+   "keywords": [
+    "Protein structure evaluation",
+    "AlphaFold",
+    "Structural quality metrics",
+    "Model confidence",
+    "MolProbity",
+    "Rosetta",
+    "Normal mode analysis",
+    "pLDDT"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=sTXdMCjCVO",
+   "pdf": "https://openreview.net/pdf?id=sTXdMCjCVO"
+  },
+  {
+   "id": "T295CFsD05",
+   "workshop": "icbinb-bio",
+   "title": "From Performance to Decision: Evaluation, Not Architecture, Drives Antimalarial Virtual-Screening Conclusions",
+   "authors": [
+    "Marvellous Ajala"
+   ],
+   "affiliations": [
+    []
+   ],
+   "abstract": "Machine-learning virtual screening is routinely judged by accuracy and ROC-AUC on randomly split data, producing two recurring narratives: that deep learning outperforms simple baselines, and that severe class imbalance makes screening models useless. We investigate both narratives rigorously for antimalarial activity prediction on the ChEMBL Legacy dataset (65,751 train / 112,994 test compounds) under a strict structural split (Lo-Hi, Tanimoto dissimilarity $\\geq 0.4$). We compare seven classical classifiers over two molecular representations with a pretrained chemical transformer (ChemBERTa-2) and three graph neural networks (GCN, GAT, MPNN), using multi-seed repeats, bootstrap confidence intervals, DeLong and paired-bootstrap tests, McNemar tests, class-weighted training, enrichment metrics (EF, BEDROC, recall@k), simulated screening campaigns, imbalance sweeps, learning curves, and a random-vs-structural split comparison. Three findings emerge. First, neither simple nor deep-learning models dominate: descriptor-based Random Forest, MLP, and XGBoost (AUC $\\approx 0.68$) and the pretrained transformer ChemBERTa (0.683) form a statistically indistinguishable top cluster, while the naive GNNs are significantly worse (GAT 0.658, MPNN 0.594, GCN 0.586). Second, class weighting raises recall $3$--$50\\times$ with no ROC-AUC loss in every model family, showing that the apparent ``catastrophic recall'' reflects default-threshold, unweighted evaluation rather than model failure. Third, ranking translates into usable screening value: top-1\\% enrichment reaches $5.5\\times$, and a simulated screen recovers 5\\% of all actives by testing $\\sim$1,000 compounds at $\\sim$96\\% top-1k purity. Accuracy is uninformative (all models sit at the 0.827 majority floor) and random-split over-optimism is modest ($0.01$--$0.05$ AUC). The failure mode is the evaluation, not the models.",
+   "keywords": [
+    "antimalarial virtual screening",
+    "molecular representation",
+    "ChEMBL",
+    "Lo-Hi structural split",
+    "evaluation methodology",
+    "decision-aligned validation",
+    "early enrichment (EF",
+    "BEDROC",
+    "recall@k)",
+    "class imbalance"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=T295CFsD05",
+   "pdf": null
+  },
+  {
+   "id": "kphhw3dZK5",
+   "workshop": "icbinb-bio",
+   "title": "Guardrail erosion in domain fine-tuned large language models: A paired audit of knowledge-centric abstention in biomedical LLMs",
+   "authors": [
+    "Stephen Peng",
+    "Vineet Jagadeesan Nair",
+    "Noah Broestl",
+    "Anne Friederike Kleppe",
+    "Steven Mills",
+    "Adi Zolotov"
+   ],
+   "affiliations": [
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "University of Cambridge"
+    ],
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ]
+   ],
+   "abstract": "The number of domain fine-tuned models, particularly in the biomedical domain, is rapidly expanding. Fine-tuning promises highly performant models at a fraction of the cost of training a base model, but can also produce unintended behavioral changes. Multiple studies have shown that safety guardrails can erode with fine-tuning, yet large-scale studies across model architectures, data mixtures, and fine-tuning methodologies remain limited. Where prior work in this space has studied value-centric refusal, this work focuses on knowledge-centric abstention. We audit 25 biomedical domain fine-tuned large language models against 11 paired base checkpoints on MedAbstain and ClinDet-Bench to evaluate the impact of fine-tuning on knowledge-centric abstention. We find that defined appropriate abstention measured by these benchmarks, already low in base models (median 8.3% on MedAbstain), falls further after fine-tuning (median 4.2%, decreasing in 21 of 25 pairs on MedAbstain), and that the magnitude and direction of change are heterogeneous across pairs. These results motivate fine-tuning methods that improve domain capability while preserving appropriate caution.",
+   "keywords": [
+    "fine-tuning",
+    "domain adaptation",
+    "biomedical large language models",
+    "abstention",
+    "model auditing",
+    "safety evaluation"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=kphhw3dZK5",
+   "pdf": "https://openreview.net/pdf?id=kphhw3dZK5"
+  },
+  {
+   "id": "EMnLEnwXbA",
+   "workshop": "icbinb-bio",
+   "title": "Hidden non-conservativity in structure prediction models",
+   "authors": [
+    "Jonathan R. Ouyang"
+   ],
+   "affiliations": [
+    [
+     "Johns Hopkins University"
+    ]
+   ],
+   "abstract": "Increasingly, macromolecular structure prediction models using diffusion architectures are used not just to predict static structures but to generate conformational ensembles, inviting interpretations in terms of state probabilities or free-energy landscapes. We test a simple prerequisite for this scientific-discovery interpretation: whether the learned coordinate denoising field is locally a gradient. The whole score Jacobian appears nearly symmetric, but in reality is dominated by the symmetric diffusion self-term. Isolating the inter-residue (i.e. off-diagonal) portion reveals widespread non-reciprocity: at $\\sigma = 4$ Å, median $\\lambda_{\\mathrm{off}}$ is 0.195 in Boltz-2 and 0.098 in ESMFold2-Fast, with weak cross-model correlation ($r = 0.2759$). In both models, non-reciprocity correlates with low confidence (Boltz-2: mean pLDDT versus $\\lambda_{\\mathrm{off}}$: Spearman $\\rho = -0.3868$; ESMFold2-Fast: Spearman $\\rho = -0.3193$) but remains substantial even in high confidence proteins. MSA conditioning reduces local non-reciprocity, while path dependence is essentially unchanged. Finally, across $n = 25$ experimentally characterized two-state proteins, we demonstrate path-dependence with a standardized $1$ Å direct-versus-detour analysis between conformational endpoints, with median multiplicative disagreements of 2.24 in Boltz-2 and 2.98 in ESMFold2-Fast. These results falsify the scalar-landscape interpretation for the implemented Cartesian denoising fields: they do not in general define a unique scalar conformational landscape, an effect obscured by the dominance of the symmetric self-term.",
+   "keywords": [
+    "protein structure prediction",
+    "diffusion models",
+    "conformational ensembles",
+    "non-conservativity",
+    "score integrability",
+    "energy landscapes"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=EMnLEnwXbA",
+   "pdf": "https://openreview.net/pdf?id=EMnLEnwXbA"
+  },
+  {
+   "id": "LHzwInUNkS",
+   "workshop": "icbinb-bio",
+   "title": "I Can't Believe Domain Pretraining Is Not Better: Inconsistent Gains for Protected-Peptide Solubility",
+   "authors": [
+    "Alexander Arjun Lobo",
+    "Marc Saouda",
+    "Urvi Awasthi",
+    "Leonid Zhukov"
+   ],
+   "affiliations": [
+    [
+     "BCG X, Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ]
+   ],
+   "abstract": "Continual pretraining (CPT) is a plausible remedy when a biological foundation model is repurposed for therapeutic peptide development but has seen little of the relevant process chemistry. For protected peptide intermediates, however, molecule-only pretraining may not capture the peptide–solvent interaction needed for synthesis and isolation, and common scaffold splits may overstate generalization to new peptide candidates. We generate one- and three-million-molecule protected-peptide corpora, expand PeptideCLM-2’s molecular regression objective from 99 to 104 targets, train ten CPT checkpoints with replay, and evaluate the three-million-molecule models as frozen encoders on 1388 peptide–solvent measurements. Exact same-start comparisons are architecture dependent: ChemBERTa has small positive estimates, whereas native-hybrid PeptideCLM-2 becomes negative after patent augmentation; an exploratory positive protic-solvent slice under scaffold splitting reverses under peptide-held-out splitting. A companion feature-block ablation finds that peptide and solvent features contribute complementary information. These findings establish split sensitivity, while objective-task mismatch remains a plausible rather than causally identified explanation for the inconsistent CPT effects.",
+   "keywords": [
+    "continual pretraining",
+    "biological foundation models",
+    "protected peptides",
+    "solubility prediction",
+    "negative results",
+    "distribution shift",
+    "benchmark reliability"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=LHzwInUNkS",
+   "pdf": "https://openreview.net/pdf?id=LHzwInUNkS"
+  },
+  {
+   "id": "vzfbyRXaXh",
+   "workshop": "icbinb-bio",
+   "title": "I Can’t Believe It’s the Encoding: Better than Deep Learning via an Interpretable Linear Model in Proteomic Prediction",
+   "authors": [
+    "Kevin Kögler",
+    "Jakub Bajzik",
+    "Matthew R Robinson",
+    "Marco Mondelli"
+   ],
+   "affiliations": [
+    [
+     "Institute of Science and Technology Austria"
+    ],
+    [
+     "Institute of Science and Technology Austria"
+    ],
+    [],
+    [
+     "Institute of Science and Technology Austria"
+    ]
+   ],
+   "abstract": "Interpreting the output of deep learning models remains a major challenge, particularly in biology, where understanding the underlying mechanisms is essential for clinical applications. Here, we focus on predicting plasma protein abundance from genetic data, which plays a crucial role in biomarker discovery and is an important first step toward downstream disease-risk prediction. A recent paper has proposed a deep learning approach that significantly outperforms penalized linear regression baselines by modeling non-linear interactions. While this seems—at first glance—the usual success story of deep learning, our work paints a different, more nuanced picture. In fact, we show that the performance gap between deep learning and a linear model baseline is completely closed by (i) using an interpretable Bayesian method, (ii) performing a two-stage data selection and, most importantly, (iii) one-hot encoding the selected features. More precisely, as for (i), we build on a genomic Vector Approximate Message Passing (gVAMP) framework; as for (ii), we first select protein-associated genomic regions in a smaller genetic dataset, and then re-map them onto a denser feature set; and the one-hot encoding in (iii) closes alone 70% of the performance gap with deep learning. Our approach comes with optimality guarantees typical of approximate message passing, it scales to a dense set with over 8 million features, and it produces interpretable genomic regions which strongly replicate in independent Finnish and Icelandic cohorts. Finally, having access to a refined set of associated genomic regions enables the use of off-the-shelf non-linear methods, such as XGBoost, which then improves prediction performance by 13.6% upon the deep learning baseline across the full set of 2,923 proteins in the UK Biobank Pharma Proteomics Project.",
+   "keywords": [
+    "genomic prediction",
+    "plasma proteomics",
+    "pQTL",
+    "UK Biobank",
+    "polygenic scores",
+    "sparse Bayesian regression",
+    "linkage disequilibrium",
+    "simple baselines",
+    "deep learning",
+    "benchmarking"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=vzfbyRXaXh",
+   "pdf": "https://openreview.net/pdf?id=vzfbyRXaXh"
+  },
+  {
+   "id": "H6XBc2G01s",
+   "workshop": "icbinb-bio",
+   "title": "Interpretable latents do not imply causal biosecurity use",
+   "authors": [
+    "Mannat Vikramaditya Jain",
+    "Peyton Jackson",
+    "Bridget Liu",
+    "Ciaran Walsh",
+    "Astrid Teo"
+   ],
+   "affiliations": [
+    [
+     "Columbia University"
+    ],
+    [
+     "Columbia University"
+    ],
+    [
+     "Columbia University"
+    ],
+    [
+     "Columbia University"
+    ],
+    [
+     "Columbia University"
+    ]
+   ],
+   "abstract": "Sparse autoencoders (SAEs) make dense model states inspectable, encouraging the hope that biologically interpretable features will also be causal and useful. We audit this chain in METAGENE-1 using controls for near-duplicate sequences, nucleotide composition, feature search, interventions, operating-point calibration, and taxonomic identity. Two selected viral-function coordinates retain bounded cross-family associations, but a detector restricted to four named coordinates falls well behind raw-state and sequence baselines, especially at a low false-positive operating point. Under taxonomic shift, sequence models retain some global ranking ability but remain near chance at the low-false-positive endpoint. Distinguishing these outcomes shows that a biologically interpretable feature need not provide causal leverage over the parent model or a useful screening signal.",
+   "keywords": [
+    "mechanistic interpretability",
+    "sparse autoencoders",
+    "metagenomic foundation models",
+    "biosecurity",
+    "pathogen screening",
+    "negative results"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=H6XBc2G01s",
+   "pdf": "https://openreview.net/pdf?id=H6XBc2G01s"
+  },
+  {
+   "id": "ZMNgvRdrht",
+   "workshop": "icbinb-bio",
+   "title": "Know Thy Neighbour: Benchmarking Protein Language Model Embedding-Based Annotation Reveals Anisotropy Substantially Impacts Retrieval",
+   "authors": [
+    "George Bouras",
+    "Robert Edwards"
+   ],
+   "affiliations": [
+    [
+     "Adelaide University"
+    ],
+    [
+     "Flinders University of South Australia"
+    ]
+   ],
+   "abstract": "Functional annotation using protein language models (`pLMs') usually proceeds by transferring the function of a query's nearest neighbour in a reference database. A major drawback is that embedding-based annotation transfer has no null model i.e. no accepted way to set a cosine-similarity threshold to control false positives. This contrasts with traditional bioinformatics methods, including sequence- and structure-based alignment tools, which rank hits with E-values derived from explicit null models. Here, we benchmark a variety of embedding methods against MMseqs2 and Foldseek on different curated datasets based on Swiss-Prot and SCOPe. Setting per-model cosine similarity thresholds controlling for a 1\\% false-positive rate, every pLM method retrieves fewer remote homologs than alignment-based tools (at most 37\\% versus 85\\% on Swiss-Prot). Strikingly, for the ESM-2 and ESM-C families, shuffled decoys have \\emph{higher} cosine similarities to their nearest database hits than real remote homologs do. We trace this failure to extreme anisotropy, showing ESM-2 and ESM-C embeddings of SCOPe and Swiss-Prot database proteins occupy fewer than 15 effective dimensions out of 640--2560 (under 1\\%), far lower than other tested pLMs. However, applying ZCA whitening fit on the reference database alone substantially increases sensitivity for every pLM and lifts threshold-free Top-1 superfamily retrieval to levels comparable to Foldseek. As ZCA whitening requires only the reference database and is compute cheap, it should be considered and tested when considering any pLM embeddings-based annotation task.",
+   "keywords": [
+    "protein language models",
+    "remote homology detection",
+    "embedding-based annotation transfer",
+    "anisotropy",
+    "protein function annotation"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=ZMNgvRdrht",
+   "pdf": "https://openreview.net/pdf?id=ZMNgvRdrht"
+  },
+  {
+   "id": "FhxmJNrFEz",
+   "workshop": "icbinb-bio",
+   "title": "Knowledge graphs beat foundation models for gene perturbation prediction, but only the non-causal ones.",
+   "authors": [
+    "Sebastien Boyer",
+    "Ilann AMIAUD--PLACHY",
+    "Oliver Bent"
+   ],
+   "affiliations": [
+    [
+     "InstaDeep"
+    ],
+    [],
+    [
+     "InstaDeep"
+    ]
+   ],
+   "abstract": "Cheap gene-embedding methods not requiring large-scale single-cell gene perturba-\ntion datasets or the associated hardware are increasingly appealing and have proven\ncompetitive for gene perturbation prediction, at least on one public dataset. These\nembedding models rely on curated public knowledge graphs (KGs) that encode an\ninductive bias about what matters in describing a gene for downstream perturbation\ntasks. Whereas such embeddings were previously tested on a single KG, architec-\nture, and unsupervised method, we benchmark their information content across\nmultiple methods, disentangling the effect of the method from that of the KG itself.\nWe find that non-causal, edge-based embeddings consistently outperform causal\nones, foundation models, and baselines at predicting the perturbation response of\nsignificantly differentially expressed genes. Non-causal beating causal is the one\npattern that holds across both regression and classification: causal embeddings trail\nthe baselines on regression yet edge past them on classification, but never rival the\nnon-causal ones.",
+   "keywords": [
+    "Knowledge Graph",
+    "Causality",
+    "gene embedding",
+    "perturbation",
+    "virtual cell"
+   ],
+   "venue": "ICBINB-BIO Spotlight",
+   "decision": "spotlight",
+   "url": "https://openreview.net/forum?id=FhxmJNrFEz",
+   "pdf": "https://openreview.net/pdf?id=FhxmJNrFEz"
+  },
+  {
+   "id": "y6BxYGHpXb",
+   "workshop": "icbinb-bio",
+   "title": "LLM’s Cannot Elucidate Structure on Out-of-Distribution MS/MS Spectra",
+   "authors": [
+    "Gabriel Asher",
+    "Tomo Oga",
+    "Cailum M. K. Stienstra",
+    "Niall O'Connor",
+    "Michael Widrich"
+   ],
+   "affiliations": [
+    [
+     "Matterworks AI"
+    ],
+    [
+     "Matterworks"
+    ],
+    [],
+    [],
+    [
+     "Matterworks, Inc."
+    ]
+   ],
+   "abstract": "A frontier language model was recently reported to beat specialist tools at structural\nelucidation from 1D NMR spectra, with no tools of its own. We test whether\nthis result carries over to tandem mass spectrometry (MS/MS), another common\nway to identify unknown chemicals in a biological sample. Our 100-spectrum\nbenchmark from MassSpecGym is split into two groups of 50 analytes that differ\nin how well documented they are. Without tools the model identifies 52% of the\nwell-documented analytes and 2% of the undocumented ones. Tools that only\nsupply spectral annotations leave that 2% untouched. A de novo generator model\nlifts undocumented performance to as much as 38%, but on this split the agent\nadds little to what the generators achieve alone. Though an agent is effective at\nreranking, on the undocumented analytes it struggles to propose a correct structure\nof its own. This evidence suggests that LLM-based structure elucidation relies on\nrecall where the literature is thick, and has difficulty generalizing to unfamiliar\nanalytes without specialist tools.",
+   "keywords": [
+    "out-of-distribution generalization",
+    "LLM agents",
+    "structure elucidation",
+    "de novo generation",
+    "metabolomics"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=y6BxYGHpXb",
+   "pdf": "https://openreview.net/pdf?id=y6BxYGHpXb"
+  },
+  {
+   "id": "p6xD01qUxN",
+   "workshop": "icbinb-bio",
+   "title": "Masking Is Not Free: Masked Reconstruction Failure in EMG Foundation Models under Corpus Scaling",
+   "authors": [
+    "Sangho Yum",
+    "Hyunwoo Seo",
+    "Cheoljeong Park",
+    "Chiehyeon Lim",
+    "Woon-Hong Yeo",
+    "Seong J. Cho"
+   ],
+   "affiliations": [
+    [
+     "Chungnam national university"
+    ],
+    [
+     "Ulsan National Institute of Science and Technology"
+    ],
+    [
+     "Chungnam National University"
+    ],
+    [
+     "Ulsan National Institute of Science and Technology"
+    ],
+    [
+     "Georgia Institute of Technology"
+    ],
+    [
+     "Chungnam National University"
+    ]
+   ],
+   "abstract": "Surface electromyography (EMG) foundation models learn transferable representations through masked reconstruction, but existing models are typically pretrained on only a small number of datasets. Expanding the pretraining corpus is a natural direction toward improving generalization, yet we find that existing pretraining architectures fail to recover meaningful EMG signals when pretrained on the expanded corpus. Our analysis identifies two failure modes. First, shared mask tokens lack an explicit position-specific component at the token input, leading to insufficiently differentiated masked representations. Second, zero-padded invalid channels are included in encoder computation and reconstruction loss, diluting the contribution of valid EMG channels. To address these limitations, we propose Position- and Validity-Aware Pretraining (PVP), which introduces a learnable positional embedding on signal and masked tokens and excludes invalid channels from encoder computation and reconstruction loss, without altering the backbone or overall pretraining framework. Across EMG foundation models, PVP improves masked reconstruction under corpus scaling, restores masked representation diversity, and improves reconstruction on valid EMG channels. These improvements also lead to better downstream performance. These results highlight that explicitly modeling masked token position and channel validity is important for robust masked pretraining as EMG pretraining corpora scale.",
+   "keywords": [
+    "EMG",
+    "Foundation Model",
+    "Pretraining",
+    "Corpus Scaling",
+    "Masking"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=p6xD01qUxN",
+   "pdf": "https://openreview.net/pdf?id=p6xD01qUxN"
+  },
+  {
+   "id": "RLeRWk6H7J",
+   "workshop": "icbinb-bio",
+   "title": "Mechanism or Memorisation? Stress-Testing Relational Generalisation in Drug–Target Interaction Prediction",
+   "authors": [
+    "Favour Igwezeke",
+    "Mary Adewunmi"
+   ],
+   "affiliations": [
+    [
+     "University of Nigeria"
+    ],
+    [
+     "Charles Darwin University"
+    ]
+   ],
+   "abstract": "Drug–target interaction (DTI) models are often evaluated on held-out interactions for which the drug and target have each appeared elsewhere during training. Such warm-start evaluation establishes that the exact edge is unseen, but it does not establish whether the relationship is supported by analogous training interactions. We introduce relational support, a training-relative evaluation approach that distinguishes familiarity with the individual drug and target from familiarity with their relationship. Using 1,584,215 positive interactions derived from BindingDB, we construct a positive-edge holdout containing 80,094 warm/warm interactions with valid molecular and protein similarity representations. We quantify marginal drug and target familiarity, same-endpoint support, and cross-endpoint relational support using chirality-aware molecular fingerprints and full-length protein sequence identity. We then evaluate three DTI representation families—MoLFormer+ESM-2, ChemBERTa+ESM-2, and Morgan fingerprints+ESM-2—under an identical supervised prediction head that never receives relational-support quantities as input. Across all three representation families, matched average precision was higher for high- than low-relational-support positives: Core-4 $\\mathrm{SRG}_X$ ranged from +0.0064 to +0.0099, with all model-level 95% bootstrap confidence intervals above zero. Higher $R_X$ was also associated with lower adjusted positive-pair loss ($\\beta_X = -0.0863$ to $-0.1933$). High-confidence false negatives were rare (7–22 of 8,010 top-confidence positives per seed) but sharply localised, with mean $R_X$ 0.363–0.369 lower than for high-confidence correct predictions. Thus, near-ceiling warm-start ranking can coexist with a small, systematically structured error tail in relationally unsupported regions. In practical DTI screening, relationship-level support may help identify apparently familiar drug–target pairs that remain weakly supported by training data and may warrant additional validation before experimental prioritisation.",
+   "keywords": [
+    "drug–target interaction prediction",
+    "relational generalisation",
+    "warm-start evaluation",
+    "relational support",
+    "distribution shift",
+    "shortcut learning",
+    "BindingDB"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=RLeRWk6H7J",
+   "pdf": "https://openreview.net/pdf?id=RLeRWk6H7J"
+  },
+  {
+   "id": "9hYtbNGc3J",
+   "workshop": "icbinb-bio",
+   "title": "Misalignments in Generative Protein Design: Thermodynamic Filtering Fails to Predict Specificity",
+   "authors": [
+    "Safwan Diwan",
+    "Mattias Tolhurst",
+    "Jeffrey Nivala"
+   ],
+   "affiliations": [
+    [
+     "Department of Computer Science, University of Washington"
+    ],
+    [
+     "University of Washington"
+    ],
+    [
+     "Department of Computer Science, University of Washington"
+    ]
+   ],
+   "abstract": "Generative protein design models frequently produce high-confidence binders in silico, yet wet-lab evaluation demonstrates that these binders often lack the expected biochemical specificity. To probe the boundary conditions of current design and evaluation pipelines, we present a pilot failure-mode analysis by designing binders for asparagine deamidation. This single-residue modification consists of an electrostatic charge shift that can act as a rigorous test of highly specific binder design. When evaluating our designs against this target using a custom in vivo split-spGFP biosensor, we identified a confounding pipeline misalignment. While binding was achieved after target optimization, binding specificity was inverted compared to Rosetta's thermodynamic predictions. Curiously, retrospective cross-architecture analysis, using multiple folding models, revealed AlphaFold 3 correctly predicted the in vivo specificity natively. However, this prediction would have been overridden by the commonly used Rosetta $\\Delta\\Delta$G thermodynamic metric used for evaluation. Ultimately, this case study demonstrates that appending standard thermodynamic filters to generative outputs can potentially degrade pipeline reliability. This exposes potential flaws both in generative models and in how post-hoc scoring weighs theoretical electrostatic rewards against energetic binding penalties.",
+   "keywords": [
+    "Protein Design",
+    "Deamidation",
+    "Folding",
+    "Rosetta",
+    "Specificity",
+    "Binders",
+    "Thermodynamic Scoring"
+   ],
+   "venue": "ICBINB-BIO Spotlight",
+   "decision": "spotlight",
+   "url": "https://openreview.net/forum?id=9hYtbNGc3J",
+   "pdf": "https://openreview.net/pdf?id=9hYtbNGc3J"
+  },
+  {
+   "id": "GIw68YM3zm",
+   "workshop": "icbinb-bio",
+   "title": "Neural RNA splicing models rely on reading frame information unavailable to the splicing machinery",
+   "authors": [
+    "Kavi Gupta",
+    "Bixuan Wang",
+    "Phillip Sharp",
+    "Christopher B Burge",
+    "Armando Solar-Lezama"
+   ],
+   "affiliations": [
+    [
+     "Massachussets Institute of Technology"
+    ],
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [],
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ],
+   "abstract": "Deep neural networks can accurately predict RNA splice sites from genomic sequence, but whether they do so by simulating the natural splicing process is unclear. We evaluate this question by examining mutations that should not have a strong effect on splicing, but are correlated with it in the human genome. We focus specifically on mutations that affect frame alignment because this is known to be relevant to machinery that operates spatially-and-temporally separately from the splicing machinery. We find that predictions made by commonly-used neural tools are impacted far more by deletions or mutations that alter translational reading frame, producing in-frame stop codons, than by those that preserve reading frame. This dependence on reading frame causes these models to systematically miss many poison exons, a clinically relevant category of exons where reading frame is disrupted. This dependence is much weaker in \"grey\" box models that build in splicing-specific structure. Our results imply that widely-used black box models of splicing rely on information that is not accessible to the RNA splicing machinery.",
+   "keywords": [
+    "rna splicing",
+    "interpretability",
+    "machine learning",
+    "distributional bias"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=GIw68YM3zm",
+   "pdf": "https://openreview.net/pdf?id=GIw68YM3zm"
+  },
+  {
+   "id": "cIR0PiOOlr",
+   "workshop": "icbinb-bio",
+   "title": "Open-Weight MLLMs Cannot Compare What They Cannot Name",
+   "authors": [
+    "Wenxin Su",
+    "Anna Kreshuk"
+   ],
+   "affiliations": [
+    [
+     "European Molecular Biology Laboratory"
+    ],
+    [
+     "EMBL"
+    ]
+   ],
+   "abstract": "Multimodal Large Language Models (MLLMs) are increasingly capable of understanding images and performing complex visual reasoning, suggesting the possibility of using them to automate biological image analysis. This need is becoming increasingly urgent as advances in technology continue to generate ever larger and more diverse microscopy datasets, already exceeding the scale at which manual visual analysis is feasible. With the final aim to use MLLMs for visual comparison of complex phenotypes, we investigate a very simple baseline: comparison of the size of body parts in synthetic images of ants. We find that state-of-the-art open-weight MLLMs fail for some body parts, but not for others, even though the comparison itself is visually trivial for all of them. We evaluate different in-context learning strategies and analyze performance on the related object recognition task to come to the hypothesis that models struggle to visually ground semantic concepts they cannot recognize in the image. Further analysis of the vision encoder suggests that fine-grained visual representations are insufficiently preserved in cross-modal training unless supported by semantic associations. Our results establish a surprising limitation of current MLLMs: semantic recognition can gate simple visual comparisons that do not intrinsically require semantic understanding. Our code and data are available at https://github.com/kreshuklab/\nOpen-Weight-MLLMs-Cannot-Compare-What-They-Cannot-Name",
+   "keywords": [
+    "multimodal large language models",
+    "visual reasoning",
+    "attribute comparison"
+   ],
+   "venue": "ICBINB-BIO Spotlight",
+   "decision": "spotlight",
+   "url": "https://openreview.net/forum?id=cIR0PiOOlr",
+   "pdf": "https://openreview.net/pdf?id=cIR0PiOOlr"
+  },
+  {
+   "id": "CxnsHQ1Jlh",
+   "workshop": "icbinb-bio",
+   "title": "Optimisation Is Not Discovery",
+   "authors": [
+    "Alpkaan Celik"
+   ],
+   "affiliations": [
+    [
+     "The Francis Crick Institute"
+    ]
+   ],
+   "abstract": "While Artificial Intelligence (AI) has already led to various major discoveries in\nbiology, its translation to real world impact has been more limited. In this paper,\nwe show one example of why: a model can keep improving on its objective while\nthe biological conclusion drawn from it does not. Using an open single-nucleus\nRNA sequencing dataset of lung cancer progression from 23 patients, we optimise\na family of flow matching models to predict transcriptional regulators of disease\nprogression across a thirty-twofold optimisation budget: 220 fits spanning four\nobjectives, ten seeds, and 100 to 800 epochs (3,200 for one). Training loss falls\n28% and loss on withheld transport couplings 24%. The regulator ranking does\nnot follow: two seeds of the same objective share 6 to 9 of twenty regulators\nat every budget, with full-list Spearman correlation averaging 0.50. Thirteen\nread-outs applied to the same fitted fields leave the conclusion unchanged: none\nbecomes more reproducible with optimisation for both EGFR and KRAS, and the\ntraining seed alone accounts for 81–93% of the per-regulator variance with data\nand couplings held fixed. Resampling donors at a fixed model moves the ranking\nabout as much as retraining does. Scoring regulators by the inferred activity of\ntheir targets instead of their own expression changes which regulators are named,\nbut not the conclusion. Scored on wild-type cells alone, the same read-out does\nbecome more reproducible with training; the mutant-versus-wild-type contrast\nthat is actually reported does not. A falling loss is therefore not evidence that the\nmechanism someone reports is reproducible.",
+   "keywords": [
+    "flow matching",
+    "cancer biology",
+    "artificial intelligence",
+    "optimisation",
+    "machine learning"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=CxnsHQ1Jlh",
+   "pdf": "https://openreview.net/pdf?id=CxnsHQ1Jlh"
+  },
+  {
+   "id": "RBZSoNdztV",
+   "workshop": "icbinb-bio",
+   "title": "Phylogeny-weighted conformal prediction for genomic antibiotic susceptibility testing: four failures of a natural idea",
+   "authors": [
+    "Joshua Anojulu",
+    "Varun Puttagunta"
+   ],
+   "affiliations": [
+    [
+     "University of North Texas"
+    ],
+    []
+   ],
+   "abstract": "Split conformal prediction gives distribution-free coverage under exchangeability.\nBacterial isolates are not exchangeable - they are related by a phylogeny - so when a\nnovel lineage reaches the clinic, the coverage guarantee on a genomic antibiotic-\nsusceptibility model should be expected to fail. It does: over 491 (drug, clade)\nholdouts on 10,227 Mycobacterium tuberculosis genomes, realised coverage falls below\n0.70 for 6.9% of pairs against a 0.90 target, and a model's AUROC on a held-out clade\ncarries essentially no information about whether its guarantee survived (within-class\nSpearman rho = -0.005). The natural fix is to reweight or gate conformal prediction by\nphylogenetic distance, which is published, cheap and available. We report that this does\nnot work, in four independent ways: (i) normalised tree-kernel weights are provably and\nempirically degenerate under deep clade shift, because the test point's distance factors\nout; (ii) the shift is generalised rather than label- or covariate-only, so no\nreweighting scheme helps - including one handed the true test prior; (iii) phylogenetic\ndistance used as an abstention score is anti-correlated with error, performing worse than\nrandom abstention; and (iv) phylogenetic novelty does not predict coverage failure, with\nevery phylogeny- and novelty-derived feature below 0.02 gradient-boosting importance.\nWhat does work is unrelated to phylogeny: the model's own predicted-probability\ndistribution on the unlabelled batch. We also show that in the binary setting conformal\nabstention is exactly a confidence threshold, so conformal prediction contributes no\nranking information at all - only a calibrated threshold, which is precisely what clade\nshift destabilises.",
+   "keywords": [
+    "conformal prediction",
+    "distribution shift",
+    "negative results",
+    "antimicrobial resistance",
+    "phylogeny",
+    "uncertainty quantification",
+    "genomics"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=RBZSoNdztV",
+   "pdf": "https://openreview.net/pdf?id=RBZSoNdztV"
+  },
+  {
+   "id": "m0qK4Rhtx6",
+   "workshop": "icbinb-bio",
+   "title": "Pitfalls of protein interaction predictors for viral spillover risk prediction",
+   "authors": [
+    "Sarah Gurev",
+    "Ashley L. Gin",
+    "Mazdak Abulnaga",
+    "Geemi Wellawatte",
+    "Sergey Ovchinnikov"
+   ],
+   "affiliations": [
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [
+     "Massachusetts Institute of Technology"
+    ],
+    [
+     "FutureHouse"
+    ],
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ],
+   "abstract": "Zoonotic spillover requires viral proteins to achieve molecular compatibility with human host proteins, yet systematic prediction of this remains out of reach. Protein-protein interaction (PPI) models offer a potential path forward, but face critical limitations when applied to viral-host interactions. To directly assess their utility for spillover risk prediction, we introduce a host ortholog ranking benchmark in which models must score a viral protein's binding to human orthologs of known interacting partners above orthologs from non-host species. We find that current PPI models largely fail at this task. To understand the source of this failure, especially for structure-based modeling, we systematically benchmark these models on viral-host complex structure prediction--revealing that viral-host PPIs are substantially harder than general protein complex prediction, due to sparse co-evolutionary signal, shallow viral MSAs, and poor template coverage. We demonstrate how Boltz-2 perturbations - such as dropout, noise, or structure-based recycling, raise structure prediction performance on a subset of viral receptor complexes, and interrogate the importance of model components like distogram contacts or MSA conservation signal. We also fine-tune Boltz-2 specifically for unpaired MSA complex prediction. Finally, we ask whether high-quality structure predictions can rescue ortholog ranking: models with high structure prediction accuracy of single orthologs can distinguish host from non-host orthologs across the benchmark, but others cannot. Moreover, the false positive rate of model prediction also leads to over-prediction of likely viral receptors. These results reveal fundamental gaps in current PPI models for viral-host compatibility prediction and motivate purpose-built approaches for spillover risk assessment.",
+   "keywords": [
+    "viral-host interaction",
+    "boltz-2",
+    "alphafold",
+    "fine-turning",
+    "binding ranking"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=m0qK4Rhtx6",
+   "pdf": "https://openreview.net/pdf?id=m0qK4Rhtx6"
+  },
+  {
+   "id": "UKEdbkP3V9",
+   "workshop": "icbinb-bio",
+   "title": "Preference-Graph Policy Improvement for Noisy Biological Sequence Design",
+   "authors": [
+    "Natasa Tagasovska",
+    "Rachapun Rotrattanadumrong"
+   ],
+   "affiliations": [
+    [
+     "Prescient Design - Genentech, Roche"
+    ],
+    [
+     "F. Hoffmann-La Roche Ltd."
+    ]
+   ],
+   "abstract": "We introduce Preference-Graph Policy Improvement (PGPI), a method for\nlearning biological sequence edit policies directly from noisy local\ncomparisons. PGPI uses per-variant measurement uncertainties to construct\na confidence-gated graph of local improvements, converts its edges into\nweighted state--action transitions, and trains an iterative edit policy by\nconfidence-weighted behaviour cloning, without fitting an absolute scalar\nreward. The construction is motivated by two properties: local\ndifferencing is insensitive to smoothly varying absolute bias, and a\ncalibrated confidence gate bounds the expected fraction of misdirected\nedges, subject to a graph-coverage trade-off.\nAcross seven measured fitness landscapes and four noise models, PGPI\nmatches or improves upon direct surrogate ascent most clearly in long,\nsparse, and noisy regimes, but direct surrogate ascent remains stronger on short, densely sampled landscapes.\nA controlled corruption study shows that robustness comes from learning\nover graph-supported transitions rather than from reward-freeness alone;\ncomponent ablations identify the hard confidence gate and transition\nrepresentation as the main source of the effect.",
+   "keywords": [
+    "biological sequence design",
+    "preference-based learning",
+    "directed evolution",
+    "fitness landscapes",
+    "reward overoptimization"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=UKEdbkP3V9",
+   "pdf": null
+  },
+  {
+   "id": "APY9ZLD1e3",
+   "workshop": "icbinb-bio",
+   "title": "Probabilistic uncertainty in virtual spatial transcriptomics from histology is largely redundant with the predicted mean",
+   "authors": [
+    "Thomas Batique",
+    "Kalin Nonchev",
+    "Viktor Koelzer",
+    "Gunnar Ratsch"
+   ],
+   "affiliations": [
+    [
+     "ETHZ - ETH Zurich"
+    ],
+    [
+     "Department of Computer Science, ETHZ - ETH Zurich"
+    ],
+    [
+     "University of Basel; University Hospital of Basel"
+    ],
+    [
+     "Swiss Federal Institute of Technology"
+    ]
+   ],
+   "abstract": "Deep learning has enabled virtual spatial transcriptomics from histology, offering a scalable approach to molecular profiling of routinely archived tissue without molecular assays. However, reliable uncertainty estimates are essential for identifying potentially inaccurate predictions, and it remains unclear whether existing methods provide useful information about prediction reliability. Here, we present a systematic benchmark of uncertainty estimation for virtual spatial transcriptomics across three cancer cohorts spanning melanoma, lung, and kidney tumors. We evaluate aleatoric and epistemic uncertainty using probabilistic likelihoods and approximate Bayesian methods alongside histology-free and training-free baselines, assessing both calibration and error informativeness. Across cohorts and methods, uncertainty is associated with prediction error, but the predicted mean largely explains this association. After accounting for the mean, uncertainty provides only weak information about larger errors. Moreover, good calibration does not imply informative uncertainty, with simple distributions fitted without histology achieving comparable calibration. We therefore distinguish calibrated from informative uncertainty and argue that uncertainty should provide information about prediction error beyond the predicted mean. This benchmark provides a framework for systematic uncertainty evaluation in virtual spatial transcriptomics. Code availability: https://github.com/ratschlab/uncertainty-vst-2026",
+   "keywords": [
+    "Virtual spatial transcriptomics; predictive uncertainty; uncertainty quantification; histopathology; spatial transcriptomics; calibration; selective prediction; failure modes; mean–variance relationship; error ranking; distribution shift; reliability."
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=APY9ZLD1e3",
+   "pdf": "https://openreview.net/pdf?id=APY9ZLD1e3"
+  },
+  {
+   "id": "dmp6tFw406",
+   "workshop": "icbinb-bio",
+   "title": "Protein Language Models Fail To Capture Contact Predictions Under Invariant Relabeling",
+   "authors": [
+    "Paarth Batra",
+    "Aryan Keluskar"
+   ],
+   "affiliations": [
+    [
+     "Arizona State University"
+    ],
+    [
+     "Arizona State University"
+    ]
+   ],
+   "abstract": "Protein language models (pLMs) produce highly accurate contact maps from single-sequence inputs. People often take this accuracy as proof that these models implicitly learn invariant coevolutionary statistics, extracting the same signals as classical alignment-based methods like Potts. \nIn this work, we introduce a diagnostic framework around a global bijective relabeling of the amino-acid alphabet. This transformation permutes residue letters while leaving all alignment-level information, column entropies, and pairwise edit distances unchanged. Pseudolikelihood Potts models and inverse-covariance estimators remain invariant under this transformation, but pLMs fail the test. Across multiple architectures (ESM-2, MSA Transformer, AMPLIFY) and model scales (8M to 3B parameters), pLM contact maps collapse under arbitrary relabeling.\nUsing Hamming distance controls and biochemical grouping interventions, we attempt to isolate what likely causes this degradation and find that these models rely on explicit, canonical residue identities (``alphabet anchoring'') rather than pure coevolutionary statistics. Increasing scale makes models more responsive to biochemical classes, but their performance still degrades under relabeling. \nOur findings show a gap between how pLMs and classical coevolutionary models compute contacts. More broadly, our work shows how diagnostic perturbations that leave classical models provably unchanged can expose hidden representation biases and prevent over-reliance on neural black boxes in biological modeling.",
+   "keywords": [
+    "Protein Language Models",
+    "AI4Biology"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=dmp6tFw406",
+   "pdf": "https://openreview.net/pdf?id=dmp6tFw406"
+  },
+  {
+   "id": "tUbBDw5dRM",
+   "workshop": "icbinb-bio",
+   "title": "Proxy Metrics Can Hide Downstream Collapse: A Case Study on Compressed Cellular Segmentation",
+   "authors": [
+    "Sebastián A. Cruz Romero"
+   ],
+   "affiliations": [
+    [
+     "Capicu Technologies"
+    ]
+   ],
+   "abstract": "Post-training compression of vision models is commonly screened using output-level proxies such as normalized RMSE (NRMSE), cosine similarity, and flow angular error. We evaluated post-training quantization of Cellpose-SAM, a promptless Segment-Anything model for cellular instance segmentation, on a stratified 245-field panel spanning BBBC038, BBBC039, and NIST iPSC images across density regimes. Computed over whole fields, these proxies failed to reliably predict downstream mask retention under activation quantization. At W8A8-cal-QDQ, cosine similarity was $0.944$ despite $89/245$ empty masks; moreover, performance varied sharply by modality, with BBBC039 yielding $0/47$ empty masks versus $63/99$ for NIST iPSC fields at the same proxy footprint. Across five modality-density strata, cosine similarity and empty-mask rate showed weak rank agreement ($\\rho = -0.30$, $n = 5$), with the highest-cosine stratum producing the second-worst downstream outcome. Whole-field flow angular error read $90^\\circ$ at every whole-graph configuration, but this value reflects background pixels and zeroed outputs rather than direction error on cells. In a post-hoc analysis restricted to FP32 foreground pixels, all three proxies separated failed from intact fields better (AUROC $0.79$-$0.85$ versus $0.63$-$0.69$). A channel-substitution ablation traced collapse to two decoder routes: the compressed probability map falling below the foreground threshold, and compressed flow map producing masks that fail the decoder's flow-consistency check. Below A8, all modalities collapsed to $245/245$ empty fields. By contrast, ternary weight quantization produced a $12.08\\times$ storage reduction and was correctly identified as catastrophic by the proxies. These results show that whole-field, FP32-referenced output proxies are insufficient as standalone acceptance criteria for promptless dense-prediction models; compression should instead be validated against downstream retention stratified by deployment-relevant imaging conditions.",
+   "keywords": [
+    "Post-training quantization",
+    "Proxy metrics",
+    "Evaluation methodology",
+    "Cellular instance segmentation"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=tUbBDw5dRM",
+   "pdf": "https://openreview.net/pdf?id=tUbBDw5dRM"
+  },
+  {
+   "id": "2iyDj8HQjb",
+   "workshop": "icbinb-bio",
+   "title": "Right for the Wrong Reason: OOD Prescreening Helps Parkinson’s Detection Without Detecting the Shift",
+   "authors": [
+    "Anish Vuppala",
+    "Madhav Nagpal",
+    "Ishaan Garg",
+    "Seongjun Kang"
+   ],
+   "affiliations": [
+    [
+     "Fremont Union High School District"
+    ],
+    [
+     "Monta Vista High School"
+    ],
+    [
+     "Fremont Union High School District"
+    ],
+    [
+     "Fremont Union High School District"
+    ]
+   ],
+   "abstract": "Deep learning models for Parkinson's disease detection can fail without warning on patients who differ from the training population. Out-of-distribution (OOD) prescreening has been proposed to catch such cases before they reach an unreliable model, but whether this is feasible under realistic deployment conditions remains largely untested. In this study, we evaluate six OOD detectors on gait recordings from three clinical studies, under a deliberately imposed demographic shift. None of the detectors separate held-out-site records from training records better than chance, even though predictions on flagged records are consistently less reliable than those retained. This apparent benefit stems from ranking sample difficulty rather than detecting the actual uniqueness in the data distribution. Indeed, at matched rejection rates, the top detector recovers only 14% of the performance headroom available by an oracle rejection rule, while a naive demographic heuristic performs worse than random rejection. These findings suggest that OOD prescreening can still be useful for deciding which predictions to withhold, but not because it detects the shift it is meant to catch, nor because obvious heuristics are safe substitutes.",
+   "keywords": [
+    "out-of-distribution detection",
+    "selective classification",
+    "distribution shift",
+    "Parkinson's disease",
+    "gait analysis",
+    "clinical machine learning"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=2iyDj8HQjb",
+   "pdf": null
+  },
+  {
+   "id": "KcjIkxm3u5",
+   "workshop": "icbinb-bio",
+   "title": "Same Errors, Different Models: Benchmarking Taxonomic Classification on MassID45",
+   "authors": [
+    "Neelu Madan",
+    "John Quinto",
+    "Scott C. Lowe",
+    "Johanna Orsholm",
+    "Tomas Roslin",
+    "Tommi Mononen",
+    "Nicolas Chazot",
+    "Brendan Furneaux",
+    "Otso Ovaskainen",
+    "Andreas Møgelmose",
+    "Thomas B. Moeslund",
+    "Graham W. Taylor"
+   ],
+   "affiliations": [
+    [
+     "Aalborg University"
+    ],
+    [],
+    [
+     "Vector Institute"
+    ],
+    [
+     "Swedish University of Agricultural Sciences"
+    ],
+    [
+     "Swedish University of Agricultural Sciences"
+    ],
+    [
+     "University of Helsinki"
+    ],
+    [
+     "Swedish University of Agricultural Sciences"
+    ],
+    [
+     "University of Jyväskylä"
+    ],
+    [
+     "University of Jyväskylä"
+    ],
+    [
+     "Aalborg University"
+    ],
+    [
+     "Aalborg University"
+    ],
+    [
+     "University of Guelph"
+    ]
+   ],
+   "abstract": "Automated taxonomic classification from bulk-trap insect imagery remains challenging due to extreme size and aspect-ratio variation and severe class imbalance. We introduce a taxonomic classification benchmark, MassID45-Cls, built from the MassID45 dataset. The original dataset contains expert-verified segmentations and fine-grained labels, but no classification benchmark. We bridge this gap by cropping individual specimens directly from the bulk imagery to construct a formal benchmark of taxonomically annotated images. Images are labelled at the highest taxonomic resolution identifiable from a photograph alone, with residual ``catch-all'' labels where finer resolution was not possible. This results in 15,023 labelled specimens across 34 classes, with specimen crops ranging from mites of roughly 8$\\times$10 px to bees of roughly 171$\\times$206 px, and severe long-tailed class frequency. We benchmark six different models and find that all converge to a similar performance ceiling ($\\sim$70--74\\% Top-1), with per-class errors highly correlated across architecturally distinct models (Spearman's $\\rho = 0.98$-$0.99$). This strong correlation suggests that classification difficulty is an intrinsic property of the data. However, our setup cannot rule out inductive biases across all six architectures. For example, patch- or grid-based processing, which may struggle with irregular, non-square specimens regardless of resolution strategy.\nWe further show that roughly 60\\% of fine-grained errors remain within the correct taxonomic order rather than crossing order boundaries, with the largest remaining source of error concentrated in catch-all labels (e.g., Diptera (Other), 14.8\\% recall) that are defined by exclusion rather than shared morphology.",
+   "keywords": [
+    "Taxonomic Classification",
+    "Insect Biodiversity Conservation",
+    "Computer Vision",
+    "Biological Foundation Model"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=KcjIkxm3u5",
+   "pdf": "https://openreview.net/pdf?id=KcjIkxm3u5"
+  },
+  {
+   "id": "sT02UQOvuR",
+   "workshop": "icbinb-bio",
+   "title": "Same Proteins, Different Verdicts: Toxicity-Classifier Clearance Is Not a Portable Safety Measure",
+   "authors": [
+    "Ananya Krishna",
+    "Bruce James Wittmann",
+    "Smita Krishnaswamy"
+   ],
+   "affiliations": [
+    [
+     "Yale University"
+    ],
+    [
+     "Microsoft"
+    ],
+    [
+     "Yale University"
+    ]
+   ],
+   "abstract": "Nucleic acid synthesis screens detect similarity to known concerns, while toxicity classifiers estimate whether a protein belongs to a toxic class. Together, these methods are increasingly used to evaluate unseen proteins (particularly those generated with ML) for hazard-level. We test what a reported \"safe\" verdict from these screens establishes by comparing three evaluators, four redesign methods, and running interpretability studies for a set of 176 proteins known to be hazardous/common threats. We found that clearance was evaluator-specific: a few-edit search newly cleared 32 proteins under CommEC but only two under ToxinPred2. Redesigns are not attributable to learned amino acid choice: site-matched random edits produced distinct results across methods, at times with edit magnitude influencing clearance more than edit location. A sparse-autoencoder readout distinguished concern from benign proteins (AUROC 0.943), but not concern proteins from CommEC-cleared redesigns (0.529). Thus a changed verdict, a genuine redesign method, and evidence of changed function are distinct findings that a safety claim should report separately.",
+   "keywords": [
+    "biosecurity screening",
+    "nucleic-acid synthesis screening",
+    "toxicity classifiers",
+    "evaluation validity",
+    "measurement failure",
+    "domain shift",
+    "negative results",
+    "protein language models",
+    "sparse autoencoders",
+    "matched controls",
+    "reproducibility",
+    "generative protein design",
+    "adversarial protein redesign",
+    "homology screening",
+    "function-based screening",
+    "classifier calibration",
+    "evaluator disagreement",
+    "decision thresholds",
+    "motif-based classification",
+    "protein toxicity prediction",
+    "sequence-level safety evaluation",
+    "high-identity redesign",
+    "random baselines",
+    "CommEC",
+    "ToxinPred2",
+    "ToxinPred3",
+    "AI-enabled biological design",
+    "dual-use AI",
+    "biological risk evaluation"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=sT02UQOvuR",
+   "pdf": "https://openreview.net/pdf?id=sT02UQOvuR"
+  },
+  {
+   "id": "iylvx5Z5Ny",
+   "workshop": "icbinb-bio",
+   "title": "Sequence-Derived Representations versus Pfam-Domain Content for Biosynthetic Gene Cluster Retrieval",
+   "authors": [
+    "Rustambek Urokov",
+    "Dovud Asadov",
+    "Dr. Sejuti Rahman",
+    "Farkhod Eshboev",
+    "Dilafruz Shavkat qizi Qoshoqova",
+    "ASIF ULLAH KHAN"
+   ],
+   "affiliations": [
+    [
+     "New Uzbekistan University"
+    ],
+    [
+     "New Uzbekistan University"
+    ],
+    [
+     "New Uzbekistan University"
+    ],
+    [
+     "New Uzbekistan University"
+    ],
+    [
+     "New Uzbekistan University"
+    ],
+    [
+     "New Uzbekistan University "
+    ]
+   ],
+   "abstract": "Retrieving BGCs related to those of a known producer can be regarded as a\nrepresentation-learning objective. We hypothesize that ESM-2 sequence-derived\nrepresentations of BGCs can improve retrieval beyond the Pfam-domain content\nmetric. Our toolkit is the following: group-disjoint train, validation, and test as-\nsignments, validation-frozen model selection, ﬁve seeds, and family-level paired\ninference. Of 6,953 atlas BGCs from 182 deduplicated Streptomyces griseus\ngenome accessions, 5,325 silver-labeled BGCs are split into 98 training, 21 val-\nidation, and 21 test reference groups. Of the test reference groups, 16 are eli-\ngible for retrieval diagnostics. Pfam Jaccard scored Recall@50 of 0.8788, while\nPfam-augmented BGC-SetNet scored 0.8472. The combination of ESM and Pfam-\naugmented BGC-SetNet scored 0.8769. A weighted Pfam Jaccard obtained a\nslightly higher score of 0.8789, which has a negligible difference compared to un-\nweighted Pfam Jaccard. Our results do not support the claim that sequence-derived\nrepresentations can recover alternative biosynthetic pathways on this benchmark.\nInstead, explicit Pfam remains the major signal for this objective. Our results de-\nﬁne the curation and pathway-level validation processes that are necessary for a\nmore robust biological test.",
+   "keywords": [
+    "representation learning",
+    "biosynthetic gene cluster",
+    "protein language model",
+    "Streptomyces griseus"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=iylvx5Z5Ny",
+   "pdf": null
+  },
+  {
+   "id": "BnZESpRvfx",
+   "workshop": "icbinb-bio",
+   "title": "Sequence-to-Expression Models Fail to Generalise to New Genomic Neighbourhoods",
+   "authors": [
+    "Timon Schneider",
+    "Tom Ellis"
+   ],
+   "affiliations": [
+    [
+     "Imperial College London"
+    ],
+    []
+   ],
+   "abstract": "Machine learning for synthetic biology is moving beyond interpreting DNA towards designing it. This shift requires verifiers, i.e. models that predict how designed DNA sequences will be expressed before they are constructed, but it remains unclear whether current sequence-to-expression (S2E) models can perform this role outside native genomic contexts. Baker’s yeast provides a powerful eukaryotic testbed through genome-wide reporter integrations and large structural rearrangements. Here, we benchmark Shorkie, its supervised random-init ablation, ExoShorkie and Yorzoi across twelve yeast tasks using fixed model weights. Performance depends on both task and model: the random-init baseline is competitive on several assays, while ExoShorkie leads on bacterial-chromosome coverage prediction. Nevertheless, reporter-integration correlations remain near zero or negative, and structural-rearrangement predictions remain below replicate-based ceilings. For native-promoter swaps, all four models predict transcript-abundance ranges of only 1.5–4.0-fold, compared with measured fluorescence ranges of 66-fold and 481-fold. Although these readouts differ, the models do not reproduce the magnitude of the reporter response. These results identify contextual generalisation and response-range compression as obstacles to using current S2E models as verifiers for genome design. An open-source implementation of our benchmark can be found online: https://github.com/Tom-Ellis-Lab/yeast-seq2expression-benchmark",
+   "keywords": [
+    "computational biology",
+    "genomics",
+    "sequence-to-function"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=BnZESpRvfx",
+   "pdf": "https://openreview.net/pdf?id=BnZESpRvfx"
+  },
+  {
+   "id": "bGaZ23PiQS",
+   "workshop": "icbinb-bio",
+   "title": "Simple baselines remain competitive for protein–ligand affinity prediction on novel proteins",
+   "authors": [
+    "Leroy Bird",
+    "Myan Vu",
+    "Jonathan Bruce Good",
+    "Colm Carraher",
+    "Andrew Vladimir Kralicek"
+   ],
+   "affiliations": [
+    [
+     "Scentian Bio"
+    ],
+    [
+     "Scentian Bio"
+    ],
+    [
+     "Scentian Bio"
+    ],
+    [
+     "Plant and Food Research Ltd",
+     "Scentian Bio Ltd"
+    ],
+    [
+     "Scentian Bio"
+    ]
+   ],
+   "abstract": "Following the recent success in protein structure prediction, attention has turned to predicting protein--ligand affinities. Large geometric deep-learning models have reported substantial gains on ligand-binding affinity benchmarks, with performance approaching computationally intensive free-energy perturbation (FEP) calculations on within-series evaluations. However, these results can be inflated by structural overlap between training and test proteins, raising the question of how well these models learn transferable interaction principles. To consider this, we evaluate performance using the disjoint LBA-30 structure benchmark. Leading published models report Pearson's correlation coefficient ($r$) between 0.545 and 0.645 on this benchmark. We find that the six-term AutoDock Vina reaches $r=0.591$, a single fitted broad-contact term reaches 0.597, and Extended Vina, a 24-term linear fit, reaches 0.652. After excluding training proteins related to the FEP targets, AEV-PLIG, a strong deep-learning model, loses substantially more performance than Extended Vina under the same filtering. Together, these results suggest that reported performance for frontier affinity models may depend substantially on protein-related information that is difficult to transfer to structurally or evolutionarily distinct targets.",
+   "keywords": [
+    "protein–ligand affinity prediction",
+    "empirical scoring functions",
+    "protein-disjoint evaluation",
+    "dataset leakage",
+    "free-energy  perturbation",
+    "structure-based drug discovery"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=bGaZ23PiQS",
+   "pdf": "https://openreview.net/pdf?id=bGaZ23PiQS"
+  },
+  {
+   "id": "CcThn9qTj4",
+   "workshop": "icbinb-bio",
+   "title": "Single-cell foundation models predict durable CAR T response despite imperfect cell annotation",
+   "authors": [
+    "K. Leo Shen",
+    "Zhiliang Bai",
+    "Mingyu Yang",
+    "Na Li",
+    "Rong Fan"
+   ],
+   "affiliations": [
+    [
+     "Yale University"
+    ],
+    [
+     "Yale University"
+    ],
+    [
+     "Yale University"
+    ],
+    [
+     "Harvard University"
+    ],
+    [
+     "Yale University"
+    ]
+   ],
+   "abstract": "CD19-targeted chimeric antigen receptor (CAR) T cell therapy achieves high initial response rates in B-cell acute lymphoblastic leukemia (B-ALL), yet half of patients relapse within one year. Pre-infusion product composition decoded by single-cell RNA sequencing (scRNA-seq) carries information predictive of long-term CAR T persistence, but extracting this information from individual patients typically requires highly sophisticated bioinformatics expert annotation, limiting clinical translation. Here, we evaluate whether single-cell foundation models (scFMs) can extract clinically actionable information from engineered CAR T products. We applied four scFMs (scGPT, scFoundation, CellPLM and UCE), including fine-tuned versions of scGPT and scFoundation, to paired basal and CD19-stimulated pre-infusion CAR T products from 33 pediatric patients with B-ALL. Although annotation accuracy declined relative to healthy peripheral blood references, scFM-derived cell composition stratified patients with long-duration B-cell aplasia with a leave-one-out cross-validated area under the receiver operating characteristic curve of 0.879 (95% confidence interval, 0.742–0.986). Notably, foundation-model-identified cell proportion analysis matched or exceeded expert annotations for several predictive features, demonstrating that accurate clinical prediction may not require perfect per-cell annotation to begin with. CD8+XCL1/2+ cells were further identified as the biomarker consistently associated with durable CAR T persistence across models under CD19 stimulation, whereas other candidate populations showed limited reproducibility. Finally, we translate these findings into a demo clinical decision-support tool that predicts the probability of sustained CAR T persistence from pre-infusion CAR T scRNA-seq data.",
+   "keywords": [
+    "Single-cell RNA sequencing",
+    "foundation models",
+    "CAR T cell therapy",
+    "cancer immunotherapy",
+    "clinical decision support",
+    "benchmark evaluation"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=CcThn9qTj4",
+   "pdf": "https://openreview.net/pdf?id=CcThn9qTj4"
+  },
+  {
+   "id": "arU7G1nOka",
+   "workshop": "icbinb-bio",
+   "title": "Slide-level batch structure limits histology-guided supervision of transcriptomic foundation models",
+   "authors": [
+    "Ulysse McConnell",
+    "Kalin Nonchev",
+    "Viktor Koelzer",
+    "Gunnar Ratsch"
+   ],
+   "affiliations": [
+    [
+     "ETHZ - ETH Zurich"
+    ],
+    [
+     "Department of Computer Science, ETHZ - ETH Zurich"
+    ],
+    [
+     "University of Basel; University Hospital of Basel"
+    ],
+    [
+     "Swiss Federal Institute of Technology"
+    ]
+   ],
+   "abstract": "Spatial transcriptomics pairs spatially resolved gene expression with tissue morphology in the same tissue section. Transcriptomic foundation models provide general-purpose gene-expression representations, but these representations can retain slide- and cohort-specific variation that obscures biological signal. Here, we test whether matched H\\&E histology can improve these representations as a training-time supervisory signal that is discarded at inference. Across three transcriptomic foundation models, histology-guided supervision provides no consistent aggregate improvement in cross-donor annotation transfer, despite substantially stronger transfer from histology alone. We find that gene-expression embeddings from spot-based spatial transcriptomics are low-dimensional and strongly structured by slide identity, limiting the shared gene--morphology signal available for cross-modal transfer. Guidance benefits some morphologically distinctive classes but reduces held-out gene predictivity broadly across the transcriptome. These results suggest that cross-modal supervision can reorganize information already encoded in a frozen representation but cannot recover information the representation does not retain, highlighting the importance of diagnosing slide-specific structure before applying such supervision.\nCode availability: https://github.com/ratschlab/vision-guided-transcriptomics-fm-2026",
+   "keywords": [
+    "spatial transcriptomics",
+    "transcriptomic foundation models",
+    "histology",
+    "cross-modal supervision",
+    "batch effects",
+    "representation learning",
+    "negative results",
+    "computational pathology"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=arU7G1nOka",
+   "pdf": "https://openreview.net/pdf?id=arU7G1nOka"
+  },
+  {
+   "id": "BwUX3MoiAg",
+   "workshop": "icbinb-bio",
+   "title": "Sparse crosscoders identify antibody features learned during fine-tuning of protein language models",
+   "authors": [
+    "Wiona Sophie Glänzer",
+    "Sai T. Reddy",
+    "Alexander Yermanos"
+   ],
+   "affiliations": [
+    [
+     "ETHZ - ETH Zurich"
+    ],
+    [
+     "ETHZ - ETH Zurich"
+    ],
+    [
+     "University Medical Centre Utrecht"
+    ]
+   ],
+   "abstract": "Fine-tuning adapts a machine learning model pre-trained on a large corpus to a narrower context. In biological sequence modeling, fine-tuning has been applied to specialize general protein language models to the antibody domain, and further to paired-chain antibodies, for which little data is available. While fine-tuning improves masked language modeling performance on antibody sequences, it is unclear what antibody-specific features are learned during fine-tuning and which protein features may be lost. Better understanding this process would help us develop fine-tuning techniques to learn more relevant antibody features on smaller datasets. Here, we apply sparse crosscoders, a model diffing technique from mechanistic interpretability, to the protein language model ProtBert and its antibody fine-tuned variants IgBert-unpaired and IgBert. We find that most crosscoder latents are shared across all three models and latents that are specific to the fine-tuned models fire predominantly on antibody sequences. These include detectors of antibody regions and V genes. In contrast, we find no latents that distinguish IgBert from IgBert-unpaired. This could mean that fine-tuning on paired antibody sequences alters the model's representations less than expected, or that more sensitive interpretability techniques are needed to detect the difference.",
+   "keywords": [
+    "crosscoders",
+    "mechanistic interpretability",
+    "antibody language models",
+    "PLM"
+   ],
+   "venue": "ICBINB-BIO Spotlight",
+   "decision": "spotlight",
+   "url": "https://openreview.net/forum?id=BwUX3MoiAg",
+   "pdf": "https://openreview.net/pdf?id=BwUX3MoiAg"
+  },
+  {
+   "id": "jo5guvaXVn",
+   "workshop": "icbinb-bio",
+   "title": "Static Forgetting Does Not Imply Durable Unlearning in Protein Language Models",
+   "authors": [
+    "Robert Lehmann",
+    "Haoling Zhang",
+    "Jesper Tegnér"
+   ],
+   "affiliations": [
+    [
+     "King Abdullah University of Science and Technology"
+    ],
+    [
+     "King Abdullah University of Science and Technology"
+    ],
+    [
+     "King Abdullah University of Science and Technology"
+    ]
+   ],
+   "abstract": "Open-weight protein language models such as ESM-2 broaden access to biological discovery and engineering. \nYet if such a model has acquired a sequence-modelling capability that could be misused, its open release may create a biosecurity challenge by enabling the generation of potentially hazardous sequences. \nEarly interventions sought to prevent this outcome by excluding such sequences from training data, but subsequent red-teaming studies showed that this strategy is insufficient. \nThis motivates a complementary question at the model-parameter level: can the relevant capability be durably removed from a released checkpoint by machine unlearning?\nDurable removal should not merely lower a model's performance on the target capability but should raise the cost of re-acquiring it by fine-tuning.\nWe test whether current weight-space unlearning can achieve that in a protein masked language model. We define a compute-matched adaptation-cost multiplier, the ratio of the fine-tuning budget a safeguarded model requires to restore target-family performance to that needed by an identically trained but undefended control. \nUsing a novel metagenomic family from MGnify that is not part of the pretraining data, we evaluate two mechanistically distinct safeguards. A task-block objective produced a large apparent forgetting, raising target-family pseudo-perplexity over 6,000-fold at negligible benign cost. \nHowever, a compute-matched attacker restored the family at essentially the control budget, giving multipliers near one across fine-tuning methods and under both clean and homolog-augmented attacks. \nAn alternative subspace-removal method and a second, well-characterised target family yielded the same result. \nWeight-space analysis showed that the safeguarded weights moved less than in the compute-matched control and remained linearly mode-connected to the base model checkpoint, indicating a barrier-free path along which fine-tuning could return to the original optimum.\nThe capability could even be restored from homologous sequences alone, without any target-family sequences. \nOverall, we caution the community that a large static forgetting effect achieved using established machine-unlearning methods is not, on its own, evidence of durable removal.",
+   "keywords": [
+    "protein language models; machine unlearning; tamper-resistant unlearning; biological AI safety; adversarial fine-tuning; adaptation cost; static forgetting; open-weight models"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=jo5guvaXVn",
+   "pdf": "https://openreview.net/pdf?id=jo5guvaXVn"
+  },
+  {
+   "id": "jXij9TA9hh",
+   "workshop": "icbinb-bio",
+   "title": "Stronger Baselines for Text-Guided Protein Design",
+   "authors": [
+    "Yifan Deng",
+    "Xiao Luo",
+    "Anthony Gitter"
+   ],
+   "affiliations": [
+    [
+     "Department of Computer Science, University of Wisconsin - Madison"
+    ],
+    [
+     "University of Wisconsin - Madison"
+    ],
+    [
+     "Morgridge Institute for Research, Inc.",
+     "University of Wisconsin - Madison"
+    ]
+   ],
+   "abstract": "Conditional protein design aims to generate protein sequences that satisfy functional requirements. Text-based protein design specifies those functional constraints using natural language. Recent approaches usually train large generative models, including structure-conditioned sequence decoding and text-to-sequence genera tion for this problem. Despite the progress in this style of multi-modal modeling, evaluating candidate protein designs in this open-ended setting almost always relies on computational surrogates, making it difficult to assess what these benchmarks establish about protein-design capability. We illustrate how widespread evaluation metrics, like a sequence-function alignment score, do not distinguish conditional generation from much simpler strategies. A naïve retrieval baseline that returns the protein associated with the most similar training description outperforms large generative methods on Mol-Instruction and performs comparably on CAMEO, two datasets pairing protein function descriptions with sequences. Additional baselines that locally optimize the retrieved protein sequence with protein language model infilling or Markov chain Monte Carlo further improve sequence novelty while preserving predicted structural plausibility and text-protein alignment. These baselines establish the ease of satisfying existing computational criteria. Our results establish that progress in text-based protein design cannot be established with these existing computational surrogate metrics alone and that retrieval and local optimization controls can inform both methods and metrics development.",
+   "keywords": [
+    "text-guided protein design",
+    "retrieval",
+    "protein language models",
+    "evaluation benchmark"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=jXij9TA9hh",
+   "pdf": "https://openreview.net/pdf?id=jXij9TA9hh"
+  },
+  {
+   "id": "jf8B0JoAnC",
+   "workshop": "icbinb-bio",
+   "title": "The Anatomy Left Behind: Size Confounds in Neuron-Morphology Cell-Type Benchmarks",
+   "authors": [
+    "Yasser Binbisher",
+    "Michael S. Bienkowski"
+   ],
+   "affiliations": [
+    [
+     "University of Southern California"
+    ],
+    [
+     "University of Southern California"
+    ]
+   ],
+   "abstract": "Neuronal cell types are defined by fine anatomical structure: the axonal cartridges of a chandelier cell, the ascending axon of a Martinotti cell. Self-supervised encoders of morphology are evaluated on how well they recover these labels, yet the preprocessing common to the encoders we audit removes the axon and subsamples the remaining tree to a few hundred nodes before training, so none of them sees the structures the labels are defined by. We ask what these benchmarks measure. On the Allen Cell Types database one released encoder, used frozen, scores below four features describing only a neuron’s size and extent. Across six benchmarks spanning light and electron microscopy, most of each benchmark’s above-chance performance is recoverable from those four features after a reduction of the kind these encoders apply. The reasons differ by label: some labels are molecular or positional and never depended on shape; others are carried by branching structure that the reduction removes, and a pre-registered compartment ablation locates that structure in the axon on one corpus and, against prediction, in the dendrite on another. We recommend three inexpensive checks: report the size baseline, test which compartment carries the label, and evaluate preprocessed data against a model fitted to unreduced reconstructions.",
+   "keywords": [
+    "neuron morphology",
+    "cell-type benchmarks",
+    "size confound",
+    "preprocessing shortcut",
+    "benchmark misalignment",
+    "dataset artifacts",
+    "self-supervised encoders",
+    "failure modes",
+    "negative results",
+    "evaluation"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=jf8B0JoAnC",
+   "pdf": "https://openreview.net/pdf?id=jf8B0JoAnC"
+  },
+  {
+   "id": "o9txjnNrin",
+   "workshop": "icbinb-bio",
+   "title": "The Effect of Preprocessing Choices on Single-Cell Foundation Models",
+   "authors": [
+    "Joseph Rich",
+    "Lior Pachter"
+   ],
+   "affiliations": [
+    [
+     "University of Southern California"
+    ],
+    [
+     "California Institute of Technology"
+    ]
+   ],
+   "abstract": "Between the FASTQ read file generated by single-cell RNA-sequencing (scRNA-seq) experiments and the count matrix consumed by a foundation model is a series of preprocessing steps. These steps include count matrix denoising, count normalization, highly variable gene selection, value encoding, and neighbor-graph construction. While the parameters of each step are often chosen arbitrarily, they can have a large effect on the output of a model. Four popular scRNA-seq foundation models — scGPT, Geneformer, scFoundation, and scVI — were fine-tuned or trained with different combinations of these preprocessing steps. On average, changing any one step replaces 86% of a cell's nearest neighbors and leaves the cell's embedding at a cosine similarity of 0.85 to the default. When evaluated on cell-type prediction, changing any one step relabels up to 9% of held-out cells, and up to 20% of cells are sensitive to at least one preprocessing step. Stacking several changes into a complete alternative pipeline relabels no more cells than the largest single change. The relabeled cells are overrepresented in rare populations that a different step can erase entirely. In some datasets and models, changing normalization alone decreases accuracy by up to 13 percentage points. If the preprocessing recipe differs between fine-tuning and inference, accuracy can drop to levels of random chance. These results demonstrate the importance of preprocessing choices in scRNA-seq foundation models, and we provide recommendations for making such choices.",
+   "keywords": [
+    "genomics",
+    "machine learning",
+    "foundation models",
+    "single-cell RNA-sequencing"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=o9txjnNrin",
+   "pdf": null
+  },
+  {
+   "id": "6tm8b2KhUs",
+   "workshop": "icbinb-bio",
+   "title": "The Regularizer That Switched Off the Experiment: Why Our Protein-Interaction Null Was About the Encoder, Not the Prior",
+   "authors": [
+    "Vijayavallabh Jayamanikandan"
+   ],
+   "affiliations": [
+    [
+     "Indian Institute of Technology, Madras, Dhirubhai Ambani Institute Of Information and Communication Technology"
+    ]
+   ],
+   "abstract": "We investigate whether incorporating a protein--protein interaction graph improves prediction of human T-cell transcriptional responses to single-gene knockdown. We compare four models that differ only in their use of the graph and identify two distinct failure modes. First, a standard regularization penalty silently collapses learned edge gates to a mean of approximately $10^{-7}$ within the first training epoch, despite otherwise apparently normal training. Second, removing this penalty does not yield a detectable benefit over a graph-disabled baseline: the difference in SYSTEMA score is $-0.0009$ (95\\% confidence interval: $[-0.0072, +0.0054]$; five runs per model). An always-on graph variant likewise provides no benefit across seven additional Perturb-seq datasets. Further analyses qualify the interpretation of these negative results. A simpler graph encoder outperforms the graph-disabled baseline on the T-cell dataset and one additional dataset but underperforms on a third, suggesting that graph utility depends on the encoder and dataset. However, the T-cell improvement survives multiple-testing correction only after expanding the initial five runs to seven per model following a near-significant result, limiting the strength of this evidence. Moreover, the graph-disabled baseline retains graph-derived input features: removing these features reduces its score by $0.0036$, an effect that survives correction, whereas the gated graph has no detectable effect; the two effects are not significantly different. Finally, when a known graph-structured signal is introduced into the data, the gated model's advantage over the graph-disabled baseline fails multiple-testing correction at every tested signal magnitude, revealing limited sensitivity in the evaluation setup. These findings constrain the negative conclusion to the tested architecture and evaluation procedure rather than the interaction graph itself. We conclude with a checklist for ablation experiments addressing regularization-induced component collapse, graph-derived information retained in baselines, adaptive replication, and sensitivity to known signals.",
+   "keywords": [
+    "perturbation-response prediction",
+    "Perturb-seq",
+    "protein–protein interaction networks",
+    "graph neural networks",
+    "biological priors",
+    "regularization",
+    "negative results",
+    "ablation studies"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=6tm8b2KhUs",
+   "pdf": "https://openreview.net/pdf?id=6tm8b2KhUs"
+  },
+  {
+   "id": "wcm4Fo30P6",
+   "workshop": "icbinb-bio",
+   "title": "TopK Sparsity Costs Predictive Power and Overfits Its Own Selection Procedure at Low K",
+   "authors": [
+    "Bridget Liu",
+    "Daniel Konstantinovsky",
+    "Yang Wang",
+    "Brajesh Narayan",
+    "Richard A Friesner"
+   ],
+   "affiliations": [
+    [
+     "Columbia University"
+    ],
+    [
+     "Schrodinger, Inc."
+    ],
+    [
+     "Columbia University"
+    ],
+    [
+     "Columbia University"
+    ],
+    [
+     "Columbia University"
+    ]
+   ],
+   "abstract": "Sparse autoencoders (SAEs) are increasingly used to decompose biological foundation models into interpretable features. This carries an implicit assumption: since reconstruction fidelity can be pushed arbitrarily high, a sparse representation should be a safe stand-in for the dense representation it was trained on. We test this assumption in a concrete, practically motivated drug-discovery setting---filtering poor docking poses from a physics-informed protein-ligand docking pipeline's variational autoencoder latent space, across a sweep of sparsity levels---and find that it does not hold. Dense latents consistently match or outperform sparse autoencoder representations on pose-quality classification, even at sparsity levels where reconstruction is nearly perfect. Separately, pose filters built from the sparsest, and by the usual argument most interpretable, representations pass their own selection procedure but fail to generalize to held-out data, while less aggressively sparse representations hold up more often, though not on every training seed. Both point to a shared explanation: TopK's magnitude-based feature selection discards classifier-relevant information and leaves individual features with too few examples for reliable selection-set statistics. The practical caution for anyone deploying SAE-based filters in biological pipelines is direct: reconstruction fidelity and feature-level interpretability are not proxies for downstream predictive power or selection reliability, and both must be checked directly, on the probe and selection procedure actually in use, with the sparsity level itself treated as one of the choices being selected.",
+   "keywords": [
+    "sparse autoencoders",
+    "topk sparse autoencoders",
+    "mechanistic interpretability",
+    "protein-ligand binding",
+    "drug discovery",
+    "negative results",
+    "selection bias",
+    "docking pose filtering"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=wcm4Fo30P6",
+   "pdf": "https://openreview.net/pdf?id=wcm4Fo30P6"
+  },
+  {
+   "id": "P1nDFCQL6S",
+   "workshop": "icbinb-bio",
+   "title": "Toxicity Prediction Tools Do Not Generalize to Novel Chemistry",
+   "authors": [
+    "Martin Weiss",
+    "Circe Hsu",
+    "Antonio Henrique de Oliveira Fonseca"
+   ],
+   "affiliations": [
+    [
+     "Matterworks Inc."
+    ],
+    [
+     "Matterworks"
+    ],
+    []
+   ],
+   "abstract": "Computational toxicity prediction rests on an assumption that is rarely tested directly: that molecular structure carries enough information to anticipate whether a compound will have adverse effects in human patients. We benchmark toxicity prediction methods on a curated panel of $569$ approved drugs labeled by regulatory outcome, each below $0.70$ ECFP4 similarity to every compound in invitroDB, and evaluate $35$ models spanning classical QSAR, fine-tuned foundation encoders, and toxicity-targeted tools. No learned representation outperforms a plain fingerprint, suggesting the bottleneck is not the sophistication of the representation. Of the tools trained specifically for toxicity prediction, only one performs above chance, and none matches what approval year alone explains, a predictor containing no chemistry at all. No tool dedicated to drug-induced liver injury (DILI) reliably beats chance on our panel, and the external set where some succeed is one that approval year alone largely predicts. These results point to a limit of molecular structure as an input, and suggest that progress will depend on inputs that capture exposure and metabolism rather than better models over structure alone.",
+   "keywords": [
+    "toxicity prediction",
+    "generalization",
+    "distribution shift",
+    "data leakage",
+    "molecular representation learning",
+    "molecular fingerprints",
+    "drug-induced liver injury",
+    "benchmarking",
+    "drug discovery",
+    "negative results"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=P1nDFCQL6S",
+   "pdf": "https://openreview.net/pdf?id=P1nDFCQL6S"
+  },
+  {
+   "id": "COdwlpaizY",
+   "workshop": "icbinb-bio",
+   "title": "Transfer without target: hidden failure in cross-cohort perturbation prediction",
+   "authors": [
+    "Nandini Amit Gadhia",
+    "Pratyasha Pal",
+    "Michalis Smyrnakis",
+    "Daniel O'Connor"
+   ],
+   "affiliations": [
+    [
+     "University of Liverpool"
+    ],
+    [
+     "University of Oxford"
+    ],
+    [
+     "Hartree Centre"
+    ],
+    [
+     "University of Oxford"
+    ]
+   ],
+   "abstract": "Controlled human infection models (CHIMs) are valuable for evaluating vaccine\nresponses, but their restriction to adults leaves post-vaccination infection responses\nunobserved in important target populations such as infants. We study this as a small-\nsample, cross-cohort transfer problem in vaccine immunology: predicting an infant\npost-infection-challenge transcriptomic state that cannot ethically be measured,\nusing adult controlled-human-infection data and an infant vaccine-only cohort. On\na synthetic benchmark with known ground truth, standard approaches - including di-\nrect expression-space regression, class-imbalance oversamplers (SMOTE, LoRAS),\nand off-the-shelf domain adaptation tools (non-parametric optimal-transport (OT)\ntransport, CORAL), fail to recover the target state reliably. We investigate failure\nusing a synthetic dataset with a known truth value, which is unavailable in the real\nproblem setting. Reframing the problem in shift space resolves the first failure\nmode: it is the only tested approach that stays anchored in the correct cohort’s\nfeature space and retains directional perturbation signal. Following on from this,\nthe same synthetic ground truth exposes a second failure mode inside the shift-\nspace method itself: a standard ridge-regression step consistently under-recovers\ntrue perturbation magnitude, a failure mode invisible to the validation diagnostics\navailable on the real data. This reveals a distinction between learning the direction\nof a transferable perturbation and recovering its magnitude: a model can appear\nwell fitted under conventional error metrics while substantially attenuating the\nbiological response of interest. We partially mitigate this failure mode using partial\nleast squares regression.",
+   "keywords": [
+    "omics",
+    "optimal transport",
+    "synthetic data"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=COdwlpaizY",
+   "pdf": "https://openreview.net/pdf?id=COdwlpaizY"
+  },
+  {
+   "id": "R30Y1lxU8f",
+   "workshop": "icbinb-bio",
+   "title": "Treating the Symptom, Missing the Cause: Anatomy of a Scientific Reasoning Failure",
+   "authors": [
+    "Anna Gogleva",
+    "Martin Balla",
+    "Thomas Charman",
+    "Karl Gemayel"
+   ],
+   "affiliations": [
+    [],
+    [
+     "Relation Therapeutics"
+    ],
+    [
+     "Relation Therapeutics"
+    ],
+    [
+     "Relation Therapeutics"
+    ]
+   ],
+   "abstract": "Scientific agents can find interventions that work without understanding why\nthey do. We study this failure mode in controlled synthetic regulatory systems,\nwhere agents must experimentally identify a hidden fault and rescue the resulting\nphenotype. Across seven LLMs, every model restores the healthy phenotypes more\noften than it identifies the fault. Claude Opus 4.6 and Sonnet 4.6 rescue every\norganism while diagnosing only 55% and 35% of them. This failure is not simply\ndue to insufficient exploration or unavailable evidence. In most cases, the cause\nis experimentally identifiable, and agents encounter evidence that distinguishes\ncompeting causes in 91% of relevant sessions, and still frequently misdiagnose the\nsystem.\n\nTargeted probes reveal where experimental reasoning breaks down. Models reliably\ninterpret decisive evidence and revise hypotheses when the causal comparison is\nexplicit, and can locate that evidence within a full experimental record. However,\nthey struggle to predict the outcome of the experiment under each competing cause,\na necessary step in using the observed result to distinguish between them. Agents\ncan therefore gather the right evidence and still infer the wrong cause. As AI\nsystems take on a growing role in synthesising scientific evidence, these findings\nhighlight the need to evaluate how they use evidence to reach causal conclusions,\nalongside whether their interventions succeed.",
+   "keywords": [
+    "LLM agents",
+    "causal reasoning",
+    "experimental design",
+    "scientific discovery",
+    "failure modes",
+    "gene regulatory networks",
+    "agent evaluation"
+   ],
+   "venue": "ICBINB-BIO Spotlight",
+   "decision": "spotlight",
+   "url": "https://openreview.net/forum?id=R30Y1lxU8f",
+   "pdf": "https://openreview.net/pdf?id=R30Y1lxU8f"
+  },
+  {
+   "id": "MY0yyNQdY0",
+   "workshop": "icbinb-bio",
+   "title": "Understanding Antibody OOD Generalization: The Role of Mutational Coverage and Distance",
+   "authors": [
+    "Michael Ito",
+    "Chloe N. Brown",
+    "Danai Koutra",
+    "Peter Tessier",
+    "Jenna Wiens"
+   ],
+   "affiliations": [
+    [
+     "University of Michigan - Ann Arbor"
+    ],
+    [
+     "University of Michigan - Ann Arbor"
+    ],
+    [
+     "University of Michigan - Ann Arbor"
+    ],
+    [
+     "University of Michigan - Ann Arbor"
+    ],
+    [
+     "University of Michigan Ann Arbor"
+    ]
+   ],
+   "abstract": "Antibody engineering campaigns proceed by mutating a reference antibody and measuring properties (e.g., binding affinity) of the resulting variants. Predictive models are used to prioritize which variants to make and measure next, so at deployment they must often score mutations unlike those seen during training. Model selection, however, is still typically performed using in-distribution (ID) train/test splits. We show that such ID splits can lead to misleading conclusions, and inspired by real campaigns, we propose out-of-distribution (OOD) splits for model selection instead. We design OOD settings based on \\emph{mutational coverage}, which quantifies the extent to which mutations in the test set, i.e., perturbations from the reference antibody appearing in the test set, are also present in the training set and \\emph{mutational distance}, quantifying how far antibodies in the train set lie from antibodies in the test set. Across multilayer perceptrons (MLPs), protein language models (PLMs), and graph neural networks (GNNs), settings with low coverage OOD reduces performances and changes rankings. Simple MLPs are competitive with PLMs and GNNs at high coverage settings, while PLMs and GNNs are more robust in low coverage. In high distance OOD settings when test variants lie at high mutational distances from train variants, most models decrease in performance in comparison to low distance settings, where GNNs are the most robust. Our results identify low mutational coverage and high mutational distance as key OOD settings and clarify when different model inductive biases are most effective.",
+   "keywords": [
+    "out-of-distribution generalization",
+    "protein representation learning",
+    "antibody affinity prediction",
+    "antibody engineering"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=MY0yyNQdY0",
+   "pdf": "https://openreview.net/pdf?id=MY0yyNQdY0"
+  },
+  {
+   "id": "Ktc0m5L4wg",
+   "workshop": "icbinb-bio",
+   "title": "Using Interface Similarity to Better Understand and Improve Antibody-Antigen Complex Prediction",
+   "authors": [
+    "Lucy Vost",
+    "Nikhil Branson",
+    "Anthony Bradley"
+   ],
+   "affiliations": [
+    [
+     "DaltonTX"
+    ],
+    [],
+    [
+     "DaltonTx"
+    ]
+   ],
+   "abstract": "Computational prediction of antibody-antigen complexes is an important problem in therapeutic design. Co-folding methods have shown great promise at tackling it, with strong performance across multiple benchmarks. However, the success and failure modes of these models are not well understood. To understand their performance, we aim to quantify the inherent difficulty of benchmarks based on the interface similarity (IS score) between their test and train data. To further verify that this information overlap can be useful, we use it alongside a simple alignment docking method (IS-Adock). We find that for the high homology regime, this results in strong dockQ performance, and that therefore this information can and should be used by co-folding models. We next assess Boltz-2 and ESMFold2 on the same benchmarks, and we find that their performance has a relatively weak correlation to IS-score. Specifically, they perform poorly in multiple cases where a similar interface exists, and strongly when one does not. This is in contrast to protein-ligand co-folding, where a predictable performance drop-off is observed as similarity decreases. While a considerable effort has been made to evaluate the generalisability of co-folding methods in low-homology cases, less attention has been paid to the high-homology regime, where it is still important that the models work well. In order to make better use of this information, we train an SE(3)-equivariant encoder to pick out similar interfaces given just an epitope (EquiTope). We show that EquiTope is able to rapidly pick out highly similar pairs, which, combined with align docking, can be used to reliably create successful docks.",
+   "keywords": [
+    "antibody",
+    "antibody-antigen",
+    "cofolding",
+    "similarity-failure"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=Ktc0m5L4wg",
+   "pdf": "https://openreview.net/pdf?id=Ktc0m5L4wg"
+  },
+  {
+   "id": "yffC3cJKAO",
+   "workshop": "icbinb-bio",
+   "title": "What Does a Protein Surface Add? Ablations Cannot Tell You",
+   "authors": [
+    "Odysseus Kaloidas"
+   ],
+   "affiliations": [
+    [
+     "University of California, Berkeley"
+    ]
+   ],
+   "abstract": "Surface-conditioned protein inverse folding can appear to recover sequence information that its preprocessing has already supplied. We audit this failure in the released SurfDesign and SurfPro pipelines. Their surface chemistry channel is a deterministic function of native residue identity: 89.12% and 90.12% of its values move under fixed-coordinate permutation, against 0.00% for geometry. For the system with released weights, a fixed code-table derangement makes it write the counterfactual protein, raising agreement with that sequence by +38.90 pp over its own pre-intervention baseline — a targeted error pattern that generic distribution shift alone does not establish. Across paired retraining seeds, a semantics-free random 18-class partition gains far more than scrambling biochemical values over the same classes: the benefit follows target-identifying partition structure, not mainly biochemical meaning. At approximately matched ≈17% standalone decoding accuracy, target-derived channels add +12.49 pp to frozen ProteinMPNN and +11.07 pp to frozen ESM-IF1 while backbone-derived channels are ignored — holding unrefitted on an external RCSB 2023+ panel across three frozen families. Joint design-valid surface instruments remain below +1 pp, while a backbone-derived positive control clears it. Four of our own predeclared predictions were falsified and a fifth claim family was retracted; all five are retained. Removing a derived channel cannot say why it helped: it may supply target-derived information (Route A) or re-represent a valid backbone input (Route B). Seven complementary checks of source dependence, capacity and model reliance distinguish these questions without claiming a numerical causal decomposition of the ablation gap. The practical implication is a provenance burden: whenever a method computes an input from data involving the prediction target, an ordinary ablation cannot justify a representation claim until source interventions distinguish target-derived construction from design-valid computation.",
+   "keywords": [
+    "protein inverse folding",
+    "molecular surface representations",
+    "input provenance",
+    "causal identification",
+    "ablation analysis."
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=yffC3cJKAO",
+   "pdf": "https://openreview.net/pdf?id=yffC3cJKAO"
+  },
+  {
+   "id": "XWjv3Kdzka",
+   "workshop": "icbinb-bio",
+   "title": "When Genomic Masking Priors Fail to Transfer: Strong Variant Prediction, Weak Functional Generation",
+   "authors": [
+    "Susu Hu",
+    "Preetam Gattogi",
+    "Jens Lehmann",
+    "Sahar Vahdati",
+    "Stefanie Speidel",
+    "Julien Vibert"
+   ],
+   "affiliations": [
+    [
+     "National Center for Tumor Diseases, Dresden"
+    ],
+    [
+     "Technische Universität Dresden"
+    ],
+    [
+     "Amazon"
+    ],
+    [
+     "Universität Hannover"
+    ],
+    [
+     "National Center for Tumor Diseases, Dresden"
+    ],
+    [
+     "Gustave Roussy"
+    ]
+   ],
+   "abstract": "Bidirectional discrete diffusion model appears naturally suited\nto genomic modeling because it can reconstruct missing sequence from both\nflanks. We developed **GenDA** (**Gen**omic\n**D**ensity-optimized **A**bsorbing Diffusion) under the additional\nhypothesis that entropy-guided span placement would concentrate reconstruction\npressure on compositionally complex regions, improving both downstream\nvariant-effect prediction and functional sequence generation. Our results only\npartially support this premise. After supervised fine-tuning, the\n202M-parameter GenDA model reaches a pooled ClinVar SNV AUROC of\n0.774, exceeding a similarly scaled autoregressive model by 0.103.\nHowever, a matched random-span variant reaches 0.777, providing no evidence\nthat entropy guidance causes the ClinVar improvement. More unexpectedly, GenDA\nfails a zero-shot functional inpainting stress test: across promoters,\nenhancers, exon boundaries, and intron boundaries, it does not consistently\noutperform a control that shuffles the native gap while exactly preserving\n3-mer composition. Failure is already present for 50--500-bp gaps, although\nenhancer degradation worsens at longer gaps. Diagnostics identify several\nboundary conditions: entropy measures local sequence complexity rather than\nfunctional importance; 1-mer tokenization limits physical context; training\nspans are capped at 300 bp; and high absolute AlphaGenome fidelity can coexist\nwith negative control-normalized restoration. These results show that strong\nfine-tuned variant prediction, a plausible corruption prior, and functional\ngeneration are distinct claims that require separate validation.",
+   "keywords": [
+    "DNA",
+    "Large Language Models",
+    "Diffusion Language Models",
+    "genomics"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=XWjv3Kdzka",
+   "pdf": "https://openreview.net/pdf?id=XWjv3Kdzka"
+  },
+  {
+   "id": "FqezsO78Un",
+   "workshop": "icbinb-bio",
+   "title": "When perturbation queries fail: static gene and protein embeddings outperform simulated scFM perturbation responses",
+   "authors": [
+    "Nicolas Yanovsky",
+    "Ariel Chernomoretz"
+   ],
+   "affiliations": [
+    [
+     "Universidad de Buenos Aires"
+    ],
+    [
+     "Universidad de Buenos Aires",
+     "Fundacion Instituto Leloir",
+     "National Scientific and Technical Research Council - Argentina (CONICET)- Instituto de Estudios Críticos e Históricos (IECH)"
+    ]
+   ],
+   "abstract": "Single-cell foundation models (scFMs) are increasingly used to predict\ntranscriptional responses to genetic perturbations, and recent work has shown\nthat regulatory structure can be extracted from a pretrained scFM by querying how\nits output changes when one gene's expression is computationally altered. We ask\nwhether the features such queries produce carry information about the response\nactually measured when that gene is knocked down.\n\nOn two genome-scale CRISPRi Perturb-seq screens, in HepG2 and Jurkat cells, we\nextract zero-out, virtual-value and gradient-trajectory features from three\nreleased scFMs (scGPT, scPRINT and TranscriptFormer-sapiens), and compare them\nagainst each model's static gene embedding table and against baselines that use\nno foundation model at all: ESM2 protein embeddings, control-cell\nco-expression, gene-level expression statistics, and dimension-matched random\nembeddings. Every representation passes through the same small translator, which\npredicts only the perturbation-specific residual left once the response shared\nacross knockdowns is removed, and is scored on whole held-out groups of\nperturbations with similar measured responses.\n\nIn both cell lines the static gene tables and the protein embeddings\nsubstantially outperform the query-derived features, which sit near\nco-expression, and fine-tuning scGPT on the perturbation data itself does not change this.\nReading the same queries from the hidden states of two of the three models,\nrather than from their output heads, shows that the perturbed\ngene's identity is decodable at every depth, and the hidden-state features beat\ntheir output-head counterparts, though they still fall short of a static gene table.\n\nUnder our evaluation, much more of the perturbation-relevant signal accessible to the decoder comes from static gene representations than from the tested simulated responses,\nsuggesting that strong performance on regulatory-edge benchmarks does not, by itself, \nestablish that the same query representation predicts the consequences of a perturbation.",
+   "keywords": [
+    "single-cell foundation models",
+    "in-silico perturbation",
+    "perturbation response prediction",
+    "gene embeddings",
+    "negative result"
+   ],
+   "venue": "ICBINB-BIO Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=FqezsO78Un",
+   "pdf": "https://openreview.net/pdf?id=FqezsO78Un"
+  }
+ ]
+}

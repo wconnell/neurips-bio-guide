@@ -1,0 +1,458 @@
+{
+ "workshop": "rcmlr",
+ "venue_id": "NeurIPS.cc/2026/Workshop/RCMLR",
+ "collected_at": "2026-12-06T23:44:57+00:00",
+ "papers": [
+  {
+   "id": "AQu6vzPJhc",
+   "workshop": "rcmlr",
+   "title": "Data Leakage in PPG-based Non-invasive Blood Glucose Prediction",
+   "authors": [
+    "Junyi Shen",
+    "hongmei liu",
+    "Veronica Liesaputra",
+    "Yuan Zhang",
+    "Zhiyi Huang"
+   ],
+   "affiliations": [
+    [
+     "University of Otago"
+    ],
+    [
+     "University of Otago"
+    ],
+    [
+     "University of Otago"
+    ],
+    [
+     "Southwest University"
+    ],
+    [
+     "University of Otago"
+    ]
+   ],
+   "abstract": "Non-invasive blood glucose level (BGL) estimation from photoplethysmography (PPG) has attracted increasing interest, with numerous machine learning and deep learning methods reporting promising performance. However, inconsistent data-splitting strategies may introduce sample dependence and data leakage, leading to overly optimistic estimates of model generalization. This study systematically evaluates the impact of evaluation protocols on PPG-based BGL estimation using three datasets and three representative models, including TinyML, CBHFF, and CatBoost. We compare random train--test splitting (RTTS), subject-wise RTTS (STTS), participant-aware splitting (PAS), leave-some-participants-out (LSPO), and out-of-distribution (OOD) evaluation. Results show that RTTS generally produces the strongest performance, while performance substantially decreases under subject-separated and cross-dataset evaluation. Notably, PAS did not consistently outperform LSPO, indicating that prior exposure to the same participant did not reliably improve prediction performance. Cross-dataset OOD evaluation showed a further decline in generalization, with most settings producing near-zero or negative $R^2$ values. In contrast, Clarke Error Grid results remained consistently high, with 97--100\\% of predictions falling within Zones A+B even when regression performance was poor. Overall, leakage inflates $R^2$, but this high Clarke Error Grid score appears with or without leakage and does not by itself show that the model tracks glucose well.",
+   "keywords": [
+    "Photoplethysmography",
+    "non-invasive blood glucose",
+    "data leakage",
+    "machine learning",
+    "deep learning"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=AQu6vzPJhc",
+   "pdf": "https://openreview.net/pdf?id=AQu6vzPJhc"
+  },
+  {
+   "id": "aK0K6JYoTp",
+   "workshop": "rcmlr",
+   "title": "Deployment-Centered Evaluation: A Case Study on User Feedback with EHR-Integrated Language Models",
+   "authors": [
+    "Alyssa Unell",
+    "Miguel Angel Fuentes Hernandez",
+    "Brenna Li",
+    "Bridget Lin",
+    "Meena Jagadeesan",
+    "Sanmi Koyejo",
+    "Nigam Shah"
+   ],
+   "affiliations": [
+    [
+     "Stanford University"
+    ],
+    [
+     "Sprinter Health"
+    ],
+    [
+     "Stanford University"
+    ],
+    [
+     "Stanford University"
+    ],
+    [
+     "University of Pennsylvania"
+    ],
+    [
+     "Virtue AI"
+    ],
+    [
+     "Stanford University"
+    ]
+   ],
+   "abstract": "Large language models (LLMs) are increasingly integrated into clinical care, making it essential to both evaluate and improve the utility of these systems. However, static benchmarks fall short: these evaluations tend to measure correctness rather than user acceptance, aggregate performance across queries, and require densely annotated datasets. In this work, we conduct a deployment-centered evaluation of a deployed EHR-integrated LLM system in an academic medical center, performing a query-level analysis of user feedback that is dynamically collected by the system. First, we find that whether users reject or accept the system output varies with deployment-specific context (e.g., provider types, departments, model type). Then, we operationalize this observation by evaluating operating points for potential intervention. Using deployment-specific context together with query content as features, we train a pre-response model to predict whether a specific user will reject a specific query among interactions receiving explicit binary feedback. We conduct a prospective analysis of our model over 4.5 months of user feedback. These findings serve as an empirical case study of how user feedback varies with deployment-specific context and how this insight can be operationalized to design query-level interventions.",
+   "keywords": [
+    "Clinical Case Study",
+    "Deployment",
+    "Evaluation",
+    "EHR"
+   ],
+   "venue": "RCMLR 2026 Oral",
+   "decision": "oral",
+   "url": "https://openreview.net/forum?id=aK0K6JYoTp",
+   "pdf": "https://openreview.net/pdf?id=aK0K6JYoTp"
+  },
+  {
+   "id": "UwkgCTeNPW",
+   "workshop": "rcmlr",
+   "title": "DynSHAP: Towards Explainable Dynamic Survival Analysis",
+   "authors": [
+    "Nastasya Anokhina",
+    "Jonas Jürß",
+    "Pietro Lio"
+   ],
+   "affiliations": [
+    [
+     "University of Cambridge"
+    ],
+    [
+     "University of Cambridge"
+    ],
+    [
+     "University of Cambridge"
+    ]
+   ],
+   "abstract": "Deep learning models for dynamic survival analysis (DSA) achieve strong predictive performance by incorporating longitudinal patient data, but their black box nature limits clinical trust and adoption. Existing explainability methods cannot handle longitudinal, irregular inputs and functional survival outputs simultaneously, which limits their usability in DSA. We propose DynSHAP, a SHAP framework suited specifically for dynamic survival analysis. It extends common marginal SHAP estimators to this setting by treating time--feature pairs as players in the Shapley game. We further introduce Temporal DynSHAP, which learns linear dependencies in features over time and uses conditional sampling to address them in explanations. When applied to synthetic data with known ground-truth attributions, Temporal DynSHAP recovers temporally dependent features more accurately than marginal estimators for a given state-of-the-art model. Applied to two real-world clinical datasets and two DSA architectures, DynSHAP produces attributions faithful to model learning, allowing medical experts to see which patient information drove the prediction and when.",
+   "keywords": [
+    "SHAP",
+    "Explainable AI (XAI)",
+    "Dynamic survival analysis",
+    "Conditional SHAP",
+    "Temporal feature dependence"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=UwkgCTeNPW",
+   "pdf": "https://openreview.net/pdf?id=UwkgCTeNPW"
+  },
+  {
+   "id": "8txba7VTXX",
+   "workshop": "rcmlr",
+   "title": "Engaging Clinical Organisations in Language Model Method Development: Stakeholder Groups, Communication Practices, and Implications for Project Design",
+   "authors": [
+    "Chris Humphries"
+   ],
+   "affiliations": [
+    [
+     "University of Edinburgh, University of Edinburgh"
+    ]
+   ],
+   "abstract": "Hospitals assign a small set of administrative diagnostic codes to each emergency visit, and those codes, rather than a clinician’s notes, form the datasets used for planning and research. We used a locally deployed large language model to read clinical notes and label each visit for alcohol, drug and self-harm involvement, recovering cases administrative codes missed and providing novel sub-domain characterisation of attendances. The purpose was to improve data quality and enlarge the feature space, allowing modelling, operational intelligence and pathway design to draw on variables coded data do not provide. Expansion to partner emergency care organisations was then identified as a critical step for the provision of actionable clinical information, and the obstacles to it were not primarily technical. Prospective partners raised reputational exposure, discomfort releasing confidential records for method development regardless of the recipient data environment, and uncertainty about whether the resulting measures would serve them or be used against them. This paper reports the researcher-perceived stakeholder groups that emerged in the United Kingdom’s National Health Service (NHS), a publicly funded system, none fully anticipated at the outset, and the reframing each required before engagement could proceed. The unifying underlying difficulty is that health organisations have historically been measured almost exclusively as an instrument of accountability; any new measurement risks being viewed through that lens. Communication must establish which of two domains outputs belong to: measurement for accountability, and measurement to serve the organisation’s own priorities. This paper proposes seven project design safeguards and five communication practices, reports two failures, separates what is specific to generative extraction from what is generic, and states what would count as evidence.",
+   "keywords": [
+    "large language models",
+    "clinical natural language processing",
+    "science communication",
+    "stakeholder engagement",
+    "responsible adoption",
+    "uncertainty communication",
+    "health data governance",
+    "performance measurement",
+    "urgent and emergency care"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=8txba7VTXX",
+   "pdf": "https://openreview.net/pdf?id=8txba7VTXX"
+  },
+  {
+   "id": "nU56Q18Mvs",
+   "workshop": "rcmlr",
+   "title": "From Confidence Scores to Decision Consequences: A Decision-Theoretic Approach to Communicating Uncertainty for Atrial-Fibrillation Detection",
+   "authors": [
+    "Ciaran Bench"
+   ],
+   "affiliations": [
+    [
+     "National Physical Laboratory"
+    ]
+   ],
+   "abstract": "While deep learning models have significant potential to improve treatment outcomes, the risk of poor performance on previously unseen data hinders their deployment in practical settings. Uncertainty quantification (UQ) in deep learning may provide an indication of the trustworthiness of model predictions. However, the practical utility of uncertainties for detecting outputs that may negatively impact clinical workflows is often unclear given common UQ evaluation frameworks do not convey the consequences of acting on a model prediction. We investigate decision-theoretic uncertainty as a mechanism for communicating the consequences of using a model's atrial fibrillation classification prediction. Rather than treating confidence scores as an indicator of accuracy, we express Venn-Abers recalibrated confidence scores as expected costs under a toy decision-cost model inspired by screening pathways for wearable devices. We then evaluate when this decision-theoretic representation supports prediction filtering, how its utility changes with asymmetric error costs, and whether its relationship with realised decision-cost remains reliable under synthetic noise-induced domain shift. Cost-aware filtering generally achieved lower realised decision cost at higher retain fractions when the costs of false-positive and false-negative decisions were highly asymmetric; however, its benefit varies with shift severity. This work supports a distinction between communicating predictive doubt from decision consequences.",
+   "keywords": [
+    "uncertainty quantification",
+    "decision theory"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=nU56Q18Mvs",
+   "pdf": "https://openreview.net/pdf?id=nU56Q18Mvs"
+  },
+  {
+   "id": "UTnZCuivNp",
+   "workshop": "rcmlr",
+   "title": "Guardrail erosion in domain fine-tuned large language models: A paired audit of knowledge-centric abstention in biomedical LLMs",
+   "authors": [
+    "Stephen Peng",
+    "Vineet Jagadeesan Nair",
+    "Noah Broestl",
+    "Steven Mills",
+    "Anne Friederike Kleppe",
+    "Adi Zolotov"
+   ],
+   "affiliations": [
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "University of Cambridge"
+    ],
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ],
+    [
+     "Boston Consulting Group"
+    ]
+   ],
+   "abstract": "The number of domain fine-tuned models, particularly in the biomedical domain, is rapidly expanding. Fine-tuning promises highly performant models at a fraction of the cost of training a base model, but can also produce unintended behavioral changes. Multiple studies have shown that safety guardrails can erode with fine-tuning, yet large-scale studies across model architectures, data mixtures, and fine-tuning methodologies remain limited. Where prior work in this space has studied value-centric refusal, this work focuses on knowledge-centric abstention. We audit 25 biomedical domain fine-tuned large language models against 11 paired base checkpoints on MedAbstain and ClinDet-Bench to evaluate the impact of fine-tuning on knowledge-centric abstention. We find that fine-tuning can erode these guardrails, but that the magnitude and direction of change are heterogeneous. These results motivate fine-tuning methods that improve domain capability while preserving appropriate caution.",
+   "keywords": [
+    "fine-tuning",
+    "domain adaptation",
+    "biomedical large language models",
+    "abstention",
+    "model auditing",
+    "safety evaluation"
+   ],
+   "venue": "RCMLR 2026 Oral",
+   "decision": "oral",
+   "url": "https://openreview.net/forum?id=UTnZCuivNp",
+   "pdf": "https://openreview.net/pdf?id=UTnZCuivNp"
+  },
+  {
+   "id": "uKpT7r2vg0",
+   "workshop": "rcmlr",
+   "title": "Is Self-Pretraining Really Useful for Diagnosis in Medical Time Series?",
+   "authors": [
+    "Omar Coser",
+    "Antonio Orvieto",
+    "Paolo Soda",
+    "Loredana Zollo"
+   ],
+   "affiliations": [
+    [
+     "Campus Bio-Medico University of Rome"
+    ],
+    [
+     "ELLIS Institute Tübingen, Max Planck Institute for Intelligent Systems, Tübingen AI Center, Tübingen, Germany"
+    ],
+    [
+     "Campus Bio-Medico University of Rome"
+    ],
+    [
+     "Campus Bio-Medico University of Rome"
+    ]
+   ],
+   "abstract": "Headline accuracy numbers are the currency in which machine learning capability is communicated to clinicians, reviewers and regulators, yet they are quietly conditional on training choices that are rarely reported. We study one such choice: whether a transformer is trained from scratch or initialised by Self-PreTraining (SPT), i.e.\\ masked reconstruction on the target dataset itself, with no external corpus. Across three clinical time-series tasks locomotion classification (CAMARGO), wearable stress detection (Non-EEG) and Parkinson's disease detection from gait (Gait PD) and four masking objectives (point, block, column, mixed), we compare identical architectures at depths of one to three layers. SPT never degrades performance and improves accuracy by up to 9.9 percentage points, with a mean multivariate gain of 2.1-4.7 points depending on masking strategy and depth; gains widen as models get deeper. Two consequences follow. First, SPT is a cheap, data-local and architecture-agnostic way to make transformers usable in the small-cohort regime typical of clinical work. Second, and less comfortably, an accuracy difference of this magnitude is larger than the margins by which competing medical models are routinely declared superior which means a substantial part of what is communicated as model capability is attributable to initialisation, an implementation detail that most papers, press releases and clinician-facing summaries omit entirely. We argue that initialisation belongs in the reporting minimum for biomedical ML, and give a concrete disclosure template.",
+   "keywords": [
+    "Self-PreTraining",
+    "SSL",
+    "Transformer",
+    "Medical Time Series"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=uKpT7r2vg0",
+   "pdf": "https://openreview.net/pdf?id=uKpT7r2vg0"
+  },
+  {
+   "id": "IJrhN0jfS4",
+   "workshop": "rcmlr",
+   "title": "Median alert lead time tracks how long patients were observed, and runs opposite to specificity",
+   "authors": [
+    "Kyung Hyun Lee",
+    "Donghwee Yoon",
+    "Sunguk Jang",
+    "Sungsoo Hong",
+    "Sungjun Hong",
+    "Jeonghyeop lim",
+    "Sangwon Byun",
+    "Seung Min Baik"
+   ],
+   "affiliations": [
+    [
+     "Sung Kyun Kwan University"
+    ],
+    [
+     "Handong Global University"
+    ],
+    [
+     "Korea Advanced Institute of Science & Technology"
+    ],
+    [
+     "Sung Kyun Kwan University"
+    ],
+    [
+     "Independent"
+    ],
+    [
+     "Sung Kyun Kwan University"
+    ],
+    [
+     "Incheon National University"
+    ],
+    [
+     "Ewha Women's University"
+    ]
+   ],
+   "abstract": "Continuously monitored clinical prediction models are often summarized by a median alert lead time: how many minutes before an event the first alert fires. Because a first alert can only fall inside the window a patient was observed before the event, this number depends on the cohort’s observation windows as well as on the model. Across three perioperative cohorts and five model families, with alert thresholds set for 80% sensitivity on one development split and carried over unchanged, median lead rose by 26 to 54 minutes from the patients observed for the shortest time before the event to those observed longest, in all fifteen model-by-cohort combinations. Longer leads also came with worse operating points: median lead ran opposite to specificity, the share of patients without an event who were never alerted (Spearman −0.803), and the longest median lead, 24 minutes, came with a specificity of 0.406. Two natural repairs, discounting alerts already active when monitoring starts and ignoring the first minutes of monitoring, leave the dependence in place. The TRIPOD+AI reporting guideline asks for neither the window distribution nor the operating point beside the lead, and none of seven published lead-time reports we examined reports the window distribution beside the lead or stratifies the lead by it. We propose four disclosures that would make a reported lead time interpretable.",
+   "keywords": [
+    "alert lead time",
+    "clinical early warning",
+    "evaluation and reporting",
+    "TRIPOD+AI",
+    "observation window",
+    "intraoperative hypotension",
+    "specificity",
+    "continuous monitoring"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=IJrhN0jfS4",
+   "pdf": "https://openreview.net/pdf?id=IJrhN0jfS4"
+  },
+  {
+   "id": "eFSGvycd65",
+   "workshop": "rcmlr",
+   "title": "Perturb-LM: Strong Baselines Change the Interpretation of Biomedical Language-to-Morphology Retrieval",
+   "authors": [
+    "Makenna A. Rodriguez",
+    "Adam Diaz"
+   ],
+   "affiliations": [
+    [
+     "National Institutes of Health"
+    ],
+    [
+     "Howard University"
+    ]
+   ],
+   "abstract": "Biomedical language models could make high-content cellular profiles searchable through biological descriptions, but retrieval gains are difficult to interpret without strong lexical controls and explicit query coverage. We developed Perturb-LM, a leakage-aware benchmark using 4,524 quality-controlled JUMP CPJUMP1 profiles with 904 morphology features; 4,190 labeled profiles entered retrieval. The historical query condition permits gene-aware metadata but excludes direct treatment and sample identifiers, target sequences, chemical identifiers, acquisition labels, and provenance fields. In strict held-out-plate evaluation, only 180 of 1,079 queries retained a positive candidate (16.7% coverage). Identifier-stripped TF-IDF achieved mean average precision (mAP) 0.1574, versus 0.0092 for unaligned BiomedBERT and 0.0332 for train-only ridge-projected BiomedBERT; the paired projected-minus-TF-IDF difference was −0.1243 (95% CI, −0.1519 to −0.0946). MedCPT, BioLORD-2023, and CellCLIP comparisons did not reverse this ranking. At unchanged coverage, removing the gene field reduced TF-IDF mAP to 0.0475. Gene-masked M1 and category-only M2 produce identical queries in this implementation, which contains no independent biological prose. This ablation measures sensitivity to permitted gene information, not understanding of biological descriptions; masked neural models were not evaluated. Strong baselines and a controlled information boundary thus change the warranted claim: the results establish neither biological language understanding nor independent-batch generalization.",
+   "keywords": [
+    "biomedical language models",
+    "Cell Painting",
+    "morphology retrieval",
+    "leakage-aware evaluation",
+    "strong baselines",
+    "reproducibility",
+    "cross-modal retrieval",
+    "gene-information ablation"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=eFSGvycd65",
+   "pdf": "https://openreview.net/pdf?id=eFSGvycd65"
+  },
+  {
+   "id": "k7zEEtF1V8",
+   "workshop": "rcmlr",
+   "title": "Right Number, Wrong Conclusion: Seven Failures in Clinical ML Evaluation",
+   "authors": [
+    "Saanvi Skanda Subramanian"
+   ],
+   "affiliations": [
+    [
+     "California Institute of Technology"
+    ]
+   ],
+   "abstract": "Biomedical machine-learning results may support conclusions of larger scope than the \nanalyses justify even when the reported numbers are correct. We examine this problem through a \nself-audit of one EEG-guided lesion-localization project. We reconstruct seven claims that our \nanalyses initially overstated and identify the check that exposed each problem. The failures \ninvolved an inappropriate evaluation baseline, a missing random-initialized control, an invalid \nablation, unmatched perturbations, perturbation confounds, a seed-sensitive threshold, and an \nincorrectly described cohort.\nThe corrections changed both numerical results and scientific interpretation. A spatially blind \npredictor reached $1.24$--$1.37\\times$ density-matched chance from class-frequency structure \nalone, changing a $2.00\\times$-chance localization result to $1.62\\times$ the relevant blind \nfloor. An ablation that appeared to show that coordinates were unimportant still exposed sensor \nidentity through the readout. After removing that route, coordinate corruption reduced \nperformance from $1.53\\times$ to $1.22\\times$. Confound-controlled probes also showed that \nsensor identity had a much larger effect than temporal order, with costs of $1.338\\pm0.054$ and \n$0.163\\pm0.071$. A $90\\%$-accurate spatial prior that appeared beneficial with three seeds was \nindistinguishable from no prior with eight unique seeds ($p=0.547$). Finally, a result described \nas covering 262 cases across four releases had been computed on 25 cases from one site. \nReanalysis of all 136 scoreable cases preserved the qualitative conclusion within every release.\nSix of the seven problems had a cheap diagnostic: one additional run, control, configuration, \ncount, or explicit check, except for the seed-sensitive threshold. These cases show that we must\nuse stronger evaluations to determine whether the evidence supports the specific scientific \nclaim instead of relying solely on the accuracy of a computed metric.",
+   "keywords": [
+    "clinical machine learning",
+    "biomedical AI",
+    "model evaluation",
+    "ablation validity",
+    "perturbation confounds",
+    "evaluation baselines",
+    "reproducibility",
+    "cohort shift",
+    "EEG localization",
+    "medical imaging"
+   ],
+   "venue": "RCMLR 2026 Oral",
+   "decision": "oral",
+   "url": "https://openreview.net/forum?id=k7zEEtF1V8",
+   "pdf": "https://openreview.net/pdf?id=k7zEEtF1V8"
+  },
+  {
+   "id": "rZfK1C8pw7",
+   "workshop": "rcmlr",
+   "title": "Silent Failure: How Standard Metrics Overstate Capability in Deep Learning MRI Reconstruction",
+   "authors": [
+    "Sathvik Loke",
+    "Ethan Johnson",
+    "Jathin Koushal Bande",
+    "Neeraj Sai Venkat Movva"
+   ],
+   "affiliations": [
+    [
+     "Illinois Math and Science Academy"
+    ],
+    [
+     "Springfield Public Schools"
+    ],
+    [],
+    [
+     "Illinois Math and Science Academy"
+    ]
+   ],
+   "abstract": "Accelerated MRI reconstruction models are evaluated, and increasingly argued into clinical use, on three numbers: SSIM, PSNR and NMSE. A clinician or regulator reading a high SSIM reasonably concludes the reconstruction is faithful. We show that this conclusion does not follow, and that the gap is large enough to matter for deployment decisions. Evaluating a frozen pretrained VarNet on fastMRI with a suite that adds spectral fidelity, edge preservation, feature suppression and perceptual disagreement, we find that between 4x and 16x acceleration SSIM falls 17.5% while the reconstruction's high-frequency content, the fine detail in which small lesions live, falls 66.1%. The headline metric understates the loss by nearly a factor of four. Two results complicate the usual distribution-shift narrative: the deficit is largely present in distribution, the model discarding 40% of high-frequency content at the operating point it was trained for; and a within-dataset control shows that an out-of-distribution model apparently beating its in-distribution baseline on SSIM is an artifact of comparing SSIM across datasets rather than a property of the model. We also report a failure in our own study, because it demonstrates the reporting problem directly. Two experimental conditions silently evaluated identical data and produced a plausible, publishable table; separately, slice-level statistics made a threshold claim look supported when the effective sample size was six volumes rather than two hundred slices. Neither error is visible in a results table. We set out the reporting practices that surface such errors (volume-level uncertainty, within-dataset controls, and disclosure of the full metric suite rather than the favourable subset), and release code that regenerates every number here from the underlying records.",
+   "keywords": [
+    "MRI reconstruction",
+    "evaluation metrics",
+    "reporting standards",
+    "benchmark validity",
+    "uncertainty quantification",
+    "distribution shift",
+    "medical imaging",
+    "clinical deployment"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=rZfK1C8pw7",
+   "pdf": "https://openreview.net/pdf?id=rZfK1C8pw7"
+  },
+  {
+   "id": "UOcRYbGV05",
+   "workshop": "rcmlr",
+   "title": "When Evidence Changes, Does the Literature Change? A Full-Text Audit of External-Validation Evidence for the Epic Sepsis Model",
+   "authors": [
+    "Aayush Pal",
+    "Michael Tolkunov",
+    "Tarun Achar",
+    "Soham Padalkar"
+   ],
+   "affiliations": [
+    [
+     "University of North Texas"
+    ],
+    [
+     "University of North Texas"
+    ],
+    [
+     "University of North Texas"
+    ],
+    [
+     "University of North Texas"
+    ]
+   ],
+   "abstract": "External validation can materially change what readers should believe about a biomedical machine-learning system, but that update matters only if later scientific communication carries the evidence forward. We study this problem through a longitudinal case audit of the Epic Sepsis Model (ESM) after a 2021 independent external validation. An initial metadata-based audit identified 10 post-validation publications, all of which cited the validation. We therefore rebuilt the downstream denominator using Europe PMC and PMC full text. The search returned 210 unique post-validation candidates; 167 had retrievable open full text and 155 passed an exact model-name screen. After removing 46 reference-list-only hits, five table/figure-only hits, and one ESM-v2-only record, the primary corpus contained 103 v1-era or version-unclear prose mentions. Only 8/103 (7.8%) were visible to the exact title/abstract search used for the narrow audit; 95/103 (92.2%) required full text. Among 96 primary papers with resolvable reference lists, 75 directly cited Wong et al. 2021 (78.1%, Wilson 95% CI 68.9–85.2), rather than 100% in the initial selected subset. The central finding is methodological: estimates of evidence propagation in biomedical ML can change substantially with denominator construction. We release a deterministic, cache-backed workflow and argue that communication audits should be full-text, temporally ordered, and explicit about model version and the difference between citation and substantive engagement.",
+   "keywords": [
+    "biomedical machine learning",
+    "external validation",
+    "scientific communication",
+    "evidence propagation",
+    "literature audit",
+    "sepsis prediction",
+    "Epic Sepsis Model",
+    "reproducibility"
+   ],
+   "venue": "RCMLR 2026 Poster",
+   "decision": "poster",
+   "url": "https://openreview.net/forum?id=UOcRYbGV05",
+   "pdf": "https://openreview.net/pdf?id=UOcRYbGV05"
+  }
+ ]
+}

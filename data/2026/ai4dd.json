@@ -1,0 +1,34 @@
+{
+ "workshop": "ai4dd",
+ "venue_id": "NeurIPS.cc/2026/Workshop/AI4DD",
+ "collected_at": "2026-12-06T23:44:52+00:00",
+ "papers": [
+  {
+   "id": "Es4oURo87q",
+   "workshop": "ai4dd",
+   "title": "Synthesizing State-of-the-Art Structure Predictions from Soup of Co-folding Models",
+   "authors": [
+    "Hyosoon Jang",
+    "Taewon Kim",
+    "Sungsoo Ahn"
+   ],
+   "affiliations": [
+    [
+     "KAIST"
+    ],
+    [
+     "Korea Advanced Institute of Science & Technology"
+    ],
+    [
+     "Korea Advanced Institute of Science & Technology"
+    ]
+   ],
+   "abstract": "Co-folding models such as AlphaFold3, Protenix, ESMFold2, and OpenDDE have advanced rapidly, yet no single model consistently performs best across all biomolecular complexes. In this paper, we show that their pair representations encode complementary information that can be transferred across models to improve structure prediction. We introduce SoupFold, which combines pair representations from multiple co-folding models in a common representation space and generates structures from the combined representation. Importantly, SoupFold does not retrain the co-folding models and learns only simple mappings to transfer representations across models. We evaluate SoupFold on antibody-antigen, protein-protein, protein-ligand, molecular glue, GPCR, and oligomeric complex prediction using AlphaFold3, Protenix, ESMFold2, and OpenDDE. By combining representations across models, SoupFold improves over individual co-folding models across the considered benchmarks.",
+   "keywords": [],
+   "venue": "NeurIPS2026-AI4DD",
+   "decision": "accepted",
+   "url": "https://openreview.net/forum?id=Es4oURo87q",
+   "pdf": "https://openreview.net/pdf?id=Es4oURo87q"
+  }
+ ]
+}
