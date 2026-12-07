@@ -606,9 +606,11 @@ const DATA = /*__DATA__*/null;
   $("title").textContent = `${config.conference} Life-Science Workshops`;
   $("meta-inline").textContent = `${config.location}, ${config.year}`;
   const me = config.me || {};
-  const primaryContact = (me.contact || [])[0];
+  const contacts = me.contact || [];
+  const primaryContact = contacts[0];
+  const secondaryContact = contacts[1];
   $("author-credit").innerHTML = primaryContact
-    ? `<a class="author-link" href="${esc(primaryContact.url)}" target="_blank" rel="noopener">${esc(me.name || primaryContact.label)} ↗</a>`
+    ? `<a class="author-link" href="${esc(primaryContact.url)}" target="_blank" rel="noopener">${esc(me.name || primaryContact.label)} ↗</a>${secondaryContact ? ` <span class="sep">·</span> <a class="author-link" href="${esc(secondaryContact.url)}" target="_blank" rel="noopener">${esc(secondaryContact.label)} ↗</a>` : ""}`
     : esc(me.name || "");
 
   // ---------- rail: workshops ----------
